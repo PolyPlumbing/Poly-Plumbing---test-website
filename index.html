@@ -1123,61 +1123,94 @@
       gap: 48px; align-items: start;
     }
 
-    /* LEFT — trust content */
-    .ct-photo {
-      position: relative;
-      border-radius: 18px; overflow: hidden;
-      aspect-ratio: 16 / 11; margin-bottom: 22px;
-      box-shadow: 0 26px 64px rgba(0,0,0,0.45), 0 0 0 1px rgba(25,194,204,0.15);
+    /* LEFT — branded trust content */
+    /* Logo with teal glow */
+    .ct-logo-wrap { position: relative; display: inline-flex; margin-bottom: 22px; }
+    .ct-logo-wrap::before {
+      content: ''; position: absolute;
+      left: -10px; top: 50%; transform: translateY(-50%);
+      width: 180px; height: 96px;
+      background: radial-gradient(ellipse, rgba(25,194,204,0.3) 0%, transparent 70%);
+      filter: blur(28px); z-index: 0; pointer-events: none;
     }
-    .ct-photo img {
+    .ct-logo { position: relative; z-index: 1; height: 36px; display: block; }
+
+    /* Social proof */
+    .ct-social { margin-bottom: 28px; }
+    .ct-stars {
+      display: flex; align-items: center; gap: 9px; margin-bottom: 12px;
+    }
+    .ct-stars-glyph { color: var(--teal); font-size: 15px; letter-spacing: 2px; line-height: 1; }
+    .ct-stars-txt { font-size: 13.5px; font-weight: 600; color: white; }
+    .ct-cities-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 3px; }
+    .ct-cities { font-size: 13.5px; font-weight: 600; color: rgba(255,255,255,0.82); line-height: 1.5; }
+    .ct-cities .dot { color: var(--teal); margin: 0 4px; }
+
+    /* Project showcase carousel */
+    .ct-projects { position: relative; margin-bottom: 28px; }
+    .ct-proj-track {
+      display: flex; gap: 12px; overflow-x: auto;
+      scroll-snap-type: x mandatory; scroll-behavior: smooth;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px; cursor: grab; user-select: none;
+    }
+    .ct-proj-track::-webkit-scrollbar { display: none; }
+    .ct-proj-track.ct-drag { cursor: grabbing; scroll-behavior: auto; }
+    .ct-proj-track.ct-drag .ct-proj { pointer-events: none; }
+    .ct-proj {
+      flex: 0 0 196px; scroll-snap-align: start;
+      position: relative; aspect-ratio: 4 / 3;
+      border-radius: 12px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    }
+    .ct-proj img {
       width: 100%; height: 100%; object-fit: cover; display: block;
-      transition: transform 0.7s cubic-bezier(0.2,0.6,0.2,1);
+      transition: transform 0.5s ease; -webkit-user-drag: none;
     }
-    .ct-photo:hover img { transform: scale(1.045); }
-    .ct-photo::after {
+    .ct-proj:hover img { transform: scale(1.07); }
+    .ct-proj::after {
       content: ''; position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(0,16,44,0.5) 0%, transparent 45%);
+      background: linear-gradient(to top, rgba(0,12,32,0.88) 0%, rgba(0,12,32,0.1) 55%, transparent 78%);
       pointer-events: none;
     }
-    .ct-photo-badge {
-      position: absolute; top: 14px; left: 14px;
-      display: flex; align-items: center; gap: 7px;
-      background: rgba(10,28,58,0.6);
-      backdrop-filter: blur(14px) saturate(140%);
-      -webkit-backdrop-filter: blur(14px) saturate(140%);
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 100px; padding: 7px 14px 7px 11px;
-      font-size: 12px; font-weight: 600; color: white;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    .ct-proj-label {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 1;
+      padding: 10px 12px;
+      font-size: 12px; font-weight: 700; color: white; line-height: 1.25;
+      letter-spacing: -0.01em;
     }
-    .ct-photo-badge svg { color: var(--teal); flex-shrink: 0; }
+    /* edge fade hint */
+    .ct-projects::after {
+      content: ''; position: absolute; top: 0; right: 0; bottom: 4px; width: 40px;
+      background: linear-gradient(to left, var(--navy), transparent);
+      pointer-events: none;
+    }
 
-    .ct-trust-grid {
+    /* Trust metrics */
+    .ct-metrics {
       display: grid; grid-template-columns: repeat(2, 1fr);
-      gap: 10px; margin-bottom: 26px;
+      gap: 10px; margin-bottom: 28px;
     }
-    .ct-trust {
-      display: flex; align-items: center; gap: 11px;
+    .ct-metric {
       background: rgba(255,255,255,0.04);
       border: 1px solid rgba(255,255,255,0.09);
-      border-radius: 12px; padding: 13px 14px;
+      border-radius: 12px; padding: 15px 16px;
       transition: transform 0.24s cubic-bezier(0.34,1.56,0.64,1),
                   border-color 0.22s, background 0.22s, box-shadow 0.22s;
     }
-    .ct-trust:hover {
+    .ct-metric:hover {
       transform: translateY(-3px);
-      border-color: rgba(25,194,204,0.4);
+      border-color: rgba(25,194,204,0.42);
       background: rgba(25,194,204,0.06);
       box-shadow: 0 10px 26px rgba(25,194,204,0.12);
     }
-    .ct-trust-ico {
-      width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
-      background: rgba(25,194,204,0.12); border: 1px solid rgba(25,194,204,0.22);
-      display: flex; align-items: center; justify-content: center; color: var(--teal);
+    .ct-metric-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 26px; font-weight: 800; color: var(--teal);
+      letter-spacing: -0.035em; line-height: 1; margin-bottom: 6px;
     }
-    .ct-trust-ico svg { width: 17px; height: 17px; }
-    .ct-trust-txt { font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,0.85); line-height: 1.3; }
+    .ct-metric-label { font-size: 11.5px; font-weight: 500; color: rgba(255,255,255,0.6); line-height: 1.35; }
 
     /* Contact info rows (dark) */
     .contact-detail { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
@@ -1274,12 +1307,14 @@
     /* Reveal */
     .ct-reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .contact-section.ct-active .ct-reveal { opacity: 1; transform: none; }
-    .contact-section.ct-active .ct-photo-rv     { transition-delay: 0.04s; }
-    .contact-section.ct-active .ct-trust:nth-child(1) { transition-delay: 0.12s; }
-    .contact-section.ct-active .ct-trust:nth-child(2) { transition-delay: 0.18s; }
-    .contact-section.ct-active .ct-trust:nth-child(3) { transition-delay: 0.24s; }
-    .contact-section.ct-active .ct-trust:nth-child(4) { transition-delay: 0.30s; }
-    .contact-section.ct-active .ct-info-rv       { transition-delay: 0.34s; }
+    .contact-section.ct-active .ct-logo-wrap    { transition-delay: 0.04s; }
+    .contact-section.ct-active .ct-social       { transition-delay: 0.10s; }
+    .contact-section.ct-active .ct-projects     { transition-delay: 0.16s; }
+    .contact-section.ct-active .ct-metric:nth-child(1) { transition-delay: 0.22s; }
+    .contact-section.ct-active .ct-metric:nth-child(2) { transition-delay: 0.27s; }
+    .contact-section.ct-active .ct-metric:nth-child(3) { transition-delay: 0.32s; }
+    .contact-section.ct-active .ct-metric:nth-child(4) { transition-delay: 0.37s; }
+    .contact-section.ct-active .ct-info-rv       { transition-delay: 0.40s; }
     .contact-section.ct-active .ct-form-col      { transition-delay: 0.18s; }
 
     /* Responsive */
@@ -2975,33 +3010,67 @@
 
   <div class="contact-inner">
 
-    <!-- LEFT: trust content -->
+    <!-- LEFT: branded trust content -->
     <div class="ct-left">
-      <div class="ct-photo ct-reveal ct-photo-rv">
-        <img src="Home Page Pics/IMG_2275.jpeg" alt="Completed Poly Plumbing dual tankless water heater installation" loading="lazy" />
-        <div class="ct-photo-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
-          Licensed &amp; Insured
+
+      <!-- Logo with teal glow -->
+      <div class="ct-logo-wrap ct-reveal">
+        <img class="ct-logo" src="Brand Assets/logo-white.png" alt="Poly Plumbing Inc." />
+      </div>
+
+      <!-- Social proof -->
+      <div class="ct-social ct-reveal">
+        <div class="ct-stars">
+          <span class="ct-stars-glyph" aria-hidden="true">★★★★★</span>
+          <span class="ct-stars-txt">Rated 5 Stars Across Sacramento</span>
+        </div>
+        <p class="ct-cities-label">Trusted by homeowners throughout:</p>
+        <p class="ct-cities">Roseville<span class="dot">•</span>Rocklin<span class="dot">•</span>Folsom<span class="dot">•</span>Elk Grove<span class="dot">•</span>Sacramento</p>
+      </div>
+
+      <!-- Project showcase carousel -->
+      <div class="ct-projects ct-reveal">
+        <div class="ct-proj-track" id="ct-proj-track" role="list" aria-label="Featured projects">
+          <div class="ct-proj" role="listitem">
+            <img src="Brand Assets/Scroll bar pictures/New Construction Pic.jpg" alt="New construction rough-in plumbing" loading="lazy" draggable="false" />
+            <span class="ct-proj-label">New Construction Rough-In</span>
+          </div>
+          <div class="ct-proj" role="listitem">
+            <img src="Brand Assets/Scroll bar pictures/Bath Remodel.webp" alt="Bathroom remodel plumbing" loading="lazy" draggable="false" />
+            <span class="ct-proj-label">Bathroom Remodel</span>
+          </div>
+          <div class="ct-proj" role="listitem">
+            <img src="Brand Assets/Scroll bar pictures/repipe.png" alt="Whole-home repipe" loading="lazy" draggable="false" />
+            <span class="ct-proj-label">Whole-Home Repipe</span>
+          </div>
+          <div class="ct-proj" role="listitem">
+            <img src="Brand Assets/Scroll bar pictures/Tankless.jpeg" alt="Tankless water heater installation" loading="lazy" draggable="false" />
+            <span class="ct-proj-label">Tankless Water Heater Installation</span>
+          </div>
+          <div class="ct-proj" role="listitem">
+            <img src="Home Page Pics/IMG_4883.jpeg" alt="Commercial plumbing project" loading="lazy" draggable="false" />
+            <span class="ct-proj-label">Commercial Plumbing</span>
+          </div>
         </div>
       </div>
 
-      <!-- Trust badges -->
-      <div class="ct-trust-grid">
-        <div class="ct-trust ct-reveal">
-          <span class="ct-trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="ct-trust-txt">5-Star Rated</span>
+      <!-- Trust metrics -->
+      <div class="ct-metrics">
+        <div class="ct-metric ct-reveal">
+          <div class="ct-metric-num">500+</div>
+          <div class="ct-metric-label">Completed Projects</div>
         </div>
-        <div class="ct-trust ct-reveal">
-          <span class="ct-trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
-          <span class="ct-trust-txt">500+ Completed Projects</span>
+        <div class="ct-metric ct-reveal">
+          <div class="ct-metric-num">5-Star</div>
+          <div class="ct-metric-label">Customer Rating</div>
         </div>
-        <div class="ct-trust ct-reveal">
-          <span class="ct-trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-          <span class="ct-trust-txt">Same-Day Service Available</span>
+        <div class="ct-metric ct-reveal">
+          <div class="ct-metric-num">24/7</div>
+          <div class="ct-metric-label">Emergency Service</div>
         </div>
-        <div class="ct-trust ct-reveal">
-          <span class="ct-trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7l7-4z"/></svg></span>
-          <span class="ct-trust-txt">Satisfaction Guaranteed</span>
+        <div class="ct-metric ct-reveal">
+          <div class="ct-metric-num">100%</div>
+          <div class="ct-metric-label">Satisfaction Guarantee</div>
         </div>
       </div>
 
@@ -3492,6 +3561,32 @@
         hidden.value = '';
       }
     });
+  }
+
+  // Project carousel — mouse drag (touch/swipe is native via overflow-x)
+  var track = document.getElementById('ct-proj-track');
+  if (track) {
+    var dragging = false, startX = 0, startScroll = 0, moved = false;
+    track.addEventListener('mousedown', function (e) {
+      dragging = true; moved = false;
+      startX = e.pageX; startScroll = track.scrollLeft;
+      track.classList.add('ct-drag');
+    });
+    document.addEventListener('mousemove', function (e) {
+      if (!dragging) return;
+      var dx = e.pageX - startX;
+      if (Math.abs(dx) > 3) moved = true;
+      track.scrollLeft = startScroll - dx;
+    });
+    document.addEventListener('mouseup', function () {
+      if (!dragging) return;
+      dragging = false;
+      track.classList.remove('ct-drag');
+    });
+    // prevent click-through after a drag
+    track.addEventListener('click', function (e) {
+      if (moved) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
   }
 
   // Staggered reveal

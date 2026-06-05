@@ -1,0 +1,7 @@
+# robots.txt — Poly Plumbing Inc.
+# TODO: confirm production domain (derived from email: polyplumbing.com)
+
+User-agent: *
+Allow: /
+
+Sitemap: https://polyplumbing.com/sitemap.xml

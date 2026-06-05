@@ -3,7 +3,84 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Poly Plumbing Inc. — Sacramento's Expert Plumbers</title>
+  <title>Plumber in Sacramento &amp; Roseville, CA | Poly Plumbing Inc.</title>
+  <meta name="description" content="Licensed, insured plumbers serving the Greater Sacramento area — water heaters, repiping, remodels, new construction &amp; 24/7 emergency repairs. Call (916) 555-0100." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <!-- TODO: confirm production domain. Derived from email (polyplumbing.com); update if www/other host. -->
+  <link rel="canonical" href="https://polyplumbing.com/" />
+  <meta name="theme-color" content="#001C47" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+
+  <!-- ═══ Local Business / Plumber structured data (confirmed data only) ═══ -->
+  <!-- TODO (unconfirmed — omitted on purpose): aggregateRating/reviewCount, foundingDate,
+       priceRange, sameAs (social/GBP URLs), geo coordinates, CSLB license number.
+       Also confirm production domain for @id/url/logo/image absolute URLs. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Plumber",
+    "@id": "https://polyplumbing.com/#business",
+    "name": "Poly Plumbing Inc.",
+    "url": "https://polyplumbing.com/",
+    "image": "https://polyplumbing.com/Brand%20Assets/Main%20Logo.png",
+    "logo": "https://polyplumbing.com/Brand%20Assets/Main%20Logo.png",
+    "telephone": "+1-916-555-0100",
+    "email": "max@polyplumbing.com",
+    "description": "Licensed, insured plumbing company serving the Greater Sacramento area, including water heaters, repiping, remodels, new construction, and 24/7 emergency plumbing repairs.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1100 Melody Lane Suite 1030",
+      "addressLocality": "Roseville",
+      "addressRegion": "CA",
+      "postalCode": "95678",
+      "addressCountry": "US"
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Sacramento, CA" },
+      { "@type": "City", "name": "Roseville, CA" },
+      { "@type": "City", "name": "Elk Grove, CA" },
+      { "@type": "City", "name": "Rocklin, CA" },
+      { "@type": "City", "name": "Folsom, CA" },
+      { "@type": "City", "name": "Lincoln, CA" },
+      { "@type": "City", "name": "Rancho Cordova, CA" },
+      { "@type": "City", "name": "Auburn, CA" },
+      { "@type": "City", "name": "Citrus Heights, CA" },
+      { "@type": "City", "name": "Granite Bay, CA" },
+      { "@type": "City", "name": "Carmichael, CA" },
+      { "@type": "City", "name": "Fair Oaks, CA" },
+      { "@type": "City", "name": "Davis, CA" },
+      { "@type": "City", "name": "Woodland, CA" },
+      { "@type": "City", "name": "West Sacramento, CA" },
+      { "@type": "City", "name": "Loomis, CA" }
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+        "opens": "07:00",
+        "closes": "19:00"
+      }
+    ]
+  }
+  </script>
+
+  <!-- FAQ structured data (mirrors the on-page FAQ section) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Are you licensed and insured in California?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Poly Plumbing Inc. is a fully licensed California contractor and carries full general liability and workers' compensation insurance. We can provide proof of license and coverage on request." } },
+      { "@type": "Question", "name": "Do you offer 24/7 emergency plumbing service?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. Plumbing emergencies don't follow a schedule and neither do we. Our emergency line is staffed 24 hours a day, 7 days a week, 365 days a year — including holidays." } },
+      { "@type": "Question", "name": "How quickly can you come out?", "acceptedAnswer": { "@type": "Answer", "text": "For emergencies, we typically arrive within 60–90 minutes. For standard appointments, we offer same-day and next-day scheduling throughout the Sacramento area." } },
+      { "@type": "Question", "name": "Do you offer free estimates?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — we provide free, no-obligation written estimates for all non-emergency work. We give you the price upfront so there are never any surprise charges at the end of the job." } },
+      { "@type": "Question", "name": "Do you warranty your work?", "acceptedAnswer": { "@type": "Answer", "text": "All of our workmanship is backed by a 1-year labor warranty. If anything we installed or repaired fails within 12 months, we'll come back and fix it at no cost to you." } },
+      { "@type": "Question", "name": "What payment methods do you accept?", "acceptedAnswer": { "@type": "Answer", "text": "We accept all major credit cards (Visa, Mastercard, American Express), checks, cash, and Zelle. Financing options are available for larger projects — ask us for details." } }
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -236,6 +313,15 @@
     .hero h1 em {
       font-style: normal;
       color: var(--teal);
+    }
+    .hero-h1-kicker {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(15px, 1.6vw, 19px);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--teal);
+      margin-bottom: 14px;
     }
     .hero-sub {
       font-size: 17px;
@@ -1613,6 +1699,14 @@
       line-height: 1.68;
       max-width: 270px;
     }
+    .footer-nap {
+      display: flex; flex-direction: column; gap: 6px;
+      margin-top: 16px; font-style: normal;
+      font-size: 13.5px; color: rgba(255,255,255,0.5); line-height: 1.5;
+      max-width: 280px;
+    }
+    .footer-nap a { color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.2s; }
+    .footer-nap a:hover { color: var(--teal); }
     .footer-col h4 {
       font-size: 11px;
       font-weight: 700;
@@ -1908,7 +2002,7 @@
 <nav class="site-nav" id="site-nav">
   <div class="nav-inner">
     <a href="#" class="nav-logo" aria-label="Poly Plumbing home">
-      <img src="Brand Assets/Main Logo.png" alt="Poly Plumbing Inc." />
+      <img src="Brand Assets/Main Logo.png" alt="Poly Plumbing Inc. — Sacramento plumber" />
     </a>
     <ul class="nav-links">
       <li><a href="#services">Services</a></li>
@@ -2297,7 +2391,7 @@
       <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
       Sacramento's Trusted Plumbing Experts
     </div>
-    <h1>Reliable Service.<br><em>Honest Pricing.</em><br>Lasting Results.</h1>
+    <h1><span class="hero-h1-kicker">Licensed Plumbers in Sacramento &amp; Roseville, CA</span>Reliable Service.<br><em>Honest Pricing.</em><br>Lasting Results.</h1>
     <p class="hero-sub">
       Licensed, insured, and available 24/7. From emergency repairs to complete installations, Poly Plumbing delivers dependable plumbing solutions throughout the Sacramento region.
     </p>
@@ -2396,7 +2490,7 @@
     <div class="sv2-header">
       <div class="sv2-fade-up">
         <div class="section-label">What We Do</div>
-        <h2 class="section-title" style="max-width:540px;">Expert plumbing for every project</h2>
+        <h2 class="section-title" style="max-width:600px;">Plumbing Services for the Greater Sacramento Area</h2>
         <p class="section-sub" style="max-width:520px;margin-top:10px;">From new construction and complete remodels to 24/7 emergency repairs — Sacramento's licensed plumbers, ready when you need us.</p>
       </div>
       <div class="sv2-arrows sv2-fade-up" style="transition-delay:0.1s">
@@ -3039,7 +3133,7 @@
     <!-- LEFT: showcase image -->
     <div class="wt-media wt-reveal">
       <div class="wt-photo">
-        <img src="Brand Assets/owner-truck.jpeg" alt="Poly Plumbing owner with company service truck" loading="lazy" />
+        <img src="Brand Assets/owner-truck.jpeg" alt="Poly Plumbing owner with company service truck in the Sacramento area" loading="lazy" />
       </div>
       <div class="wt-float-chip">
         <span class="wt-float-num" data-count="15" data-suffix="+">15+</span>
@@ -3294,14 +3388,15 @@
 </section>
 
 <!-- ═══════════════════════════════════════════ BLOG ═══ -->
-<section class="blog-section">
+<section class="blog-section" id="blog">
   <div class="blog-inner">
     <div class="blog-header">
       <div>
         <div class="section-label">Tips &amp; News</div>
         <h2 class="section-title">Check out our latest articles</h2>
       </div>
-      <a href="#" class="btn btn-navy">View All Articles</a>
+      <!-- TODO: point to a real /blog/ index page once it exists -->
+      <a href="#blog" class="btn btn-navy">View All Articles</a>
     </div>
     <div class="blog-grid">
 
@@ -3370,7 +3465,8 @@
           <span class="faq-icon">+</span>
         </button>
         <div class="faq-answer">
-          <div class="faq-answer-inner">Yes. Poly Plumbing is a fully licensed California contractor (CSLB Lic. #1234567) and carries full general liability and workers' compensation insurance. We can provide proof of coverage on request.</div>
+          <!-- TODO: add real CSLB license number when confirmed, e.g. "(CSLB Lic. #XXXXXXX)" -->
+          <div class="faq-answer-inner">Yes. Poly Plumbing Inc. is a fully licensed California contractor and carries full general liability and workers' compensation insurance. We can provide proof of license and coverage on request.</div>
         </div>
       </div>
 
@@ -3433,8 +3529,14 @@
   <div class="footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="Brand Assets/Main Logo.png" alt="Poly Plumbing Inc." />
-        <p>Sacramento's trusted plumbing experts since 2009. Licensed, insured, and committed to doing the job right the first time.</p>
+        <img src="Brand Assets/Main Logo.png" alt="Poly Plumbing Inc. — Sacramento &amp; Roseville plumber" />
+        <p>Licensed, insured plumbers serving the Greater Sacramento area — committed to doing the job right the first time.</p>
+        <address class="footer-nap">
+          <span>1100 Melody Lane Suite 1030, Roseville, CA 95678</span>
+          <a href="tel:+19165550100">(916) 555-0100</a>
+          <a href="mailto:max@polyplumbing.com">max@polyplumbing.com</a>
+          <span>Mon–Sat 7am–7pm · Emergency service 24/7</span>
+        </address>
       </div>
       <div class="footer-col">
         <h4>Services</h4>
@@ -3453,22 +3555,24 @@
           <li><a href="#about">About Us</a></li>
           <li><a href="#reviews">Reviews</a></li>
           <li><a href="#service-area">Service Area</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <!-- TODO: add a real Careers page/URL or remove this link -->
           <li><a href="#">Careers</a></li>
-          <li><a href="#">Blog</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Contact</h4>
         <ul>
-          <li><a href="tel:9165550100">(916) 555-0100</a></li>
+          <li><a href="tel:+19165550100">(916) 555-0100</a></li>
           <li><a href="mailto:max@polyplumbing.com">max@polyplumbing.com</a></li>
-          <li><a href="#">Sacramento, CA</a></li>
+          <li><a href="#service-area">Sacramento Service Area</a></li>
           <li><a href="#contact">Get a Free Quote</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <div class="footer-copy">© 2026 Poly Plumbing Inc. All rights reserved. CA Lic. #1234567</div>
+      <!-- TODO: append real CSLB license number, e.g. "· CA CSLB Lic. #XXXXXXX" -->
+      <div class="footer-copy">© 2026 Poly Plumbing Inc. All rights reserved.</div>
       <div class="footer-legal">
         <a href="#">Privacy Policy</a>
         <a href="#">Terms of Service</a>

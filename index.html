@@ -1067,101 +1067,235 @@
     }
 
     /* ── CONTACT ── */
+    /* ── CONTACT / REQUEST ESTIMATE ── */
     .contact-section {
-      padding: 100px 24px;
-      background: var(--navy);
+      position: relative;
+      padding: 108px 24px;
+      background:
+        radial-gradient(ellipse 55% 45% at 86% 10%, rgba(25,194,204,0.06) 0%, transparent 60%),
+        var(--navy);
+      overflow: hidden;
     }
+    /* Blueprint grid texture (masked) */
+    .contact-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(25,194,204,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(25,194,204,0.045) 1px, transparent 1px);
+      background-size: 54px 54px;
+      -webkit-mask-image: radial-gradient(ellipse 95% 80% at 50% 36%, #000 26%, transparent 80%);
+              mask-image: radial-gradient(ellipse 95% 80% at 50% 36%, #000 26%, transparent 80%);
+      pointer-events: none;
+    }
+    .ct-bg-glow {
+      position: absolute; border-radius: 50%;
+      pointer-events: none; filter: blur(90px);
+    }
+    .ct-bg-glow-1 { width: 540px; height: 540px; top: -160px; left: -160px;
+      background: radial-gradient(circle, rgba(25,194,204,0.12) 0%, transparent 66%); }
+    .ct-bg-glow-2 { width: 600px; height: 600px; bottom: -220px; right: -180px;
+      background: radial-gradient(circle, rgba(25,194,204,0.09) 0%, transparent 68%); }
+
+    /* Section header */
+    .ct-head {
+      position: relative; z-index: 1;
+      max-width: 660px; margin: 0 auto 52px; text-align: center;
+    }
+    .ct-eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 12px;
+    }
+    .ct-head h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(27px, 3.4vw, 42px); font-weight: 800;
+      color: white; letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 16px;
+    }
+    .ct-head p {
+      font-size: 16px; color: rgba(255,255,255,0.6); line-height: 1.72;
+      max-width: 580px; margin: 0 auto;
+    }
+
     .contact-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 60px;
-      align-items: start;
+      position: relative; z-index: 1;
+      max-width: 1180px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.12fr;
+      gap: 48px; align-items: start;
     }
-    .contact-info { padding-top: 6px; }
-    .contact-info h2 {
-      font-size: clamp(26px, 3.2vw, 40px);
-      font-weight: 800;
-      color: white;
-      letter-spacing: -0.025em;
-      margin-bottom: 16px;
+
+    /* LEFT — trust content */
+    .ct-photo {
+      position: relative;
+      border-radius: 18px; overflow: hidden;
+      aspect-ratio: 16 / 11; margin-bottom: 22px;
+      box-shadow: 0 26px 64px rgba(0,0,0,0.45), 0 0 0 1px rgba(25,194,204,0.15);
     }
-    .contact-info > p {
-      font-size: 15px;
-      color: rgba(255,255,255,0.55);
-      line-height: 1.72;
-      margin-bottom: 36px;
+    .ct-photo img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.7s cubic-bezier(0.2,0.6,0.2,1);
     }
-    .contact-detail {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 18px;
+    .ct-photo:hover img { transform: scale(1.045); }
+    .ct-photo::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,16,44,0.5) 0%, transparent 45%);
+      pointer-events: none;
     }
+    .ct-photo-badge {
+      position: absolute; top: 14px; left: 14px;
+      display: flex; align-items: center; gap: 7px;
+      background: rgba(10,28,58,0.6);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 100px; padding: 7px 14px 7px 11px;
+      font-size: 12px; font-weight: 600; color: white;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    .ct-photo-badge svg { color: var(--teal); flex-shrink: 0; }
+
+    .ct-trust-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 10px; margin-bottom: 26px;
+    }
+    .ct-trust {
+      display: flex; align-items: center; gap: 11px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 12px; padding: 13px 14px;
+      transition: transform 0.24s cubic-bezier(0.34,1.56,0.64,1),
+                  border-color 0.22s, background 0.22s, box-shadow 0.22s;
+    }
+    .ct-trust:hover {
+      transform: translateY(-3px);
+      border-color: rgba(25,194,204,0.4);
+      background: rgba(25,194,204,0.06);
+      box-shadow: 0 10px 26px rgba(25,194,204,0.12);
+    }
+    .ct-trust-ico {
+      width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+      background: rgba(25,194,204,0.12); border: 1px solid rgba(25,194,204,0.22);
+      display: flex; align-items: center; justify-content: center; color: var(--teal);
+    }
+    .ct-trust-ico svg { width: 17px; height: 17px; }
+    .ct-trust-txt { font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,0.85); line-height: 1.3; }
+
+    /* Contact info rows (dark) */
+    .contact-detail { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
     .contact-icon {
-      width: 44px; height: 44px;
-      border-radius: 10px;
-      background: rgba(25,194,204,0.12);
-      border: 1px solid rgba(25,194,204,0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(25,194,204,0.12); border: 1px solid rgba(25,194,204,0.2);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--teal);
     }
-    .contact-dtxt { color: rgba(255,255,255,0.7); font-size: 15px; font-weight: 500; }
-    .contact-dtxt a { color: rgba(255,255,255,0.7); text-decoration: none; }
+    .contact-icon svg { width: 19px; height: 19px; }
+    .contact-dtxt { color: rgba(255,255,255,0.72); font-size: 14.5px; font-weight: 500; line-height: 1.4; }
+    .contact-dtxt a { color: rgba(255,255,255,0.72); text-decoration: none; transition: color 0.18s; }
     .contact-dtxt a:hover { color: var(--teal); }
-    .contact-form {
-      background: white;
-      border-radius: 14px;
-      padding: 40px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    .contact-dtxt small { display: block; font-size: 12px; color: rgba(255,255,255,0.45); }
+
+    /* RIGHT — glass form with gradient border + glow */
+    .ct-form-col { position: relative; }
+    .ct-form-glow {
+      position: absolute; inset: 14px; border-radius: 28px; z-index: 0; pointer-events: none;
+      background: radial-gradient(ellipse 70% 60% at 62% 24%, rgba(25,194,204,0.32) 0%, transparent 70%);
+      filter: blur(56px);
     }
-    .contact-form h3 {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 24px;
-      letter-spacing: -0.02em;
+    .ct-form-wrap {
+      position: relative; z-index: 1;
+      border-radius: 22px; padding: 1.5px;
+      background: linear-gradient(150deg, rgba(25,194,204,0.55) 0%, rgba(25,194,204,0.06) 38%, rgba(255,255,255,0.1) 100%);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.42);
     }
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
+    .ct-form {
+      background: rgba(7,22,48,0.74);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border-radius: 21px; padding: 34px 34px 30px;
     }
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 14px;
+    .ct-form h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 21px; font-weight: 800; color: white;
+      letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 6px;
     }
-    .form-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--navy);
-      letter-spacing: 0.01em;
-    }
-    .form-input, .form-select, .form-textarea {
-      font-family: 'Inter', sans-serif;
-      font-size: 15px;
-      color: var(--text);
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      padding: 13px 16px;
-      outline: none;
-      width: 100%;
+    .ct-form-sub { font-size: 13.5px; color: rgba(255,255,255,0.55); line-height: 1.6; margin-bottom: 22px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-label { font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,0.8); letter-spacing: 0.01em; }
+    .form-input, .form-textarea {
+      font-family: 'Inter', sans-serif; font-size: 14.5px; color: #fff;
+      background: rgba(255,255,255,0.05);
+      border: 1.5px solid rgba(255,255,255,0.12);
+      border-radius: 9px; padding: 12px 15px; outline: none; width: 100%;
       transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
       -webkit-appearance: none;
     }
-    .form-input:focus, .form-select:focus, .form-textarea:focus {
+    .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.34); }
+    .form-input:focus, .form-textarea:focus {
       border-color: var(--teal);
-      box-shadow: 0 0 0 3px rgba(25,194,204,0.14);
-      background: white;
+      box-shadow: 0 0 0 3px rgba(25,194,204,0.18);
+      background: rgba(255,255,255,0.08);
     }
-    .form-textarea { resize: vertical; min-height: 110px; }
+    .form-textarea { resize: vertical; min-height: 96px; }
+
+    /* Service pills */
+    .ct-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ct-pill {
+      font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 600;
+      padding: 9px 15px; border-radius: 100px; cursor: pointer;
+      background: rgba(255,255,255,0.05);
+      border: 1.5px solid rgba(255,255,255,0.14);
+      color: rgba(255,255,255,0.78);
+      transition: background 0.2s, border-color 0.2s, color 0.2s,
+                  transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s;
+    }
+    .ct-pill:hover { border-color: rgba(25,194,204,0.5); color: white; transform: translateY(-2px); }
+    .ct-pill[aria-pressed="true"] {
+      background: var(--teal); border-color: var(--teal); color: white;
+      box-shadow: 0 4px 16px rgba(25,194,204,0.5);
+    }
+    .ct-pill:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+    /* Response guarantee */
+    .ct-guarantee {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12.5px; color: rgba(255,255,255,0.6);
+      margin: 6px 0 14px;
+    }
+    .ct-guarantee svg { color: var(--teal); flex-shrink: 0; }
+
+    /* Submit + call note */
+    .ct-submit { width: 100%; }
+    .ct-submit svg { transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1); }
+    .ct-submit:hover svg { transform: translateX(4px); }
+    .ct-callnote { text-align: center; font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 14px; }
+    .ct-callnote a { color: var(--teal); font-weight: 700; text-decoration: none; }
+    .ct-callnote a:hover { text-decoration: underline; }
+
+    /* Reveal */
+    .ct-reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .contact-section.ct-active .ct-reveal { opacity: 1; transform: none; }
+    .contact-section.ct-active .ct-photo-rv     { transition-delay: 0.04s; }
+    .contact-section.ct-active .ct-trust:nth-child(1) { transition-delay: 0.12s; }
+    .contact-section.ct-active .ct-trust:nth-child(2) { transition-delay: 0.18s; }
+    .contact-section.ct-active .ct-trust:nth-child(3) { transition-delay: 0.24s; }
+    .contact-section.ct-active .ct-trust:nth-child(4) { transition-delay: 0.30s; }
+    .contact-section.ct-active .ct-info-rv       { transition-delay: 0.34s; }
+    .contact-section.ct-active .ct-form-col      { transition-delay: 0.18s; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .contact-inner { grid-template-columns: 1fr; gap: 40px; max-width: 600px; }
+    }
+    @media (max-width: 520px) {
+      .contact-section { padding: 72px 18px; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .ct-form { padding: 26px 22px 24px; }
+      .ct-trust-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ct-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .ct-photo img, .ct-submit svg { transition: none !important; }
+    }
 
     /* ── BLOG ── */
     .blog-section {
@@ -2829,70 +2963,128 @@
 
 <!-- ═══════════════════════════════════════════ CONTACT ═══ -->
 <section class="contact-section" id="contact">
+  <div class="ct-bg-glow ct-bg-glow-1" aria-hidden="true"></div>
+  <div class="ct-bg-glow ct-bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Section header -->
+  <div class="ct-head">
+    <p class="ct-eyebrow ct-reveal">Get In Touch</p>
+    <h2 class="ct-reveal">Let's Talk About Your Plumbing Project</h2>
+    <p class="ct-reveal">Whether you need help with a remodel, ADU, repipe, water heater, new construction project, or emergency repair, we're here to help.</p>
+  </div>
+
   <div class="contact-inner">
-    <div class="contact-info">
-      <div class="section-label light">Get In Touch</div>
-      <h2>Get in touch today</h2>
-      <p>Ready to fix that leak or install a new water heater? Fill out the form and we'll get back to you within 1 hour — or call us directly for emergencies.</p>
-      <div class="contact-detail">
-        <div class="contact-icon">📞</div>
-        <div class="contact-dtxt"><a href="tel:9165550100">(916) 555-0100</a></div>
+
+    <!-- LEFT: trust content -->
+    <div class="ct-left">
+      <div class="ct-photo ct-reveal ct-photo-rv">
+        <img src="Home Page Pics/IMG_2275.jpeg" alt="Completed Poly Plumbing dual tankless water heater installation" loading="lazy" />
+        <div class="ct-photo-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+          Licensed &amp; Insured
+        </div>
       </div>
-      <div class="contact-detail">
-        <div class="contact-icon">✉️</div>
-        <div class="contact-dtxt"><a href="mailto:max@polyplumbing.com">max@polyplumbing.com</a></div>
+
+      <!-- Trust badges -->
+      <div class="ct-trust-grid">
+        <div class="ct-trust ct-reveal">
+          <span class="ct-trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+          <span class="ct-trust-txt">5-Star Rated</span>
+        </div>
+        <div class="ct-trust ct-reveal">
+          <span class="ct-trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+          <span class="ct-trust-txt">500+ Completed Projects</span>
+        </div>
+        <div class="ct-trust ct-reveal">
+          <span class="ct-trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <span class="ct-trust-txt">Same-Day Service Available</span>
+        </div>
+        <div class="ct-trust ct-reveal">
+          <span class="ct-trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7l7-4z"/></svg></span>
+          <span class="ct-trust-txt">Satisfaction Guaranteed</span>
+        </div>
       </div>
-      <div class="contact-detail">
-        <div class="contact-icon">🕐</div>
-        <div class="contact-dtxt">Mon–Sat 7am–7pm · Emergency 24/7</div>
+
+      <!-- Contact info -->
+      <div class="ct-info-rv ct-reveal">
+        <div class="contact-detail">
+          <div class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></div>
+          <div class="contact-dtxt"><a href="tel:9165550100">(916) 555-0100</a></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+          <div class="contact-dtxt"><a href="mailto:max@polyplumbing.com">max@polyplumbing.com</a></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div class="contact-dtxt">Mon–Sat 7am–7pm<small>Emergency service 24/7</small></div>
+        </div>
       </div>
     </div>
-    <div class="contact-form">
-      <h3>Request a Free Estimate</h3>
-      <form onsubmit="return false;">
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label" for="fname">First Name</label>
-            <input class="form-input" type="text" id="fname" placeholder="John" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="lname">Last Name</label>
-            <input class="form-input" type="text" id="lname" placeholder="Smith" />
-          </div>
+
+    <!-- RIGHT: glass form -->
+    <div class="ct-form-col ct-reveal">
+      <div class="ct-form-glow" aria-hidden="true"></div>
+      <div class="ct-form-wrap">
+        <div class="ct-form">
+          <h3>Get a Free Quote in Under 60 Seconds</h3>
+          <p class="ct-form-sub">Tell us what you need and we'll get back to you as soon as possible.</p>
+          <form onsubmit="return false;">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="fname">First Name</label>
+                <input class="form-input" type="text" id="fname" name="fname" placeholder="John" autocomplete="given-name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="lname">Last Name</label>
+                <input class="form-input" type="text" id="lname" name="lname" placeholder="Smith" autocomplete="family-name" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="phone">Phone Number</label>
+                <input class="form-input" type="tel" id="phone" name="phone" placeholder="(916) 555-0000" autocomplete="tel" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email Address</label>
+                <input class="form-input" type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <span class="form-label" id="service-label">Service Needed</span>
+              <div class="ct-pills" role="group" aria-labelledby="service-label" id="ct-pills">
+                <button type="button" class="ct-pill" aria-pressed="false">Water Heater</button>
+                <button type="button" class="ct-pill" aria-pressed="false">Repipe</button>
+                <button type="button" class="ct-pill" aria-pressed="false">Remodel</button>
+                <button type="button" class="ct-pill" aria-pressed="false">ADU</button>
+                <button type="button" class="ct-pill" aria-pressed="false">New Construction</button>
+                <button type="button" class="ct-pill" aria-pressed="false">Emergency Plumbing</button>
+                <button type="button" class="ct-pill" aria-pressed="false">Commercial</button>
+              </div>
+              <input type="hidden" id="service" name="service" value="" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="message">Describe the Issue</label>
+              <textarea class="form-textarea" id="message" name="message" placeholder="Tell us a bit about what's going on..."></textarea>
+            </div>
+
+            <div class="ct-guarantee">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              We respond within 1 hour during business hours.
+            </div>
+
+            <button type="submit" class="btn btn-amber-lg ct-submit">
+              Send My Request
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </button>
+            <p class="ct-callnote">Need immediate help? Call <a href="tel:9165550100">(916) 555-0100</a></p>
+          </form>
         </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label" for="phone">Phone Number</label>
-            <input class="form-input" type="tel" id="phone" placeholder="(916) 555-0000" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="email">Email Address</label>
-            <input class="form-input" type="email" id="email" placeholder="you@email.com" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="service">Service Needed</label>
-          <select class="form-select" id="service">
-            <option value="">Select a service...</option>
-            <option>Drain Cleaning</option>
-            <option>Water Heater</option>
-            <option>Leak Detection &amp; Repair</option>
-            <option>Pipe Repair / Repiping</option>
-            <option>Sewer Line Service</option>
-            <option>Emergency Plumbing</option>
-            <option>Other</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="message">Describe the Issue</label>
-          <textarea class="form-textarea" id="message" placeholder="Tell us a bit about what's going on..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-amber-lg" style="width:100%; margin-top:4px;">
-          Send My Request
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-        </button>
-      </form>
+      </div>
     </div>
+
   </div>
 </section>
 
@@ -3209,7 +3401,7 @@
   const fadeEls = document.querySelectorAll(
     '.service-card, .stat-card, .review-card, .blog-card, .faq-item, ' +
     '.services-header, .reviews-header, .blog-header, .faq-header, ' +
-    '.area-inner > div, .contact-info, .contact-form, ' +
+    '.area-inner > div, ' +
     '.hero-badge, .strip-item'
   );
   fadeEls.forEach((el, i) => {
@@ -3270,6 +3462,46 @@
     });
   }, { threshold: 0.2 });
 
+  obs.observe(section);
+})();
+</script>
+
+
+<script>
+/* ─ Contact: service pills + staggered reveal ─ */
+(function () {
+  'use strict';
+  var section = document.getElementById('contact');
+  if (!section) return;
+
+  // Service pills (single-select)
+  var pillWrap = document.getElementById('ct-pills');
+  var hidden = document.getElementById('service');
+  if (pillWrap && hidden) {
+    pillWrap.addEventListener('click', function (e) {
+      var btn = e.target.closest('.ct-pill');
+      if (!btn) return;
+      var alreadyOn = btn.getAttribute('aria-pressed') === 'true';
+      pillWrap.querySelectorAll('.ct-pill').forEach(function (p) {
+        p.setAttribute('aria-pressed', 'false');
+      });
+      if (!alreadyOn) {
+        btn.setAttribute('aria-pressed', 'true');
+        hidden.value = btn.textContent.trim();
+      } else {
+        hidden.value = '';
+      }
+    });
+  }
+
+  // Staggered reveal
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      section.classList.add('ct-active');
+      obs.unobserve(section);
+    });
+  }, { threshold: 0.12 });
   obs.observe(section);
 })();
 </script>

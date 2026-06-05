@@ -926,7 +926,7 @@
       background: rgba(255,255,255,0.04);
       box-shadow: 0 22px 56px rgba(0,0,0,0.4), 0 0 0 1px rgba(25,194,204,0.1);
     }
-    .ct-map { position: relative; height: 260px; background: #0a1628; }
+    .ct-map { position: relative; height: 380px; background: #0a1628; }
     .ct-map iframe { width: 100%; height: 100%; border: 0; display: block; }
     /* glass address pill over map */
     .ct-map-pill {
@@ -962,8 +962,8 @@
     }
     .ct-map-btn-outline:hover { border-color: var(--teal); color: var(--teal); }
 
-    /* ── COMBINED: service area list (left column) ── */
-    .ct-area { margin-top: 26px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); }
+    /* ── COMBINED: service area list (left column, under map) ── */
+    .ct-area { margin-top: 4px; }
     .ct-area-title {
       font-family: 'Montserrat', sans-serif;
       font-size: 15px; font-weight: 800; color: white;
@@ -1041,12 +1041,12 @@
       display: grid;
       grid-template-columns: 1fr 1.12fr;
       grid-template-areas:
-        "left map"
-        "left form";
+        "map  form"
+        "area form";
       gap: 24px 48px; align-items: start;
     }
-    .ct-left     { grid-area: left; }
     .ct-map-card { grid-area: map; }
+    .ct-area     { grid-area: area; }
     .ct-form-col { grid-area: form; }
 
     /* LEFT — branded trust content */
@@ -1208,25 +1208,25 @@
     .contact-section.ct-active .ct-metric:nth-child(2) { transition-delay: 0.27s; }
     .contact-section.ct-active .ct-metric:nth-child(3) { transition-delay: 0.32s; }
     .contact-section.ct-active .ct-metric:nth-child(4) { transition-delay: 0.37s; }
-    .contact-section.ct-active .ct-info-rv       { transition-delay: 0.40s; }
-    .contact-section.ct-active .ct-area          { transition-delay: 0.46s; }
-    .contact-section.ct-active .ct-map-card      { transition-delay: 0.12s; }
-    .contact-section.ct-active .ct-form-col      { transition-delay: 0.22s; }
+    .contact-section.ct-active .ct-map-card      { transition-delay: 0.06s; }
+    .contact-section.ct-active .ct-area          { transition-delay: 0.16s; }
+    .contact-section.ct-active .ct-form-col      { transition-delay: 0.12s; }
 
     /* Responsive */
-    /* Tablet — stack: trust info, then map, then form */
+    /* Tablet — stack: map, then service areas, then form */
     @media (max-width: 900px) {
       .contact-inner {
         grid-template-columns: 1fr;
-        grid-template-areas: "left" "map" "form";
+        grid-template-areas: "map" "area" "form";
         gap: 32px; max-width: 600px;
       }
-      .ct-map { height: 300px; }
+      .ct-map { height: 320px; }
     }
-    /* Mobile — form first, then map, then trust + service area */
+    /* Mobile — form first, then map, then service area */
     @media (max-width: 600px) {
       .contact-section { padding: 72px 18px; }
-      .contact-inner { grid-template-areas: "form" "map" "left"; }
+      .contact-inner { grid-template-areas: "form" "map" "area"; }
+      .ct-map { height: 300px; }
       .form-row { grid-template-columns: 1fr; gap: 0; }
       .ct-form { padding: 26px 22px 24px; }
       .ct-area-grid { grid-template-columns: 1fr; }
@@ -2841,83 +2841,30 @@
 
   <div class="contact-inner">
 
-    <!-- LEFT: trust + service area -->
-    <div class="ct-left">
-
-      <!-- Logo with teal glow -->
-      <div class="ct-logo-wrap ct-reveal">
-        <img class="ct-logo" src="Brand Assets/logo-white.png" alt="Poly Plumbing Inc." />
-      </div>
-
-      <!-- Star rating -->
-      <div class="ct-social ct-reveal">
-        <div class="ct-stars">
-          <span class="ct-stars-glyph" aria-hidden="true">★★★★★</span>
-          <span class="ct-stars-txt">Rated 5 Stars Across Sacramento</span>
-        </div>
-      </div>
-
-      <!-- Trust metrics -->
-      <div class="ct-metrics">
-        <div class="ct-metric ct-reveal">
-          <div class="ct-metric-num">500+</div>
-          <div class="ct-metric-label">Completed Projects</div>
-        </div>
-        <div class="ct-metric ct-reveal">
-          <div class="ct-metric-num">5-Star</div>
-          <div class="ct-metric-label">Customer Rating</div>
-        </div>
-        <div class="ct-metric ct-reveal">
-          <div class="ct-metric-num">24/7</div>
-          <div class="ct-metric-label">Emergency Service</div>
-        </div>
-        <div class="ct-metric ct-reveal">
-          <div class="ct-metric-num">100%</div>
-          <div class="ct-metric-label">Satisfaction Guarantee</div>
-        </div>
-      </div>
-
-      <!-- Contact info -->
-      <div class="ct-info-rv ct-reveal">
-        <div class="contact-detail">
-          <div class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></div>
-          <div class="contact-dtxt"><a href="tel:9165550100">(916) 555-0100</a></div>
-        </div>
-        <div class="contact-detail">
-          <div class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
-          <div class="contact-dtxt"><a href="mailto:max@polyplumbing.com">max@polyplumbing.com</a></div>
-        </div>
-        <div class="contact-detail">
-          <div class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-          <div class="contact-dtxt">Mon–Sat 7am–7pm<small>Emergency service 24/7</small></div>
-        </div>
-      </div>
-
-      <!-- Service area -->
-      <div class="ct-area ct-reveal" id="service-area">
-        <p class="ct-area-title">Serving the Greater Sacramento Area</p>
-        <div class="ct-area-grid">
-          <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Sacramento</div>
-          <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Roseville</div>
-          <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Elk Grove</div>
-          <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Rocklin</div>
-          <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Folsom</div>
-          <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Lincoln</div>
-          <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Rancho Cordova</div>
-          <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Auburn</div>
-          <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Citrus Heights</div>
-          <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Granite Bay</div>
-          <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Carmichael</div>
-          <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Fair Oaks</div>
-          <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Davis</div>
-          <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Woodland</div>
-          <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>West Sacramento</div>
-          <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Loomis</div>
-        </div>
+    <!-- LEFT BOTTOM: service area list -->
+    <div class="ct-area ct-reveal" id="service-area">
+      <p class="ct-area-title">Serving the Greater Sacramento Area</p>
+      <div class="ct-area-grid">
+        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Sacramento</div>
+        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Roseville</div>
+        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Elk Grove</div>
+        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Rocklin</div>
+        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Folsom</div>
+        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Lincoln</div>
+        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Rancho Cordova</div>
+        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Auburn</div>
+        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Citrus Heights</div>
+        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Granite Bay</div>
+        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Carmichael</div>
+        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Fair Oaks</div>
+        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Davis</div>
+        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Woodland</div>
+        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>West Sacramento</div>
+        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Loomis</div>
       </div>
     </div>
 
-    <!-- RIGHT TOP: map card -->
+    <!-- LEFT TOP: map card -->
     <div class="ct-map-card ct-reveal">
       <div class="ct-map">
         <div class="ct-map-pill">
@@ -2944,7 +2891,7 @@
       </div>
     </div>
 
-    <!-- RIGHT BOTTOM: glass form -->
+    <!-- RIGHT: glass form -->
     <div class="ct-form-col ct-reveal">
       <div class="ct-form-glow" aria-hidden="true"></div>
       <div class="ct-form-wrap">
@@ -3425,7 +3372,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce) {
     section.querySelectorAll('.ct-area-city').forEach(function (city, i) {
-      city.style.transitionDelay = (0.46 + i * 0.03) + 's';
+      city.style.transitionDelay = (0.2 + i * 0.03) + 's';
     });
   }
 

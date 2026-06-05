@@ -15,6 +15,8 @@
       --navy-mid:    #001533;
       --teal:        #19C2CC;
       --teal-hover:  #14AAB3;
+      --copper:      #C8873A;
+      --copper-soft: rgba(200,135,58,0.12);
       /* backward-compat aliases used by inline styles */
       --amber:       #19C2CC;
       --amber-hover: #14AAB3;
@@ -671,7 +673,7 @@
       line-height: 1;
       margin-bottom: 10px;
     }
-    .stat-num .accent { color: var(--teal); }
+    .stat-num .accent { color: var(--copper); }
     .stat-label {
       font-size: 14px;
       color: rgba(255,255,255,0.55);
@@ -703,7 +705,25 @@
       transform: translateY(-3px);
       box-shadow: 0 12px 40px rgba(0,28,71,0.1);
     }
-    .review-stars { color: var(--teal); font-size: 16px; margin-bottom: 14px; }
+    .review-stars { color: var(--copper); font-size: 16px; margin-bottom: 14px; letter-spacing: 1px; }
+    /* Google rating badge in header */
+    .reviews-badge {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: white; border: 1px solid var(--border);
+      border-radius: 100px; padding: 9px 18px 9px 14px;
+      box-shadow: 0 4px 18px rgba(0,28,71,0.07);
+      margin-top: 18px;
+    }
+    .reviews-badge-g {
+      font-family: 'Montserrat', sans-serif; font-weight: 800;
+      font-size: 17px; line-height: 1;
+    }
+    .reviews-badge-g .gb { color: #4285F4; } .reviews-badge-g .gr { color: #EA4335; }
+    .reviews-badge-g .gy { color: #FBBC05; } .reviews-badge-g .gg { color: #34A853; }
+    .reviews-badge-stars { color: var(--copper); font-size: 14px; letter-spacing: 1px; }
+    .reviews-badge-rating { font-weight: 800; color: var(--navy); font-size: 15px; }
+    .reviews-badge-count { font-size: 12.5px; color: var(--muted); border-left: 1px solid var(--border); padding-left: 12px; }
+    .reviews-badge-count strong { color: var(--navy); }
     .review-text {
       font-size: 15px;
       color: var(--text);
@@ -722,12 +742,119 @@
       border-radius: 50%;
       overflow: hidden;
       flex-shrink: 0;
-      background: #002A5C;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #0a3a6b, #002A5C);
+      color: white; font-family: 'Montserrat', sans-serif;
+      font-weight: 800; font-size: 15px; letter-spacing: 0.02em;
     }
     .review-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .review-name { font-size: 15px; font-weight: 700; color: var(--navy); }
     .review-meta { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 4px; margin-top: 2px; }
     .g-blue { color: #4285F4; font-weight: 800; }
+
+    /* ── TRUST BADGE STRIP ── */
+    .tb-strip { background: #fff; border-bottom: 1px solid var(--border); padding: 24px; }
+    .tb-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .tb-badge {
+      display: flex; align-items: center; gap: 11px;
+      padding: 12px 18px; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface); box-shadow: 0 1px 3px rgba(0,28,71,0.04);
+      transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.22s, border-color 0.2s;
+    }
+    .tb-badge:hover { transform: translateY(-3px); border-color: rgba(25,194,204,0.4); box-shadow: 0 10px 26px rgba(0,28,71,0.08); }
+    .tb-ico { width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(25,194,204,0.1); color: var(--teal); }
+    .tb-ico.copper { background: var(--copper-soft); color: var(--copper); }
+    .tb-ico svg { width: 18px; height: 18px; }
+    .tb-txt { font-size: 13.5px; font-weight: 700; color: var(--navy); line-height: 1.25; }
+
+    /* ── WHY CHOOSE COMPARISON ── */
+    .cmp-section { background: var(--surface-alt); padding: 100px 24px; }
+    .cmp-inner { max-width: 980px; margin: 0 auto; }
+    .cmp-header { text-align: center; margin-bottom: 46px; }
+    .cmp-header .section-sub { margin: 0 auto; }
+    .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .cmp-card { border-radius: 16px; padding: 30px 30px 34px; background: white; border: 1px solid var(--border); }
+    .cmp-card.poly {
+      border: 1.5px solid rgba(25,194,204,0.5);
+      box-shadow: 0 18px 50px rgba(0,28,71,0.1);
+      position: relative; overflow: hidden;
+    }
+    .cmp-card.poly::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--teal); }
+    .cmp-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .cmp-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; }
+    .cmp-card.poly .cmp-tag { background: rgba(25,194,204,0.12); color: var(--teal); }
+    .cmp-card.other .cmp-tag { background: var(--surface-alt); color: var(--muted); }
+    .cmp-title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 18px; color: var(--navy); letter-spacing: -0.02em; }
+    .cmp-card.other .cmp-title { color: var(--muted); }
+    .cmp-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .cmp-row { display: flex; align-items: center; gap: 12px; font-size: 14.5px; font-weight: 500; color: var(--text); }
+    .cmp-card.other .cmp-row { color: var(--muted); }
+    .cmp-mark { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+    .cmp-mark.yes { background: var(--teal); color: white; }
+    .cmp-mark.no { background: #FBE9E7; color: #C4452F; }
+
+    /* ── PROCESS ── */
+    .proc-section { background: white; padding: 100px 24px; }
+    .proc-inner { max-width: 1120px; margin: 0 auto; }
+    .proc-header { text-align: center; margin-bottom: 56px; }
+    .proc-header .section-sub { margin: 0 auto; }
+    .proc-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; position: relative; }
+    .proc-steps::before { content: ''; position: absolute; top: 28px; left: 10%; right: 10%; height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(25,194,204,0.35) 20%, rgba(25,194,204,0.35) 80%, transparent); z-index: 0; }
+    .proc-step { text-align: center; position: relative; z-index: 1; }
+    .proc-num { width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 16px; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      background: #fff; border: 1.5px solid rgba(25,194,204,0.3); color: var(--teal);
+      box-shadow: 0 4px 14px rgba(0,28,71,0.06);
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), background 0.25s, color 0.25s; }
+    .proc-step:hover .proc-num { transform: translateY(-5px); background: var(--teal); color: #fff; }
+    .proc-num svg { width: 24px; height: 24px; }
+    .proc-step-no { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 50%;
+      background: var(--copper); color: #fff; font-size: 11px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; }
+    .proc-step h3 { font-size: 15px; font-weight: 700; color: var(--navy); letter-spacing: -0.01em; margin-bottom: 6px; }
+    .proc-step p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    /* ── EMERGENCY FLOATING CTA ── */
+    .em-cta {
+      position: fixed; right: 20px; bottom: 20px; z-index: 95;
+      display: flex; align-items: center; gap: 12px;
+      background: linear-gradient(135deg, #C8341B, #A81F12); color: #fff;
+      border-radius: 14px; padding: 12px 16px; text-decoration: none;
+      box-shadow: 0 14px 40px rgba(168,31,18,0.45);
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.3s;
+    }
+    .em-cta:hover { transform: translateY(-3px); box-shadow: 0 18px 52px rgba(168,31,18,0.55); }
+    .em-cta.em-hidden { opacity: 0; pointer-events: none; transform: translateY(20px); }
+    .em-cta-ico { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+      background: rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center;
+      animation: emPulse 2.2s ease-in-out infinite; }
+    .em-cta-ico svg { width: 20px; height: 20px; }
+    @keyframes emPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.45); } 70% { box-shadow: 0 0 0 12px rgba(255,255,255,0); } }
+    .em-cta-top { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.9; line-height: 1.1; }
+    .em-cta-num { font-size: 15px; font-weight: 800; line-height: 1.25; }
+    .em-cta-sub { font-size: 10.5px; opacity: 0.8; line-height: 1.1; }
+    .em-close {
+      position: absolute; top: -8px; right: -8px; width: 22px; height: 22px; border-radius: 50%;
+      background: #fff; color: #A81F12; border: none; cursor: pointer;
+      font-size: 14px; line-height: 1; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    @media (max-width: 600px) {
+      .em-cta { left: 12px; right: 12px; bottom: 12px; justify-content: center; padding: 11px 14px; }
+      .em-cta-sub { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .em-cta-ico { animation: none; } }
+
+    /* Responsive: comparison + process */
+    @media (max-width: 760px) {
+      .cmp-grid { grid-template-columns: 1fr; }
+      .proc-steps { grid-template-columns: repeat(2, 1fr); gap: 28px 16px; }
+      .proc-steps::before { display: none; }
+    }
+    @media (max-width: 440px) { .proc-steps { grid-template-columns: 1fr; } }
 
     /* ── GUARANTEE ── */
     /* ── WHY HOMEOWNERS TRUST POLY PLUMBING ── */
@@ -1121,7 +1248,7 @@
       position: relative; z-index: 1;
       border-radius: 22px; padding: 1.5px;
       background: linear-gradient(150deg, rgba(25,194,204,0.55) 0%, rgba(25,194,204,0.06) 38%, rgba(255,255,255,0.1) 100%);
-      box-shadow: 0 30px 80px rgba(0,0,0,0.42);
+      box-shadow: 0 40px 90px rgba(0,0,0,0.5), 0 0 0 1px rgba(25,194,204,0.12), 0 0 60px rgba(25,194,204,0.08);
     }
     .ct-form {
       background: rgba(7,22,48,0.74);
@@ -1169,7 +1296,8 @@
     .ct-pill:hover { border-color: rgba(25,194,204,0.5); color: white; transform: translateY(-2px); }
     .ct-pill[aria-pressed="true"] {
       background: var(--teal); border-color: var(--teal); color: white;
-      box-shadow: 0 4px 16px rgba(25,194,204,0.5);
+      box-shadow: 0 6px 20px rgba(25,194,204,0.6), 0 0 0 3px rgba(25,194,204,0.22);
+      transform: translateY(-1px) scale(1.04);
     }
     .ct-pill:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 
@@ -2152,6 +2280,32 @@
   </div>
 </div>
 
+<!-- ═══════════════════════════════════════════ TRUST STRIP ═══ -->
+<div class="tb-strip">
+  <div class="tb-inner">
+    <div class="tb-badge js-fade">
+      <span class="tb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg></span>
+      <span class="tb-txt">Licensed &amp; Insured</span>
+    </div>
+    <div class="tb-badge js-fade">
+      <span class="tb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+      <span class="tb-txt">CSLB Licensed</span>
+    </div>
+    <div class="tb-badge js-fade">
+      <span class="tb-ico copper" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+      <span class="tb-txt">5-Star Rated</span>
+    </div>
+    <div class="tb-badge js-fade">
+      <span class="tb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+      <span class="tb-txt">Same-Day Service Available</span>
+    </div>
+    <div class="tb-badge js-fade">
+      <span class="tb-ico copper" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg></span>
+      <span class="tb-txt">Free Estimates</span>
+    </div>
+  </div>
+</div>
+
 <!-- ═══════════════════════════════════════════ SERVICES ═══ -->
 <section class="sv2-section" id="services">
   <div class="sv2-inner">
@@ -2689,24 +2843,103 @@
   </div><!-- /.ow-inner -->
 </section>
 
+<!-- ═══════════════════════════════════════════ PROCESS ═══ -->
+<section class="proc-section">
+  <div class="proc-inner">
+    <div class="proc-header">
+      <div class="section-label js-fade">How It Works</div>
+      <h2 class="section-title js-fade">A simple, transparent process</h2>
+      <p class="section-sub js-fade">From first call to final walkthrough, we keep it clear and on-schedule — no surprises.</p>
+    </div>
+    <div class="proc-steps">
+      <div class="proc-step js-fade">
+        <div class="proc-num"><span class="proc-step-no">1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></div>
+        <h3>Request a Quote</h3>
+        <p>Tell us about your project in under a minute.</p>
+      </div>
+      <div class="proc-step js-fade">
+        <div class="proc-num"><span class="proc-step-no">2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></div>
+        <h3>On-Site Assessment</h3>
+        <p>We inspect the job and confirm the scope.</p>
+      </div>
+      <div class="proc-step js-fade">
+        <div class="proc-num"><span class="proc-step-no">3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3>Upfront Pricing</h3>
+        <p>Clear, written pricing before we start.</p>
+      </div>
+      <div class="proc-step js-fade">
+        <div class="proc-num"><span class="proc-step-no">4</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-6 6a2 2 0 0 0 2.8 2.8l6-6a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.1-.4-.4-2.1 2.5-2.5z"/></svg></div>
+        <h3>Professional Installation</h3>
+        <p>Clean, code-compliant work done right.</p>
+      </div>
+      <div class="proc-step js-fade">
+        <div class="proc-num"><span class="proc-step-no">5</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h3>Final Walkthrough</h3>
+        <p>We review every detail and back it up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ═══════════════════════════════════════════ STATS ═══ -->
 <section class="stats-section" id="about">
   <div class="stats-inner">
     <div class="stat-card">
-      <div class="stat-num">500<span class="accent">+</span></div>
+      <div class="stat-num"><span class="stat-count" data-count="500">0</span><span class="accent">+</span></div>
       <div class="stat-label">5-Star Google Reviews</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num">15<span class="accent">+</span></div>
+      <div class="stat-num"><span class="stat-count" data-count="15">0</span><span class="accent">+</span></div>
       <div class="stat-label">Years Serving Sacramento</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num">24<span class="accent">/7</span></div>
+      <div class="stat-num"><span class="stat-count" data-count="24">0</span><span class="accent">/7</span></div>
       <div class="stat-label">Emergency Service Available</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num">100<span class="accent">%</span></div>
+      <div class="stat-num"><span class="stat-count" data-count="100">0</span><span class="accent">%</span></div>
       <div class="stat-label">Satisfaction Guaranteed</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ COMPARISON ═══ -->
+<section class="cmp-section">
+  <div class="cmp-inner">
+    <div class="cmp-header">
+      <div class="section-label js-fade">The Difference</div>
+      <h2 class="section-title js-fade">Why Homeowners Choose Poly Plumbing</h2>
+      <p class="section-sub js-fade">A licensed local contractor that treats your home like our own — not a faceless dispatch service.</p>
+    </div>
+    <div class="cmp-grid">
+      <div class="cmp-card poly js-fade">
+        <div class="cmp-card-head">
+          <span class="cmp-tag">Poly Plumbing</span>
+          <span class="cmp-title">The Poly Standard</span>
+        </div>
+        <ul class="cmp-list">
+          <li class="cmp-row"><span class="cmp-mark yes" aria-hidden="true">✓</span>Licensed &amp; Insured</li>
+          <li class="cmp-row"><span class="cmp-mark yes" aria-hidden="true">✓</span>Upfront Pricing</li>
+          <li class="cmp-row"><span class="cmp-mark yes" aria-hidden="true">✓</span>Clean Workmanship</li>
+          <li class="cmp-row"><span class="cmp-mark yes" aria-hidden="true">✓</span>Same-Day Service Available</li>
+          <li class="cmp-row"><span class="cmp-mark yes" aria-hidden="true">✓</span>Direct Communication</li>
+          <li class="cmp-row"><span class="cmp-mark yes" aria-hidden="true">✓</span>Satisfaction Guaranteed</li>
+        </ul>
+      </div>
+      <div class="cmp-card other js-fade">
+        <div class="cmp-card-head">
+          <span class="cmp-tag">Other Companies</span>
+          <span class="cmp-title">The Usual Experience</span>
+        </div>
+        <ul class="cmp-list">
+          <li class="cmp-row"><span class="cmp-mark no" aria-hidden="true">✕</span>Unclear Licensing</li>
+          <li class="cmp-row"><span class="cmp-mark no" aria-hidden="true">✕</span>Hidden Fees</li>
+          <li class="cmp-row"><span class="cmp-mark no" aria-hidden="true">✕</span>Messy Work</li>
+          <li class="cmp-row"><span class="cmp-mark no" aria-hidden="true">✕</span>Long Wait Times</li>
+          <li class="cmp-row"><span class="cmp-mark no" aria-hidden="true">✕</span>Dispatch Only</li>
+          <li class="cmp-row"><span class="cmp-mark no" aria-hidden="true">✕</span>Limited Follow-Up</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -2716,8 +2949,14 @@
   <div class="reviews-inner">
     <div class="reviews-header">
       <div class="section-label">Testimonials</div>
-      <h2 class="section-title">What our clients say</h2>
+      <h2 class="section-title">Trusted by Homeowners Across Sacramento</h2>
       <p class="section-sub">Don't just take our word for it. Here's what Sacramento homeowners say about Poly Plumbing.</p>
+      <div class="reviews-badge" role="img" aria-label="Rated 5.0 stars from over 500 Google reviews">
+        <span class="reviews-badge-g" aria-hidden="true"><span class="gb">G</span><span class="gr">o</span><span class="gy">o</span><span class="gb">g</span><span class="gg">l</span><span class="gr">e</span></span>
+        <span class="reviews-badge-stars" aria-hidden="true">★★★★★</span>
+        <span class="reviews-badge-rating">5.0</span>
+        <span class="reviews-badge-count"><strong>500+</strong> reviews</span>
+      </div>
     </div>
     <div class="reviews-grid">
 
@@ -2725,9 +2964,7 @@
         <div class="review-stars">★★★★★</div>
         <p class="review-text">"Had a major slab leak and Poly Plumbing came out the same day. Max and his crew were professional, fast, and their price was very fair. My floors are intact and the leak is gone. Highly recommend!"</p>
         <div class="review-author">
-          <div class="review-avatar">
-            <img src="https://placehold.co/46x46/163660/FFFFFF?text=JR" alt="Jennifer R." />
-          </div>
+          <div class="review-avatar" aria-hidden="true">JR</div>
           <div>
             <div class="review-name">Jennifer R.</div>
             <div class="review-meta"><span class="g-blue">G</span> Google Review · Elk Grove</div>
@@ -2739,9 +2976,7 @@
         <div class="review-stars">★★★★★</div>
         <p class="review-text">"Called at 11pm for a burst pipe emergency. Poly Plumbing was at my door in under an hour. They shut off the water, fixed the pipe, and cleaned up everything. Absolutely saved us."</p>
         <div class="review-author">
-          <div class="review-avatar">
-            <img src="https://placehold.co/46x46/163660/FFFFFF?text=DM" alt="David M." />
-          </div>
+          <div class="review-avatar" aria-hidden="true">DM</div>
           <div>
             <div class="review-name">David M.</div>
             <div class="review-meta"><span class="g-blue">G</span> Google Review · Folsom</div>
@@ -2753,9 +2988,7 @@
         <div class="review-stars">★★★★★</div>
         <p class="review-text">"Replaced our old water heater with a tankless unit. The team explained everything clearly, finished ahead of schedule, and the price matched the quote exactly. Will use again."</p>
         <div class="review-author">
-          <div class="review-avatar">
-            <img src="https://placehold.co/46x46/163660/FFFFFF?text=ST" alt="Sara T." />
-          </div>
+          <div class="review-avatar" aria-hidden="true">ST</div>
           <div>
             <div class="review-name">Sara T.</div>
             <div class="review-meta"><span class="g-blue">G</span> Google Review · Roseville</div>
@@ -3138,6 +3371,17 @@
   </div>
 </footer>
 
+<!-- ═══════════════════════════════ EMERGENCY FLOATING CTA ═══ -->
+<a href="tel:9165550100" class="em-cta" id="em-cta" aria-label="Emergency plumbing — call (916) 555-0100, available 24/7">
+  <button class="em-close" id="em-close" type="button" aria-label="Dismiss emergency banner" onclick="event.preventDefault();event.stopPropagation();document.getElementById('em-cta').classList.add('em-hidden');">×</button>
+  <span class="em-cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></span>
+  <span class="em-cta-body">
+    <span class="em-cta-top">Emergency Plumbing?</span>
+    <span class="em-cta-num">(916) 555-0100</span>
+    <span class="em-cta-sub">Available 24/7</span>
+  </span>
+</a>
+
 <script>
   // ── Nav scroll shadow
   const nav = document.getElementById('site-nav');
@@ -3275,6 +3519,7 @@
   const fadeEls = document.querySelectorAll(
     '.service-card, .stat-card, .review-card, .blog-card, .faq-item, ' +
     '.services-header, .reviews-header, .blog-header, .faq-header, ' +
+    '.tb-badge, .cmp-card, .proc-step, .proc-header > *, .cmp-header > *, ' +
     '.area-inner > div, ' +
     '.hero-badge, .strip-item'
   );
@@ -3336,6 +3581,42 @@
     });
   }, { threshold: 0.2 });
 
+  obs.observe(section);
+})();
+</script>
+
+
+<script>
+/* ─ Stats: count-up on scroll into view ─ */
+(function () {
+  'use strict';
+  var section = document.querySelector('.stats-section');
+  if (!section) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nums = section.querySelectorAll('.stat-count');
+
+  function run(el) {
+    var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+    if (reduce) { el.textContent = target; return; }
+    var dur = 1600, start = null;
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(eased * target);
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target;
+    }
+    requestAnimationFrame(step);
+  }
+
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      nums.forEach(function (n, i) { setTimeout(function () { run(n); }, reduce ? 0 : i * 80); });
+      obs.unobserve(section);
+    });
+  }, { threshold: 0.35 });
   obs.observe(section);
 })();
 </script>

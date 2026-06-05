@@ -482,11 +482,12 @@
       width: 46px; height: 46px;
       border-radius: 12px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 20px; z-index: 2;
+      color: #fff; z-index: 2;
       border: 2.5px solid white;
       box-shadow: 0 4px 16px rgba(0,0,0,0.18);
       transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s;
     }
+    .sv2-card-badge svg { width: 23px; height: 23px; }
     .sv2-card:hover .sv2-card-badge {
       transform: scale(1.16) rotate(-5deg);
       box-shadow: 0 8px 22px rgba(0,0,0,0.22);
@@ -856,6 +857,42 @@
     }
     @media (max-width: 440px) { .proc-steps { grid-template-columns: 1fr; } }
 
+    /* ── FEATURED CASE STUDY ── */
+    .cs-section { background: var(--surface-alt); padding: 100px 24px; }
+    .cs-inner { max-width: 1160px; margin: 0 auto; }
+    .cs-head { text-align: center; margin-bottom: 44px; }
+    .cs-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--copper); margin-bottom: 10px; }
+    .cs-card {
+      display: grid; grid-template-columns: 1.08fr 1fr;
+      background: white; border-radius: 18px; overflow: hidden;
+      border: 1px solid var(--border); box-shadow: 0 22px 60px rgba(0,28,71,0.12);
+    }
+    .cs-media { position: relative; min-height: 440px; overflow: hidden; }
+    .cs-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.2,0.6,0.2,1); }
+    .cs-card:hover .cs-media img { transform: scale(1.05); }
+    .cs-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,16,44,0.55), transparent 50%); }
+    .cs-media-badges { position: absolute; bottom: 16px; left: 16px; display: flex; gap: 8px; flex-wrap: wrap; z-index: 1; }
+    .cs-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(10,28,58,0.6); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 100px;
+      padding: 6px 13px; font-size: 12px; font-weight: 600; color: white;
+    }
+    .cs-chip svg { color: var(--teal); }
+    .cs-body { padding: 42px 42px; }
+    .cs-body h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; color: var(--navy); letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 22px; }
+    .cs-rows { display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
+    .cs-row { display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: start; }
+    .cs-row-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); padding-top: 2px; }
+    .cs-row-label.copper { color: var(--copper); }
+    .cs-row-text { font-size: 14.5px; color: var(--text); line-height: 1.6; }
+    .cs-row-text strong { color: var(--navy); font-weight: 700; }
+    @media (max-width: 860px) {
+      .cs-card { grid-template-columns: 1fr; }
+      .cs-media { min-height: 280px; }
+      .cs-body { padding: 32px 26px; }
+    }
+
     /* ── GUARANTEE ── */
     /* ── WHY HOMEOWNERS TRUST POLY PLUMBING ── */
     .wt-section {
@@ -1068,6 +1105,20 @@
     }
     .ct-map-pill svg { color: var(--teal); flex-shrink: 0; }
     .ct-map-pill-txt { font-size: 12px; font-weight: 600; color: white; line-height: 1.35; }
+    /* Same-Day Service Coverage banner */
+    .ct-map-head { padding: 16px 18px 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .ct-map-head-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 11px; display: flex; align-items: center; gap: 7px; }
+    .ct-map-head-label svg { width: 14px; height: 14px; }
+    .ct-cov-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .ct-cov-chip { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,0.82); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 100px; padding: 5px 12px 5px 9px; }
+    .ct-cov-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); position: relative; flex-shrink: 0; }
+    .ct-cov-dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--teal); animation: covPulse 2.4s ease-out infinite; }
+    .ct-cov-chip:nth-child(2) .ct-cov-dot::after { animation-delay: 0.5s; }
+    .ct-cov-chip:nth-child(3) .ct-cov-dot::after { animation-delay: 1s; }
+    .ct-cov-chip:nth-child(4) .ct-cov-dot::after { animation-delay: 1.5s; }
+    .ct-cov-chip:nth-child(5) .ct-cov-dot::after { animation-delay: 2s; }
+    @keyframes covPulse { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(3.4); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .ct-cov-dot::after { animation: none; } }
     .ct-map-foot {
       display: flex; align-items: center; justify-content: space-between;
       gap: 12px; padding: 14px 16px;
@@ -1408,22 +1459,34 @@
       object-fit: cover; display: block;
       transition: transform 0.4s ease;
     }
-    .blog-card:hover .blog-img-wrap img { transform: scale(1.04); }
+    .blog-card:hover .blog-img-wrap img { transform: scale(1.06); }
     .blog-img-wrap::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(0,28,71,0.3) 0%, transparent 50%);
+      background: linear-gradient(to top, rgba(0,28,71,0.45) 0%, transparent 55%);
     }
-    .blog-body { padding: 24px 22px; }
+    .blog-body { padding: 22px 22px 20px; }
+    /* Category badge pill floating over image */
     .blog-tag {
-      font-size: 11px;
+      position: absolute; top: 14px; left: 14px; z-index: 2;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      color: var(--teal);
-      margin-bottom: 8px;
+      color: white;
+      background: rgba(25,194,204,0.92);
+      padding: 5px 11px; border-radius: 100px;
+      box-shadow: 0 4px 14px rgba(0,28,71,0.25);
+      backdrop-filter: blur(4px);
     }
+    .blog-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-top: 4px;
+    }
+    .blog-card .blog-read-more svg { transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1); }
+    .blog-card:hover .blog-read-more { color: var(--teal-hover); }
+    .blog-card:hover .blog-read-more svg { transform: translateX(4px); }
     .blog-card h3 {
       font-size: 17px;
       font-weight: 700;
@@ -2335,7 +2398,7 @@
         <article class="sv2-card" role="listitem">
           <div class="sv2-card-img">
             <img src="Brand Assets/Scroll bar pictures/New Construction Pic.jpg" alt="New construction plumbing rough-in" loading="lazy"/>
-            <div class="sv2-card-badge sv2-b-brass" aria-hidden="true">🏗️</div>
+            <div class="sv2-card-badge sv2-b-brass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3"/><path d="M9 9v.01M9 12v.01M9 15v.01"/></svg></div>
           </div>
           <div class="sv2-card-body">
             <h3>New Construction &amp; ADUs</h3>
@@ -2351,7 +2414,7 @@
         <article class="sv2-card" role="listitem">
           <div class="sv2-card-img">
             <img src="Brand Assets/Scroll bar pictures/Bath Remodel.webp" alt="Modern bathroom remodel plumbing" loading="lazy"/>
-            <div class="sv2-card-badge sv2-b-teal" aria-hidden="true">🔨</div>
+            <div class="sv2-card-badge sv2-b-teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-6 6a2 2 0 0 0 2.8 2.8l6-6a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.1-.4-.4-2.1 2.5-2.5z"/></svg></div>
           </div>
           <div class="sv2-card-body">
             <h3>Remodels &amp; Additions</h3>
@@ -2367,7 +2430,7 @@
         <article class="sv2-card" role="listitem">
           <div class="sv2-card-img">
             <img src="Brand Assets/Scroll bar pictures/repipe.png" alt="Whole-home repiping copper and PEX pipes" loading="lazy"/>
-            <div class="sv2-card-badge sv2-b-navy" aria-hidden="true">🔄</div>
+            <div class="sv2-card-badge sv2-b-navy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M3 5v6M13 8V5a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v0M21 16H11M21 13v6M11 16v3a2 2 0 0 1-2 2h0a2 2 0 0 1-2-2v0"/></svg></div>
           </div>
           <div class="sv2-card-body">
             <h3>Whole-Home Repiping</h3>
@@ -2383,7 +2446,7 @@
         <article class="sv2-card" role="listitem">
           <div class="sv2-card-img">
             <img src="Brand Assets/Scroll bar pictures/Tankless.jpeg" alt="Water heater installation and repair" loading="lazy"/>
-            <div class="sv2-card-badge sv2-b-brass" aria-hidden="true">🔥</div>
+            <div class="sv2-card-badge sv2-b-brass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c0 5.5-7 7.5-6 12.5a6 6 0 0 0 12 0C19 9.5 12 7.5 12 2z"/><path d="M12 14c0 1.5-1.5 2.5-1 4a2 2 0 0 0 4 0c.5-1.5-1-2.5-1-4"/></svg></div>
           </div>
           <div class="sv2-card-body">
             <h3>Water Heater Installation</h3>
@@ -2399,7 +2462,7 @@
         <article class="sv2-card" role="listitem">
           <div class="sv2-card-img">
             <img src="Brand Assets/Scroll bar pictures/Emergency-24-Hour-Plumber-Service.jpeg" alt="Emergency plumbing service 24/7" loading="lazy"/>
-            <div class="sv2-card-badge sv2-b-navy" aria-hidden="true">⚡</div>
+            <div class="sv2-card-badge sv2-b-navy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
           </div>
           <div class="sv2-card-body">
             <h3>Emergency Plumbing</h3>
@@ -2415,7 +2478,7 @@
         <article class="sv2-card" role="listitem">
           <div class="sv2-card-img">
             <img src="Brand Assets/Scroll bar pictures/burst-water-pipe.jpg" alt="Pipe repair and repiping work" loading="lazy"/>
-            <div class="sv2-card-badge sv2-b-teal" aria-hidden="true">🔧</div>
+            <div class="sv2-card-badge sv2-b-teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6a3.5 3.5 0 0 1 4.9 4.9L8 22l-4-4L15.5 6.5"/><path d="M14.5 6L18 9.5"/></svg></div>
           </div>
           <div class="sv2-card-body">
             <h3>Pipe Repair &amp; Repiping</h3>
@@ -2843,6 +2906,50 @@
   </div><!-- /.ow-inner -->
 </section>
 
+<!-- ═══════════════════════════════════════ CASE STUDY ═══ -->
+<section class="cs-section">
+  <div class="cs-inner">
+    <div class="cs-head">
+      <p class="cs-eyebrow js-fade">Featured Project</p>
+      <h2 class="section-title js-fade">A closer look at our work</h2>
+    </div>
+    <div class="cs-card js-fade">
+      <div class="cs-media">
+        <img src="Brand Assets/Scroll bar pictures/repipe.png" alt="Whole-home repipe in Roseville, CA — copper and PEX" loading="lazy" />
+        <div class="cs-media-badges">
+          <span class="cs-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h12M3 5v6M15 8v7M15 15h6M18 12v6"/></svg>Whole-Home Repipe</span>
+          <span class="cs-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg>Roseville, CA</span>
+        </div>
+      </div>
+      <div class="cs-body">
+        <h2>Whole-Home Repipe — Roseville, CA</h2>
+        <div class="cs-rows">
+          <div class="cs-row">
+            <span class="cs-row-label">Problem</span>
+            <span class="cs-row-text">Aging galvanized water lines caused rusty water, weak pressure, and recurring pinhole leaks throughout the home.</span>
+          </div>
+          <div class="cs-row">
+            <span class="cs-row-label">Solution</span>
+            <span class="cs-row-text">Old galvanized lines were replaced with clean, reliable copper and PEX piping for better water pressure and long-term performance.</span>
+          </div>
+          <div class="cs-row">
+            <span class="cs-row-label">Timeline</span>
+            <span class="cs-row-text"><strong>3 days</strong> — minimal disruption, water restored each evening.</span>
+          </div>
+          <div class="cs-row">
+            <span class="cs-row-label copper">Result</span>
+            <span class="cs-row-text"><strong>Strong, consistent pressure</strong> at every fixture and decades of dependable, leak-free plumbing.</span>
+          </div>
+        </div>
+        <a href="#contact" class="btn btn-amber-lg ct-submit">
+          Start Your Project
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ═══════════════════════════════════════════ PROCESS ═══ -->
 <section class="proc-section">
   <div class="proc-inner">
@@ -3099,6 +3206,19 @@
 
     <!-- LEFT TOP: map card -->
     <div class="ct-map-card ct-reveal">
+      <div class="ct-map-head">
+        <div class="ct-map-head-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Same-Day Service Coverage
+        </div>
+        <div class="ct-cov-chips">
+          <span class="ct-cov-chip"><span class="ct-cov-dot" aria-hidden="true"></span>Sacramento</span>
+          <span class="ct-cov-chip"><span class="ct-cov-dot" aria-hidden="true"></span>Roseville</span>
+          <span class="ct-cov-chip"><span class="ct-cov-dot" aria-hidden="true"></span>Rocklin</span>
+          <span class="ct-cov-chip"><span class="ct-cov-dot" aria-hidden="true"></span>Folsom</span>
+          <span class="ct-cov-chip"><span class="ct-cov-dot" aria-hidden="true"></span>Elk Grove</span>
+        </div>
+      </div>
       <div class="ct-map">
         <div class="ct-map-pill">
           <svg width="13" height="16" viewBox="0 0 11 14" fill="none" aria-hidden="true"><path d="M5.5 0C2.46 0 0 2.46 0 5.5c0 4.12 5.5 8.5 5.5 8.5S11 9.62 11 5.5C11 2.46 8.54 0 5.5 0zm0 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z" fill="currentColor"/></svg>
@@ -3209,37 +3329,46 @@
 
       <a href="#" class="blog-card">
         <div class="blog-img-wrap">
-          <img src="https://placehold.co/600x340/0E2342/163660?text=+" alt="Blog article" />
-        </div>
-        <div class="blog-body">
           <div class="blog-tag">Water Heaters</div>
-          <h3>Tank vs. Tankless: Which Water Heater Is Right for Your Sacramento Home?</h3>
+          <img src="Brand Assets/Scroll bar pictures/Tankless.jpeg" alt="Tankless water heater installation" loading="lazy" />
+        </div>
+        <div class="blog-body">
+          <h3>Tank vs. Tankless Water Heaters: Which Is Right for Your Home?</h3>
           <p>We break down the pros, cons, and long-term costs of both options so you can make the best choice for your family.</p>
-          <div class="blog-meta">June 1, 2026 · 4 min read</div>
+          <div class="blog-foot">
+            <div class="blog-meta">June 1, 2026 · 4 min read</div>
+            <span class="blog-read-more">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
         </div>
       </a>
 
       <a href="#" class="blog-card">
         <div class="blog-img-wrap">
-          <img src="https://placehold.co/600x340/0E2342/163660?text=+" alt="Blog article" />
+          <div class="blog-tag">Repiping</div>
+          <img src="Brand Assets/Scroll bar pictures/repipe.png" alt="Whole-home repipe with copper and PEX" loading="lazy" />
         </div>
         <div class="blog-body">
-          <div class="blog-tag">Drain Care</div>
-          <h3>5 Warning Signs Your Drains Are About to Get a Lot Worse</h3>
-          <p>Gurgling sounds, slow water, and bad smells are your drains crying for help. Here's what they mean and what to do.</p>
-          <div class="blog-meta">May 22, 2026 · 3 min read</div>
+          <h3>Warning Signs You Need a Repipe (Before It's an Emergency)</h3>
+          <p>Discolored water, low pressure, and frequent leaks are signs your pipes are failing. Here's what to watch for.</p>
+          <div class="blog-foot">
+            <div class="blog-meta">May 22, 2026 · 3 min read</div>
+            <span class="blog-read-more">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
         </div>
       </a>
 
       <a href="#" class="blog-card">
         <div class="blog-img-wrap">
-          <img src="https://placehold.co/600x340/0E2342/163660?text=+" alt="Blog article" />
-        </div>
-        <div class="blog-body">
           <div class="blog-tag">Emergency Tips</div>
+          <img src="Brand Assets/Scroll bar pictures/burst-water-pipe.jpg" alt="Burst water pipe" loading="lazy" />
+        </div>
+        <div class="blog-body">
           <h3>What to Do When a Pipe Bursts: A Step-by-Step Homeowner Guide</h3>
           <p>Stay calm. Here's exactly what to do in the first 15 minutes to minimize damage before your plumber arrives.</p>
-          <div class="blog-meta">May 10, 2026 · 5 min read</div>
+          <div class="blog-foot">
+            <div class="blog-meta">May 10, 2026 · 5 min read</div>
+            <span class="blog-read-more">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
         </div>
       </a>
 
@@ -3520,6 +3649,7 @@
     '.service-card, .stat-card, .review-card, .blog-card, .faq-item, ' +
     '.services-header, .reviews-header, .blog-header, .faq-header, ' +
     '.tb-badge, .cmp-card, .proc-step, .proc-header > *, .cmp-header > *, ' +
+    '.cs-card, .cs-head > *, ' +
     '.area-inner > div, ' +
     '.hero-badge, .strip-item'
   );

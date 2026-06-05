@@ -747,10 +747,33 @@
       pointer-events: none;
     }
     .guarantee-inner {
-      max-width: 760px;
+      max-width: 1080px;
       margin: 0 auto;
       position: relative;
       z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1.02fr;
+      gap: 60px;
+      align-items: center;
+      text-align: left;
+    }
+    .guarantee-photo {
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.4), 0 0 0 1px rgba(25,194,204,0.14);
+    }
+    .guarantee-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+    .guarantee-content { min-width: 0; }
+    .guarantee-content .guarantee-seal { margin: 0 0 28px; }
+    .guarantee-content > p { margin: 0 0 32px; max-width: 480px; }
+    @media (max-width: 860px) {
+      .guarantee-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; max-width: 560px; }
+      .guarantee-content .guarantee-seal { margin: 0 auto 28px; }
+      .guarantee-content > p { margin: 0 auto 32px; }
     }
     .guarantee-seal {
       width: 168px;
@@ -2579,13 +2602,18 @@
 <!-- ═══════════════════════════════════════════ GUARANTEE ═══ -->
 <section class="guarantee-section">
   <div class="guarantee-inner">
-    <div class="guarantee-seal">
-      <div class="seal-pct">100%</div>
-      <div class="seal-label">Satisfaction Guarantee</div>
+    <div class="guarantee-photo">
+      <img src="64539100-A1BD-42B0-A4D0-D40F0A48F83D_1_102_a.jpeg" alt="Poly Plumbing owner with company truck" loading="lazy" />
     </div>
-    <h2>Our 100% Satisfaction Guarantee</h2>
-    <p>If you're not completely satisfied with our work, we'll come back and make it right — free of charge. We stand behind every job we do because your trust is everything to us.</p>
-    <a href="#contact" class="btn btn-amber-lg">Get a Free Quote</a>
+    <div class="guarantee-content">
+      <div class="guarantee-seal">
+        <div class="seal-pct">100%</div>
+        <div class="seal-label">Satisfaction Guarantee</div>
+      </div>
+      <h2>Our 100% Satisfaction Guarantee</h2>
+      <p>If you're not completely satisfied with our work, we'll come back and make it right — free of charge. We stand behind every job we do because your trust is everything to us.</p>
+      <a href="#contact" class="btn btn-amber-lg">Get a Free Quote</a>
+    </div>
   </div>
 </section>
 

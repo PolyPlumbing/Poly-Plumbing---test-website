@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poly Plumbing Inc. — Sacramento's Expert Plumbers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --navy:        #001C47;
+      --navy-hover:  #001533;
+      --navy-mid:    #001533;
+      --teal:        #19C2CC;
+      --teal-hover:  #14AAB3;
+      /* backward-compat aliases used by inline styles */
+      --amber:       #19C2CC;
+      --amber-hover: #14AAB3;
+      --amber-dark:  #19C2CC;
+      --surface:     #F8FAFC;
+      --surface-alt: #EEF3F7;
+      --border:      #D9E2EC;
+      --text:        #1F2937;
+      --muted:       #64748B;
+      --white:       #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--text);
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* ── NAV ── */
+    .site-nav {
+      background: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .site-nav.scrolled {
+      box-shadow: 0 2px 24px rgba(0,28,71,0.09);
+      border-bottom-color: transparent;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-logo img {
+      height: 36px;
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-links a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .nav-phone {
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    .nav-phone:hover { color: var(--teal); }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s, transform 0.18s ease, box-shadow 0.2s, color 0.2s, border-color 0.2s;
+      line-height: 1;
+    }
+    .btn:active { transform: scale(0.98) !important; }
+    .btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+    .btn-amber {
+      background: var(--teal);
+      color: white;
+      padding: 12px 22px;
+      font-size: 14px;
+    }
+    .btn-amber:hover {
+      background: var(--teal-hover);
+      box-shadow: 0 4px 16px rgba(25,194,204,0.35);
+      transform: translateY(-1px);
+    }
+    .btn-amber-lg {
+      background: var(--teal);
+      color: white;
+      padding: 16px 36px;
+      font-size: 16px;
+      border-radius: 8px;
+    }
+    .btn-amber-lg:hover {
+      background: var(--teal-hover);
+      box-shadow: 0 6px 24px rgba(25,194,204,0.4);
+      transform: translateY(-2px);
+    }
+    .btn-outline-white {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255,255,255,0.45);
+      padding: 14px 34px;
+      font-size: 16px;
+      border-radius: 8px;
+    }
+    .btn-outline-white:hover {
+      border-color: white;
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-2px);
+    }
+    .btn-navy {
+      background: transparent;
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      padding: 13px 26px;
+      font-size: 15px;
+    }
+    .btn-navy:hover {
+      background: var(--navy);
+      color: white;
+      transform: translateY(-1px);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 700px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 75% 88% at 108% 50%,  rgba(25,194,204,0.075) 0%, transparent 52%),
+        radial-gradient(ellipse 55% 65% at -8%  26%,  rgba(0,11,30,0.92) 0%, transparent 55%),
+        radial-gradient(ellipse 100% 52% at 50% 118%, rgba(0,7,22,0.88) 0%, transparent 55%),
+        linear-gradient(158deg, #000D20 0%, #001028 20%, #001533 44%, #001C47 72%, #001430 100%);
+    }
+    .hero-blueprint {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.038;
+    }
+    .hero-blueprint svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 96px 24px 88px;
+      width: 100%;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(25,194,204,0.12);
+      border: 1px solid rgba(25,194,204,0.32);
+      color: var(--teal);
+      padding: 7px 16px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(48px, 7.5vw, 88px);
+      font-weight: 900;
+      color: white;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      margin-bottom: 32px;
+      max-width: 820px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--teal);
+    }
+    .hero-sub {
+      font-size: 17px;
+      color: rgba(255,255,255,0.7);
+      max-width: 540px;
+      margin-bottom: 44px;
+      line-height: 1.75;
+      font-weight: 400;
+    }
+    .hero-buttons {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hero-trust {
+      display: grid;
+      grid-template-columns: repeat(2, max-content);
+      gap: 10px 40px;
+      margin-top: 48px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .trust-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: white;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .trust-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.82);
+      line-height: 1;
+    }
+    .trust-text small { display: none; }
+
+    /* ── STRIP ── */
+    .strip {
+      background: #001533;
+      border-bottom: 3px solid var(--teal);
+    }
+    .strip-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .strip-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 26px 16px;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      transition: color 0.2s, background 0.2s;
+      letter-spacing: 0.01em;
+    }
+    .strip-item:last-child { border-right: none; }
+    .strip-item:hover { color: var(--teal); background: rgba(25,194,204,0.05); }
+    .strip-item:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
+    .strip-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .strip-icon svg { width: 22px; height: 22px; }
+
+    /* ── SECTION HEADERS ── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+    .section-label.light { color: var(--teal); }
+    .section-title {
+      font-size: clamp(26px, 3.2vw, 40px);
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .section-title.light { color: white; }
+    .section-sub {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.72;
+      max-width: 560px;
+    }
+    .section-sub.light { color: rgba(255,255,255,0.6); }
+
+    /* ── SERVICES ── */
+    .services-section {
+      padding: 100px 24px;
+      background: white;
+    }
+    .services-inner { max-width: 1200px; margin: 0 auto; }
+    .services-header { margin-bottom: 56px; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 30px;
+      box-shadow: 0 1px 4px rgba(0,28,71,0.05);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.2s;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 44px rgba(0,28,71,0.1);
+      border-color: rgba(25,194,204,0.4);
+    }
+    .service-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      background: rgba(25,194,204,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      font-size: 22px;
+    }
+    .service-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+    .service-card p {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.68;
+      margin-bottom: 18px;
+    }
+    .service-link {
+      color: var(--teal);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.2s, gap 0.18s;
+    }
+    .service-link:hover { color: var(--teal-hover); gap: 9px; }
+    .service-link:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+
+    /* ── STATS ── */
+    .stats-section {
+      background: var(--navy);
+      padding: 80px 24px;
+    }
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.04);
+      border-radius: 0;
+      padding: 52px 24px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.07);
+    }
+    .stat-card:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 52px;
+      font-weight: 800;
+      color: var(--teal);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .stat-num .accent { color: var(--teal); }
+    .stat-label {
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    /* ── REVIEWS ── */
+    .reviews-section {
+      padding: 100px 24px;
+      background: var(--surface-alt);
+    }
+    .reviews-inner { max-width: 1200px; margin: 0 auto; }
+    .reviews-header { margin-bottom: 56px; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .review-card {
+      background: white;
+      border-radius: 12px;
+      padding: 32px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 6px rgba(0,28,71,0.06);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .review-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0,28,71,0.1);
+    }
+    .review-stars { color: var(--teal); font-size: 16px; margin-bottom: 14px; }
+    .review-text {
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.75;
+      margin-bottom: 22px;
+      font-style: italic;
+    }
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .review-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #002A5C;
+    }
+    .review-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .review-name { font-size: 15px; font-weight: 700; color: var(--navy); }
+    .review-meta { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 4px; margin-top: 2px; }
+    .g-blue { color: #4285F4; font-weight: 800; }
+
+    /* ── GUARANTEE ── */
+    .guarantee-section {
+      background: var(--navy);
+      padding: 100px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .guarantee-section::before {
+      content: '';
+      position: absolute;
+      top: -300px; left: 50%;
+      transform: translateX(-50%);
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(25,194,204,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .guarantee-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .guarantee-seal {
+      width: 168px;
+      height: 168px;
+      border-radius: 50%;
+      border: 3px solid var(--teal);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 44px;
+      background: rgba(25,194,204,0.08);
+      box-shadow:
+        0 0 0 10px rgba(25,194,204,0.06),
+        0 0 0 20px rgba(25,194,204,0.03);
+    }
+    .seal-pct {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--teal);
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .seal-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.58);
+      text-align: center;
+      margin-top: 5px;
+      max-width: 90px;
+      line-height: 1.3;
+    }
+    .guarantee-inner h2 {
+      font-size: clamp(26px, 3.2vw, 40px);
+      font-weight: 800;
+      color: white;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+    .guarantee-inner > p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.6);
+      max-width: 540px;
+      margin: 0 auto 40px;
+      line-height: 1.72;
+    }
+
+    /* ── SERVICE AREA ── */
+    .area-section {
+      padding: 100px 24px;
+      background: white;
+    }
+    .area-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .area-cities {
+      margin-top: 28px;
+      columns: 2;
+      column-gap: 0;
+    }
+    .area-city {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 0;
+      font-size: 15px;
+      color: var(--text);
+      font-weight: 500;
+      border-bottom: 1px solid var(--border);
+      break-inside: avoid;
+    }
+    .city-check {
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .map-box {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,28,71,0.12);
+      aspect-ratio: 4/3;
+      background: #D1DCE8;
+      position: relative;
+    }
+    .map-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .map-pin {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 20px rgba(25,194,204,0.45);
+    }
+
+    /* ── CONTACT ── */
+    .contact-section {
+      padding: 100px 24px;
+      background: var(--navy);
+    }
+    .contact-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .contact-info { padding-top: 6px; }
+    .contact-info h2 {
+      font-size: clamp(26px, 3.2vw, 40px);
+      font-weight: 800;
+      color: white;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+    .contact-info > p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.72;
+      margin-bottom: 36px;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .contact-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: rgba(25,194,204,0.12);
+      border: 1px solid rgba(25,194,204,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .contact-dtxt { color: rgba(255,255,255,0.7); font-size: 15px; font-weight: 500; }
+    .contact-dtxt a { color: rgba(255,255,255,0.7); text-decoration: none; }
+    .contact-dtxt a:hover { color: var(--teal); }
+    .contact-form {
+      background: white;
+      border-radius: 14px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+    .contact-form h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .form-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.01em;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 13px 16px;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      -webkit-appearance: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(25,194,204,0.14);
+      background: white;
+    }
+    .form-textarea { resize: vertical; min-height: 110px; }
+
+    /* ── BLOG ── */
+    .blog-section {
+      padding: 100px 24px;
+      background: var(--surface-alt);
+    }
+    .blog-inner { max-width: 1200px; margin: 0 auto; }
+    .blog-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 52px;
+      gap: 24px;
+    }
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .blog-card {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: white;
+      box-shadow: 0 1px 4px rgba(0,28,71,0.05);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      text-decoration: none;
+      display: block;
+      color: inherit;
+    }
+    .blog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,28,71,0.11);
+    }
+    .blog-img-wrap {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16/9;
+    }
+    .blog-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: transform 0.4s ease;
+    }
+    .blog-card:hover .blog-img-wrap img { transform: scale(1.04); }
+    .blog-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,28,71,0.3) 0%, transparent 50%);
+    }
+    .blog-body { padding: 24px 22px; }
+    .blog-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+    .blog-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+    .blog-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+    .blog-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .blog-read-more {
+      color: var(--teal);
+      font-weight: 600;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.2s, gap 0.18s;
+      text-decoration: none;
+    }
+    .blog-read-more:hover { color: var(--teal-hover); gap: 9px; }
+
+    /* ── FAQ ── */
+    .faq-section {
+      padding: 100px 24px;
+      background: white;
+    }
+    .faq-inner { max-width: 820px; margin: 0 auto; }
+    .faq-header { text-align: center; margin-bottom: 56px; }
+    .faq-header .section-sub { margin: 0 auto; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item {
+      background: white;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .faq-item.open {
+      border-color: rgba(25,194,204,0.4);
+      box-shadow: 0 4px 20px rgba(25,194,204,0.08);
+    }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--navy);
+      text-align: left;
+      transition: color 0.2s;
+    }
+    .faq-q:hover { color: var(--teal); }
+    .faq-q:focus-visible { outline: 2px solid var(--teal); outline-offset: -3px; border-radius: 8px; }
+    .faq-icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      color: var(--navy);
+      flex-shrink: 0;
+      line-height: 1;
+      transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), background 0.2s, color 0.2s;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      background: rgba(25,194,204,0.12);
+      color: var(--teal);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    .faq-item.open .faq-answer { max-height: 220px; }
+    .faq-answer-inner {
+      padding: 0 24px 22px;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--navy);
+      padding: 72px 24px 32px;
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 52px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-brand img {
+      height: 34px;
+      filter: brightness(0) invert(1);
+      margin-bottom: 16px;
+      display: block;
+    }
+    .footer-brand p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.38);
+      line-height: 1.68;
+      max-width: 270px;
+    }
+    .footer-col h4 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 11px; }
+    .footer-col ul a {
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+    .footer-col ul a:hover { color: var(--teal); }
+    .footer-bottom {
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-copy { font-size: 13px; color: rgba(255,255,255,0.28); }
+    .footer-legal { display: flex; gap: 20px; }
+    .footer-legal a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.28);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-legal a:hover { color: rgba(255,255,255,0.6); }
+
+    /* ── OUR WORK ── */
+    .our-work-section {
+      padding: 100px 24px;
+      background: var(--surface-alt);
+    }
+    .ow-inner { max-width: 1200px; margin: 0 auto; }
+    .ow-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .ow-content { padding-top: 6px; }
+    .ow-trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 28px;
+      margin-top: 36px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+    .ow-trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .ow-trust-check {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: white;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Gallery column */
+    .ow-gallery-col {
+      min-width: 0;
+      margin-right: -24px;
+    }
+    .ow-gallery-wrapper {
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+    .ow-gallery-wrapper:active { cursor: grabbing; }
+    .ow-gallery-track {
+      display: flex;
+      gap: 20px;
+      will-change: transform;
+      width: max-content;
+    }
+
+    /* Cards */
+    .ow-card {
+      flex-shrink: 0;
+      width: 420px;
+      height: 340px;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(0,28,71,0.05);
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s;
+    }
+    .ow-card:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 14px 44px rgba(0,28,71,0.12);
+    }
+    .ow-card img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      transition: transform 0.6s ease;
+    }
+    .ow-card:hover img { transform: scale(1.06); }
+
+    /* Permanent base gradient */
+    .ow-card-base {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,28,71,0.65) 0%, rgba(0,28,71,0.08) 45%, transparent 70%);
+      pointer-events: none;
+    }
+    /* Hover overlay */
+    .ow-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,28,71,0.95) 0%, rgba(0,28,71,0.55) 50%, rgba(0,28,71,0.05) 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .ow-card:hover .ow-card-overlay { opacity: 1; }
+
+    /* Teal accent bar */
+    .ow-card-bar {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--teal);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .ow-card:hover .ow-card-bar { transform: scaleX(1); }
+
+    /* Text reveal */
+    .ow-card-info {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 18px 18px 20px;
+      transform: translateY(6px);
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .ow-card:hover .ow-card-info { transform: translateY(0); opacity: 1; }
+    .ow-card-service {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 4px;
+    }
+    .ow-card-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px; font-weight: 700;
+      color: white; line-height: 1.25;
+      margin-bottom: 3px; letter-spacing: -0.01em;
+    }
+    .ow-card-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px; color: rgba(255,255,255,0.68); line-height: 1.4;
+    }
+
+    /* Edge fade masks */
+    .ow-mask-l, .ow-mask-r {
+      position: absolute; top: 0; bottom: 0; width: 80px; z-index: 10; pointer-events: none;
+    }
+    .ow-mask-l { left: 0; background: linear-gradient(to right, var(--surface-alt), transparent); }
+    .ow-mask-r { right: 0; background: linear-gradient(to left,  var(--surface-alt), transparent); }
+
+    /* Suppress card hover during drag */
+    .ow-is-dragging .ow-card { transition: none; }
+    .ow-is-dragging .ow-card:hover {
+      transform: none;
+      box-shadow: 0 1px 4px rgba(0,28,71,0.05);
+    }
+    .ow-is-dragging .ow-card:hover img { transform: none; }
+    .ow-is-dragging .ow-card-overlay,
+    .ow-is-dragging .ow-card:hover .ow-card-info { opacity: 0; }
+    .ow-is-dragging .ow-card:hover .ow-card-bar { transform: scaleX(0); }
+
+    @media (max-width: 1023px) {
+      .ow-grid { grid-template-columns: 1fr; gap: 40px; }
+      .ow-gallery-col { margin-right: -24px; margin-left: -24px; }
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .js-fade {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .js-fade.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── HERO BLUEPRINT BACKGROUND ─────────────────────────── */
+
+    /* Pipe drawing (stroke-dashoffset reveal) */
+    @keyframes bpDraw   { to { stroke-dashoffset: 0; } }
+    /* Element fade-in */
+    @keyframes bpFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    /* Ambient glow breathe */
+    @keyframes bpGlowBreathe {
+      0%, 100% { opacity: 0.75; }
+      50%       { opacity: 1; }
+    }
+
+    /* Staggered fade-in delay groups */
+    .bp-f1 { opacity: 0; animation: bpFadeIn 2s ease  1.5s forwards; }
+    .bp-f2 { opacity: 0; animation: bpFadeIn 2s ease  4s   forwards; }
+    .bp-f3 { opacity: 0; animation: bpFadeIn 2s ease  6s   forwards; }
+    .bp-f4 { opacity: 0; animation: bpFadeIn 1.5s ease 8s  forwards; }
+    .bp-f5 { opacity: 0; animation: bpFadeIn 1.5s ease 10s forwards; }
+    .bp-f6 { opacity: 0; animation: bpFadeIn 1.5s ease 12s forwards; }
+
+    /* Blueprint wrapper */
+    .hero-bp-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-bp {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    /* Headline ambient glow */
+    .hero-bp-glow {
+      position: absolute;
+      top: 16%; left: -10%;
+      width: 720px; height: 340px;
+      background: radial-gradient(ellipse 100% 100% at 40% 50%,
+        rgba(25,194,204,0.15) 0%,
+        rgba(25,194,204,0.06) 40%,
+        transparent 68%
+      );
+      filter: blur(64px);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: bpGlowBreathe 10s ease-in-out infinite;
+    }
+
+    /* Reduced motion: skip all animations, show content immediately */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bp-glow { animation: none !important; }
+      .bp-f1,.bp-f2,.bp-f3,.bp-f4,.bp-f5,.bp-f6 {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ NAV ═══ -->
+<nav class="site-nav" id="site-nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" aria-label="Poly Plumbing home">
+      <img src="Brand Assets/Main Logo.png" alt="Poly Plumbing Inc." />
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#service-area">Service Area</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="tel:9165550100" class="nav-phone">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        (916) 555-0100
+      </a>
+      <a href="#contact" class="btn btn-amber">Get a Free Quote</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- ── Premium Architectural Plumbing Blueprint Background ── -->
+  <div class="hero-bp-wrap" aria-hidden="true">
+    <div class="hero-bp-glow"></div>
+    <svg class="hero-bp" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Fine 24px minor grid -->
+        <pattern id="bp-g-min" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+          <path d="M24 0L0 0 0 24" fill="none" stroke="#19C2CC" stroke-width="0.22"/>
+        </pattern>
+        <!-- 120px major grid referencing minor -->
+        <pattern id="bp-g-maj" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
+          <rect width="120" height="120" fill="url(#bp-g-min)"/>
+          <path d="M120 0L0 0 0 120" fill="none" stroke="#19C2CC" stroke-width="0.55"/>
+        </pattern>
+        <!-- Left-fade mask: blueprint invisible on left (text area), visible on right -->
+        <linearGradient id="bp-mask-g" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%"   stop-color="black"/>
+          <stop offset="22%"  stop-color="black" stop-opacity="0.97"/>
+          <stop offset="40%"  stop-color="black" stop-opacity="0.5"/>
+          <stop offset="54%"  stop-color="white"/>
+          <stop offset="100%" stop-color="white"/>
+        </linearGradient>
+        <mask id="bp-lm">
+          <rect width="1440" height="700" fill="url(#bp-mask-g)"/>
+        </mask>
+        <!-- Ambient blur for glow ellipse -->
+        <filter id="bp-amb" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="90"/>
+        </filter>
+        <!-- Tight pipe glow filter -->
+        <filter id="bp-pg" x="-20%" y="-100%" width="140%" height="300%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- Ambient right-side glow -->
+      <ellipse cx="1060" cy="300" rx="480" ry="360" fill="rgba(25,194,204,0.16)" filter="url(#bp-amb)"/>
+
+      <!-- Blueprint grid (masked, invisible on left) -->
+      <rect width="1440" height="700" fill="url(#bp-g-maj)" opacity="0.05" mask="url(#bp-lm)"/>
+
+      <!-- ══════════════ ALL SCHEMATIC CONTENT (left-fade masked) ══════════════ -->
+      <g mask="url(#bp-lm)">
+
+        <!-- ── Room outlines ── -->
+        <rect x="694" y="300" width="384" height="252" fill="none" stroke="#19C2CC" stroke-width="0.7" stroke-opacity="0.18"/>
+        <rect x="1102" y="320" width="196" height="232" fill="none" stroke="#19C2CC" stroke-width="0.7" stroke-opacity="0.18"/>
+        <!-- Centerline through bath cluster -->
+        <line x1="694" y1="392" x2="1078" y2="392" stroke="#19C2CC" stroke-width="0.35" stroke-opacity="0.06" stroke-dasharray="12 4 2 4"/>
+        <!-- Room labels -->
+        <text x="886" y="292" class="bp-f4" font-family="'Courier New',monospace" font-size="6" fill="#19C2CC" fill-opacity="0.2" text-anchor="middle" letter-spacing="1.8">BATH / UTILITY</text>
+        <text x="1200" y="311" class="bp-f4" font-family="'Courier New',monospace" font-size="6" fill="#19C2CC" fill-opacity="0.2" text-anchor="middle" letter-spacing="1.8">KITCHEN</text>
+
+        <!-- ── 2" CW Supply Main (drawn left, solid) ── -->
+        <path id="cw-mp" d="M1440,128 L534,128" fill="none" stroke="#19C2CC" stroke-width="2" stroke-opacity="0.32"
+              style="stroke-dasharray:906;stroke-dashoffset:906;animation:bpDraw 9s ease 0.4s forwards"/>
+        <text x="1432" y="121" class="bp-f1" font-family="'Courier New',monospace" font-size="5.5" fill="#19C2CC" fill-opacity="0.36" text-anchor="end" letter-spacing="0.3">2" CW SUPPLY MAIN</text>
+        <!-- Pipe id tags -->
+        <text x="840"  y="121" class="bp-f3" font-family="'Courier New',monospace" font-size="5" fill="#19C2CC" fill-opacity="0.16" text-anchor="middle">CW</text>
+        <text x="1040" y="121" class="bp-f3" font-family="'Courier New',monospace" font-size="5" fill="#19C2CC" fill-opacity="0.16" text-anchor="middle">CW</text>
+        <text x="1240" y="121" class="bp-f3" font-family="'Courier New',monospace" font-size="5" fill="#19C2CC" fill-opacity="0.16" text-anchor="middle">CW</text>
+
+        <!-- ── 1½" HW Supply Main (dashed, fade in) ── -->
+        <line x1="1440" y1="154" x2="648" y2="154" class="bp-f2"
+              stroke="#19C2CC" stroke-width="1.6" stroke-opacity="0.24" stroke-dasharray="9 5"/>
+        <text x="1432" y="147" class="bp-f2" font-family="'Courier New',monospace" font-size="5.5" fill="#19C2CC" fill-opacity="0.26" text-anchor="end" letter-spacing="0.3">1½" HW SUPPLY MAIN</text>
+        <text x="840"  y="148" class="bp-f3" font-family="'Courier New',monospace" font-size="5" fill="#19C2CC" fill-opacity="0.13" text-anchor="middle">HW</text>
+        <text x="1040" y="148" class="bp-f3" font-family="'Courier New',monospace" font-size="5" fill="#19C2CC" fill-opacity="0.13" text-anchor="middle">HW</text>
+
+        <!-- ── CW branch → Laundry (x=748) ── -->
+        <line x1="748" y1="128" x2="748" y2="374"
+              stroke="#19C2CC" stroke-width="1.1" stroke-opacity="0.22"
+              style="stroke-dasharray:246;stroke-dashoffset:246;animation:bpDraw 5s ease 4s forwards"/>
+        <!-- HW branch → Laundry (dashed) -->
+        <line x1="766" y1="154" x2="766" y2="374" class="bp-f3"
+              stroke="#19C2CC" stroke-width="0.9" stroke-opacity="0.18" stroke-dasharray="7 4"/>
+        <!-- Gate valve CW -->
+        <g transform="translate(748,128)" stroke="#19C2CC" fill="#001533">
+          <polygon points="-5.5,-3.5 0,0 -5.5,3.5" stroke-width="0.9" stroke-opacity="0.42"/>
+          <polygon points="5.5,-3.5 0,0 5.5,3.5"  stroke-width="0.9" stroke-opacity="0.42"/>
+          <line x1="0" y1="-3.5" x2="0" y2="-8"   stroke-width="0.7" stroke-opacity="0.2"/>
+        </g>
+
+        <!-- ── CW branch → Bathroom (x=888) ── -->
+        <line x1="888" y1="128" x2="888" y2="402"
+              stroke="#19C2CC" stroke-width="1.1" stroke-opacity="0.22"
+              style="stroke-dasharray:274;stroke-dashoffset:274;animation:bpDraw 5.5s ease 4.5s forwards"/>
+        <line x1="906" y1="154" x2="906" y2="402" class="bp-f3"
+              stroke="#19C2CC" stroke-width="0.9" stroke-opacity="0.18" stroke-dasharray="7 4"/>
+        <g transform="translate(888,128)" stroke="#19C2CC" fill="#001533">
+          <polygon points="-5.5,-3.5 0,0 -5.5,3.5" stroke-width="0.9" stroke-opacity="0.42"/>
+          <polygon points="5.5,-3.5 0,0 5.5,3.5"  stroke-width="0.9" stroke-opacity="0.42"/>
+          <line x1="0" y1="-3.5" x2="0" y2="-8"   stroke-width="0.7" stroke-opacity="0.2"/>
+        </g>
+
+        <!-- ── CW branch → Kitchen (x=1140) ── -->
+        <line x1="1140" y1="128" x2="1140" y2="360"
+              stroke="#19C2CC" stroke-width="1.1" stroke-opacity="0.22"
+              style="stroke-dasharray:232;stroke-dashoffset:232;animation:bpDraw 5s ease 5s forwards"/>
+        <line x1="1158" y1="154" x2="1158" y2="360" class="bp-f3"
+              stroke="#19C2CC" stroke-width="0.9" stroke-opacity="0.18" stroke-dasharray="7 4"/>
+        <g transform="translate(1140,128)" stroke="#19C2CC" fill="#001533">
+          <polygon points="-5.5,-3.5 0,0 -5.5,3.5" stroke-width="0.9" stroke-opacity="0.42"/>
+          <polygon points="5.5,-3.5 0,0 5.5,3.5"  stroke-width="0.9" stroke-opacity="0.42"/>
+          <line x1="0" y1="-3.5" x2="0" y2="-8"   stroke-width="0.7" stroke-opacity="0.2"/>
+        </g>
+
+        <!-- ── CW branch → Water Heater (x=1330) ── -->
+        <line x1="1330" y1="128" x2="1330" y2="244"
+              stroke="#19C2CC" stroke-width="1.1" stroke-opacity="0.16"
+              style="stroke-dasharray:116;stroke-dashoffset:116;animation:bpDraw 3s ease 3s forwards"/>
+        <!-- HW hot-out from WH up to main -->
+        <line x1="1352" y1="270" x2="1352" y2="154" class="bp-f2"
+              stroke="#19C2CC" stroke-width="0.85" stroke-opacity="0.12" stroke-dasharray="7 4"/>
+        <g transform="translate(1330,128)" stroke="#19C2CC" fill="#001533">
+          <polygon points="-5.5,-3.5 0,0 -5.5,3.5" stroke-width="0.9" stroke-opacity="0.42"/>
+          <polygon points="5.5,-3.5 0,0 5.5,3.5"  stroke-width="0.9" stroke-opacity="0.42"/>
+          <line x1="0" y1="-3.5" x2="0" y2="-8"   stroke-width="0.7" stroke-opacity="0.2"/>
+        </g>
+
+        <!-- ── Water Heater WH-1 ── -->
+        <g class="bp-f2">
+          <circle cx="1330" cy="272" r="28" fill="none" stroke="#19C2CC" stroke-width="1.4" stroke-opacity="0.38"/>
+          <circle cx="1330" cy="272" r="14" fill="none" stroke="#19C2CC" stroke-width="0.6" stroke-opacity="0.17"/>
+          <line x1="1321" y1="272" x2="1339" y2="272" stroke="#19C2CC" stroke-width="0.7" stroke-opacity="0.17"/>
+          <line x1="1330" y1="263" x2="1330" y2="281" stroke="#19C2CC" stroke-width="0.7" stroke-opacity="0.17"/>
+        </g>
+        <text x="1330" y="234" class="bp-f3" font-family="'Courier New',monospace" font-size="7" fill="#19C2CC" fill-opacity="0.32" text-anchor="middle" letter-spacing="0.5">WH-1</text>
+        <text x="1330" y="224" class="bp-f4" font-family="'Courier New',monospace" font-size="5" fill="#19C2CC" fill-opacity="0.2" text-anchor="middle">50 GAL GAS</text>
+
+        <!-- ── Fixture: Laundry Washer ── -->
+        <g class="bp-f4">
+          <rect x="730" y="384" width="36" height="36" fill="none" stroke="#19C2CC" stroke-width="1" stroke-opacity="0.32" rx="2"/>
+          <circle cx="748" cy="402" r="12" fill="none" stroke="#19C2CC" stroke-width="0.5" stroke-opacity="0.15"/>
+          <circle cx="748" cy="402" r="5"  fill="none" stroke="#19C2CC" stroke-width="0.4" stroke-opacity="0.12"/>
+        </g>
+        <text x="748" y="430" class="bp-f5" font-family="'Courier New',monospace" font-size="5" fill="#19C2CC" fill-opacity="0.2" text-anchor="middle">WASHER</text>
+
+        <!-- ── Fixture: Bathtub ── -->
+        <g class="bp-f4">
+          <rect x="798" y="406" width="56" height="26" fill="none" stroke="#19C2CC" stroke-width="1" stroke-opacity="0.32" rx="4"/>
+          <ellipse cx="828" cy="419" rx="20" ry="10" fill="none" stroke="#19C2CC" stroke-width="0.5" stroke-opacity="0.14"/>
+          <circle cx="808" cy="419" r="2.5" fill="none" stroke="#19C2CC" stroke-width="0.5" stroke-opacity="0.14"/>
+        </g>
+        <text x="826" y="442" class="bp-f5" font-family="'Courier New',monospace" font-size="5" fill="#19C2CC" fill-opacity="0.2" text-anchor="middle">TUB</text>
+
+        <!-- ── Fixture: WC ── -->
+        <g class="bp-f4">
+          <rect x="884" y="416" width="24" height="14" fill="none" stroke="#19C2CC" stroke-width="1" stroke-opacity="0.32"/>
+          <ellipse cx="896" cy="440" rx="13" ry="16" fill="none" stroke="#19C2CC" stroke-width="1" stroke-opacity="0.32"/>
+          <ellipse cx="896" cy="441" rx="10" ry="13" fill="none" stroke="#19C2CC" stroke-width="0.4" stroke-opacity="0.13"/>
+        </g>
+        <text x="896" y="465" class="bp-f5" font-family="'Courier New',monospace" font-size="5" fill="#19C2CC" fill-opacity="0.2" text-anchor="middle">WC</text>
+
+        <!-- ── Fixture: Lavatory ── -->
+        <g class="bp-f4">
+          <rect x="948" y="406" width="26" height="26" fill="none" stroke="#19C2CC" stroke-width="1" stroke-opacity="0.32" rx="6"/>
+          <circle cx="961" cy="420" r="5"   fill="none" stroke="#19C2CC" stroke-width="0.5" stroke-opacity="0.14"/>
+          <circle cx="961" cy="420" r="2"   fill="none" stroke="#19C2CC" stroke-width="0.4" stroke-opacity="0.12"/>
+        </g>
+        <text x="961" y="442" class="bp-f5" font-family="'Courier New',monospace" font-size="5" fill="#19C2CC" fill-opacity="0.2" text-anchor="middle">LAV</text>
+
+        <!-- ── Fixture: Shower valve ── -->
+        <g class="bp-f4">
+          <rect x="1010" y="370" width="38" height="38" fill="none" stroke="#19C2CC" stroke-width="1" stroke-opacity="0.32"/>
+          <line x1="1020" y1="389" x2="1038" y2="389" stroke="#19C2CC" stroke-width="0.7" stroke-opacity="0.18"/>
+          <line x1="1029" y1="380" x2="1029" y2="398" stroke="#19C2CC" stroke-width="0.7" stroke-opacity="0.18"/>
+          <circle cx="1029" cy="389" r="5"  fill="none" stroke="#19C2CC" stroke-width="0.5" stroke-opacity="0.16"/>
+          <circle cx="1042" cy="402" r="3"  fill="none" stroke="#19C2CC" stroke-width="0.4" stroke-opacity="0.12"/>
+        </g>
+        <text x="1029" y="418" class="bp-f5" font-family="'Courier New',monospace" font-size="5" fill="#19C2CC" fill-opacity="0.2" text-anchor="middle">SHW</text>
+
+        <!-- ── Fixture: Kitchen double sink ── -->
+        <g class="bp-f4">
+          <rect x="1152" y="364" width="64" height="28" fill="none" stroke="#19C2CC" stroke-width="1" stroke-opacity="0.32"/>
+          <line x1="1184" y1="364" x2="1184" y2="392" stroke="#19C2CC" stroke-width="0.5" stroke-opacity="0.13"/>
+          <circle cx="1168" cy="378" r="4.5" fill="none" stroke="#19C2CC" stroke-width="0.4" stroke-opacity="0.14"/>
+          <circle cx="1200" cy="378" r="4.5" fill="none" stroke="#19C2CC" stroke-width="0.4" stroke-opacity="0.14"/>
+        </g>
+        <text x="1184" y="402" class="bp-f5" font-family="'Courier New',monospace" font-size="5" fill="#19C2CC" fill-opacity="0.2" text-anchor="middle">KITCHEN SINK</text>
+
+        <!-- ── 4" ABS DWV Main (dashed, fade in) ── -->
+        <path id="dwv-mp" d="M694,490 L1440,490" class="bp-f3"
+              fill="none" stroke="#19C2CC" stroke-width="2.2" stroke-opacity="0.22" stroke-dasharray="14 6"/>
+        <text x="1432" y="484" class="bp-f4" font-family="'Courier New',monospace" font-size="5.5" fill="#19C2CC" fill-opacity="0.2" text-anchor="end" letter-spacing="0.3">4" ABS DWV MAIN</text>
+
+        <!-- DWV branch drops from fixtures → main -->
+        <line x1="748"  y1="420" x2="748"  y2="490" class="bp-f3" stroke="#19C2CC" stroke-width="1.2" stroke-opacity="0.18" stroke-dasharray="10 5"/>
+        <line x1="896"  y1="458" x2="896"  y2="490" class="bp-f3" stroke="#19C2CC" stroke-width="1.4" stroke-opacity="0.2" stroke-dasharray="10 5"/>
+        <line x1="961"  y1="432" x2="961"  y2="490" class="bp-f3" stroke="#19C2CC" stroke-width="1.2" stroke-opacity="0.18" stroke-dasharray="10 5"/>
+        <line x1="1029" y1="408" x2="1029" y2="490" class="bp-f3" stroke="#19C2CC" stroke-width="1.2" stroke-opacity="0.18" stroke-dasharray="10 5"/>
+        <line x1="1184" y1="392" x2="1184" y2="490" class="bp-f3" stroke="#19C2CC" stroke-width="1.2" stroke-opacity="0.18" stroke-dasharray="10 5"/>
+
+        <!-- P-trap U symbols at fixture drains -->
+        <path d="M956,428 Q961,440 966,428" class="bp-f4" fill="none" stroke="#19C2CC" stroke-width="1" stroke-opacity="0.2"/>
+        <path d="M1024,404 Q1029,416 1034,404" class="bp-f4" fill="none" stroke="#19C2CC" stroke-width="1" stroke-opacity="0.2"/>
+        <path d="M743,416 Q748,428 753,416"   class="bp-f4" fill="none" stroke="#19C2CC" stroke-width="1" stroke-opacity="0.2"/>
+        <path d="M1179,388 Q1184,400 1189,388" class="bp-f4" fill="none" stroke="#19C2CC" stroke-width="1" stroke-opacity="0.2"/>
+
+        <!-- Cleanout access symbols on DWV main -->
+        <g class="bp-f5">
+          <circle cx="756"  cy="490" r="7" fill="none" stroke="#19C2CC" stroke-width="0.8" stroke-opacity="0.2"/>
+          <circle cx="1166" cy="490" r="7" fill="none" stroke="#19C2CC" stroke-width="0.8" stroke-opacity="0.2"/>
+        </g>
+        <text x="756"  y="506" class="bp-f5" font-family="'Courier New',monospace" font-size="5" fill="#19C2CC" fill-opacity="0.18" text-anchor="middle">CO</text>
+        <text x="1166" y="506" class="bp-f5" font-family="'Courier New',monospace" font-size="5" fill="#19C2CC" fill-opacity="0.18" text-anchor="middle">CO</text>
+
+        <!-- ── Vent lines (dot-dash, going to roof) ── -->
+        <line x1="876"  y1="0"   x2="876"  y2="416" stroke="#19C2CC" stroke-width="0.5" stroke-opacity="0.07" stroke-dasharray="2.5 7"/>
+        <line x1="1204" y1="0"   x2="1204" y2="320" stroke="#19C2CC" stroke-width="0.45" stroke-opacity="0.06" stroke-dasharray="2.5 7"/>
+        <text x="883" y="52" class="bp-f5" font-family="'Courier New',monospace" font-size="4.5" fill="#19C2CC" fill-opacity="0.14" letter-spacing="0.3">↑ VENT THRU ROOF</text>
+
+        <!-- ── Dimension lines ── -->
+        <!-- WC ↔ LAV horizontal -->
+        <g class="bp-f5">
+          <line x1="897" y1="471" x2="960" y2="471" stroke="#19C2CC" stroke-width="0.6" stroke-opacity="0.17"/>
+          <line x1="896" y1="465" x2="896" y2="479" stroke="#19C2CC" stroke-width="0.5" stroke-opacity="0.12"/>
+          <line x1="961" y1="465" x2="961" y2="479" stroke="#19C2CC" stroke-width="0.5" stroke-opacity="0.12"/>
+          <polygon points="897,471 905,468 905,474" fill="#19C2CC" fill-opacity="0.15"/>
+          <polygon points="960,471 952,468 952,474" fill="#19C2CC" fill-opacity="0.15"/>
+        </g>
+        <text x="929" y="467" class="bp-f5" font-family="'Courier New',monospace" font-size="5.5" fill="#19C2CC" fill-opacity="0.24" text-anchor="middle">2'-6"</text>
+        <!-- Room overall horizontal -->
+        <g class="bp-f5">
+          <line x1="696" y1="558" x2="1078" y2="558" stroke="#19C2CC" stroke-width="0.6" stroke-opacity="0.14"/>
+          <line x1="694" y1="552" x2="694" y2="566" stroke="#19C2CC" stroke-width="0.5" stroke-opacity="0.1"/>
+          <line x1="1078" y1="552" x2="1078" y2="566" stroke="#19C2CC" stroke-width="0.5" stroke-opacity="0.1"/>
+          <polygon points="697,558 705,555 705,561" fill="#19C2CC" fill-opacity="0.13"/>
+          <polygon points="1077,558 1069,555 1069,561" fill="#19C2CC" fill-opacity="0.13"/>
+        </g>
+        <text x="887" y="554" class="bp-f5" font-family="'Courier New',monospace" font-size="5.5" fill="#19C2CC" fill-opacity="0.2" text-anchor="middle">16'-0"</text>
+        <!-- Vertical: CW main to room floor -->
+        <g class="bp-f5">
+          <line x1="666" y1="130" x2="666" y2="300" stroke="#19C2CC" stroke-width="0.6" stroke-opacity="0.13"/>
+          <line x1="658" y1="128" x2="674" y2="128" stroke="#19C2CC" stroke-width="0.5" stroke-opacity="0.1"/>
+          <line x1="658" y1="300" x2="674" y2="300" stroke="#19C2CC" stroke-width="0.5" stroke-opacity="0.1"/>
+        </g>
+        <text x="659" y="217" class="bp-f5" font-family="'Courier New',monospace" font-size="5" fill="#19C2CC" fill-opacity="0.18" text-anchor="middle" transform="rotate(-90,659,217)">7'-2"</text>
+
+        <!-- ── Detail reference bubbles ── -->
+        <g class="bp-f6">
+          <circle cx="1068" cy="474" r="10.5" fill="none" stroke="#19C2CC" stroke-width="1" stroke-opacity="0.32"/>
+          <line x1="1068" y1="463" x2="1068" y2="452" stroke="#19C2CC" stroke-width="0.5" stroke-opacity="0.14"/>
+        </g>
+        <text x="1068" y="478" class="bp-f6" font-family="'Courier New',monospace" font-size="7" fill="#19C2CC" fill-opacity="0.3" text-anchor="middle">A</text>
+        <g class="bp-f6">
+          <circle cx="828" cy="142" r="10.5" fill="none" stroke="#19C2CC" stroke-width="1" stroke-opacity="0.32"/>
+        </g>
+        <text x="828" y="146" class="bp-f6" font-family="'Courier New',monospace" font-size="7" fill="#19C2CC" fill-opacity="0.3" text-anchor="middle">B</text>
+
+        <!-- Section cut indicator -->
+        <line x1="676" y1="392" x2="696" y2="392" class="bp-f5" stroke="#19C2CC" stroke-width="0.9" stroke-opacity="0.18" stroke-dasharray="5 3"/>
+        <polygon points="677,392 685,388 685,396" class="bp-f5" fill="#19C2CC" fill-opacity="0.16"/>
+        <text x="668" y="395" class="bp-f5" font-family="'Courier New',monospace" font-size="7" fill="#19C2CC" fill-opacity="0.22" text-anchor="middle">A</text>
+
+        <!-- ── North arrow ── -->
+        <g class="bp-f4" transform="translate(1192,106)">
+          <circle cx="0" cy="0" r="14" fill="none" stroke="#19C2CC" stroke-width="0.6" stroke-opacity="0.2"/>
+          <line x1="0" y1="10" x2="0" y2="-4" stroke="#19C2CC" stroke-width="0.8" stroke-opacity="0.22"/>
+          <polygon points="0,-7 -4,4 0,1 4,4" fill="#19C2CC" fill-opacity="0.18"/>
+        </g>
+        <text x="1192" y="88" class="bp-f4" font-family="'Courier New',monospace" font-size="8" fill="#19C2CC" fill-opacity="0.28" text-anchor="middle">N</text>
+
+        <!-- ── Title block ── -->
+        <g class="bp-f6">
+          <rect x="1246" y="630" width="190" height="62" fill="none" stroke="#19C2CC" stroke-width="0.7" stroke-opacity="0.17"/>
+          <line x1="1246" y1="652" x2="1436" y2="652" stroke="#19C2CC" stroke-width="0.4" stroke-opacity="0.11"/>
+          <line x1="1246" y1="666" x2="1436" y2="666" stroke="#19C2CC" stroke-width="0.4" stroke-opacity="0.11"/>
+          <line x1="1246" y1="679" x2="1436" y2="679" stroke="#19C2CC" stroke-width="0.4" stroke-opacity="0.11"/>
+          <line x1="1342" y1="652" x2="1342" y2="692" stroke="#19C2CC" stroke-width="0.4" stroke-opacity="0.1"/>
+        </g>
+        <text x="1341" y="645" class="bp-f6" font-family="'Courier New',monospace" font-size="7"   fill="#19C2CC" fill-opacity="0.32" text-anchor="middle" letter-spacing="1.2">PLUMBING PLAN</text>
+        <text x="1263" y="661" class="bp-f6" font-family="'Courier New',monospace" font-size="5"   fill="#19C2CC" fill-opacity="0.2"  letter-spacing="0.3">SCALE: 1/4"=1'-0"</text>
+        <text x="1263" y="675" class="bp-f6" font-family="'Courier New',monospace" font-size="5"   fill="#19C2CC" fill-opacity="0.2"  letter-spacing="0.3">POLY PLUMBING INC.</text>
+        <text x="1263" y="688" class="bp-f6" font-family="'Courier New',monospace" font-size="5"   fill="#19C2CC" fill-opacity="0.2"  letter-spacing="0.3">SHEET P-1 OF 3</text>
+        <text x="1389" y="661" class="bp-f6" font-family="'Courier New',monospace" font-size="5"   fill="#19C2CC" fill-opacity="0.18" text-anchor="middle">DATE</text>
+        <text x="1389" y="675" class="bp-f6" font-family="'Courier New',monospace" font-size="5"   fill="#19C2CC" fill-opacity="0.18" text-anchor="middle">REV.</text>
+
+        <!-- Scale bar -->
+        <g class="bp-f6" transform="translate(1256,622)" stroke="#19C2CC" stroke-opacity="0.18" fill="none">
+          <line x1="0"  y1="0" x2="96" y2="0" stroke-width="0.6"/>
+          <line x1="0"  y1="-4" x2="0"  y2="4" stroke-width="0.7"/>
+          <line x1="24" y1="-3" x2="24" y2="3" stroke-width="0.5"/>
+          <line x1="48" y1="-3" x2="48" y2="3" stroke-width="0.5"/>
+          <line x1="96" y1="-4" x2="96" y2="4" stroke-width="0.7"/>
+        </g>
+        <text x="1256" y="614" class="bp-f6" font-family="'Courier New',monospace" font-size="4" fill="#19C2CC" fill-opacity="0.2" text-anchor="middle">0</text>
+        <text x="1280" y="614" class="bp-f6" font-family="'Courier New',monospace" font-size="4" fill="#19C2CC" fill-opacity="0.2" text-anchor="middle">1'</text>
+        <text x="1304" y="614" class="bp-f6" font-family="'Courier New',monospace" font-size="4" fill="#19C2CC" fill-opacity="0.2" text-anchor="middle">2'</text>
+        <text x="1352" y="614" class="bp-f6" font-family="'Courier New',monospace" font-size="4" fill="#19C2CC" fill-opacity="0.2" text-anchor="middle">4'</text>
+
+        <!-- ── T-junction nodes on mains ── -->
+        <g fill="#19C2CC">
+          <circle cx="748"  cy="128" r="2.5" fill-opacity="0.3"/>
+          <circle cx="888"  cy="128" r="2.5" fill-opacity="0.3"/>
+          <circle cx="1140" cy="128" r="2.5" fill-opacity="0.3"/>
+          <circle cx="1330" cy="128" r="2.5" fill-opacity="0.3"/>
+          <circle cx="766"  cy="154" r="2"   fill-opacity="0.24"/>
+          <circle cx="906"  cy="154" r="2"   fill-opacity="0.24"/>
+          <circle cx="1158" cy="154" r="2"   fill-opacity="0.24"/>
+          <circle cx="1352" cy="154" r="2"   fill-opacity="0.24"/>
+          <circle cx="748"  cy="490" r="2.5" fill-opacity="0.22"/>
+          <circle cx="896"  cy="490" r="2.5" fill-opacity="0.22"/>
+          <circle cx="961"  cy="490" r="2.5" fill-opacity="0.22"/>
+          <circle cx="1029" cy="490" r="2.5" fill-opacity="0.22"/>
+          <circle cx="1184" cy="490" r="2.5" fill-opacity="0.22"/>
+        </g>
+
+        <!-- ── Junction pulse rings ── -->
+        <circle cx="748"  cy="128" r="2.5" fill="none" stroke="#19C2CC" stroke-width="1">
+          <animate attributeName="r" values="2.5;10;2.5" dur="5s" begin="3s"   repeatCount="indefinite"/>
+          <animate attributeName="stroke-opacity" values="0.42;0;0.42" dur="5s" begin="3s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="888"  cy="128" r="2.5" fill="none" stroke="#19C2CC" stroke-width="1">
+          <animate attributeName="r" values="2.5;10;2.5" dur="5s" begin="4.3s" repeatCount="indefinite"/>
+          <animate attributeName="stroke-opacity" values="0.42;0;0.42" dur="5s" begin="4.3s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="1140" cy="128" r="2.5" fill="none" stroke="#19C2CC" stroke-width="1">
+          <animate attributeName="r" values="2.5;10;2.5" dur="5s" begin="5.8s" repeatCount="indefinite"/>
+          <animate attributeName="stroke-opacity" values="0.42;0;0.42" dur="5s" begin="5.8s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="1330" cy="272" r="3" fill="none" stroke="#19C2CC" stroke-width="1">
+          <animate attributeName="r" values="3;14;3" dur="6s" begin="5s" repeatCount="indefinite"/>
+          <animate attributeName="stroke-opacity" values="0.38;0;0.38" dur="6s" begin="5s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="896" cy="490" r="2.5" fill="none" stroke="#19C2CC" stroke-width="0.8">
+          <animate attributeName="r" values="2.5;9;2.5" dur="7s" begin="9s" repeatCount="indefinite"/>
+          <animate attributeName="stroke-opacity" values="0.3;0;0.3" dur="7s" begin="9s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- ── Flowing water particles ── -->
+        <!-- CW main: 3 particles, staggered -->
+        <circle r="2.2" fill="#19C2CC">
+          <animate attributeName="fill-opacity" values="0;0.55;0.55;0" keyTimes="0;0.08;0.92;1" dur="9s" begin="11s" repeatCount="indefinite"/>
+          <animateMotion dur="9s" begin="11s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#cw-mp"/></animateMotion>
+        </circle>
+        <circle r="1.8" fill="#19C2CC">
+          <animate attributeName="fill-opacity" values="0;0.45;0.45;0" keyTimes="0;0.08;0.92;1" dur="9s" begin="14s" repeatCount="indefinite"/>
+          <animateMotion dur="9s" begin="14s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#cw-mp"/></animateMotion>
+        </circle>
+        <circle r="1.6" fill="#19C2CC">
+          <animate attributeName="fill-opacity" values="0;0.4;0.4;0" keyTimes="0;0.08;0.92;1" dur="9s" begin="17.5s" repeatCount="indefinite"/>
+          <animateMotion dur="9s" begin="17.5s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#cw-mp"/></animateMotion>
+        </circle>
+        <!-- DWV main: 2 particles, slower -->
+        <circle r="2" fill="#19C2CC">
+          <animate attributeName="fill-opacity" values="0;0.32;0.32;0" keyTimes="0;0.1;0.9;1" dur="13s" begin="13s" repeatCount="indefinite"/>
+          <animateMotion dur="13s" begin="13s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#dwv-mp"/></animateMotion>
+        </circle>
+        <circle r="1.6" fill="#19C2CC">
+          <animate attributeName="fill-opacity" values="0;0.28;0.28;0" keyTimes="0;0.1;0.9;1" dur="13s" begin="19s" repeatCount="indefinite"/>
+          <animateMotion dur="13s" begin="19s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#dwv-mp"/></animateMotion>
+        </circle>
+
+      </g><!-- /mask group -->
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Sacramento's Trusted Plumbing Experts
+    </div>
+    <h1>Reliable Service.<br><em>Honest Pricing.</em><br>Lasting Results.</h1>
+    <p class="hero-sub">
+      Licensed, insured, and available 24/7. From emergency repairs to complete installations, Poly Plumbing delivers dependable plumbing solutions throughout the Sacramento region.
+    </p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn btn-amber-lg">Schedule Service</a>
+      <a href="#contact" class="btn btn-outline-white">Get Free Estimate</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item">
+        <div class="trust-icon">✓</div>
+        <div class="trust-text">500+ Happy Customers</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">✓</div>
+        <div class="trust-text">Licensed &amp; Insured</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">✓</div>
+        <div class="trust-text">24/7 Emergency Service</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">✓</div>
+        <div class="trust-text">Locally Owned &amp; Operated</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ STRIP ═══ -->
+<div class="strip">
+  <div class="strip-inner">
+    <a href="#services" class="strip-item">
+      <div class="strip-icon">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </div>
+      New Construction
+    </a>
+    <a href="#services" class="strip-item">
+      <div class="strip-icon">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M17 2H7C5.9 2 5 2.9 5 4v16c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-5 15c-1.66 0-3-1.34-3-3 0-2 3-5.4 3-5.4s3 3.4 3 5.4c0 1.66-1.34 3-3 3z"/></svg>
+      </div>
+      Water Heaters
+    </a>
+    <a href="#services" class="strip-item">
+      <div class="strip-icon">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+      </div>
+      Remodels
+    </a>
+    <a href="#services" class="strip-item">
+      <div class="strip-icon">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M19.48 12.35c-1.57-4.08-7.16-4.3-5.81-10.23.1-.44-.37-.78-.75-.55C9.29 3.71 6.68 8 8.87 13.62c.18.46-.36.89-.75.59-1.81-1.37-2-3.34-1.84-4.75.06-.52-.62-.77-.91-.34C4.69 10.16 4 11.84 4 14c0 4.22 3.8 7.99 8 8 4.22.01 8-3.77 8-8 0-1.25-.26-2.44-.52-3.65z"/></svg>
+      </div>
+      Repiping
+    </a>
+    <a href="#contact" class="strip-item">
+      <div class="strip-icon">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+      </div>
+      Emergency 24/7
+    </a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ SERVICES ═══ -->
+<section class="services-section" id="services">
+  <div class="services-inner">
+    <div class="services-header">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">A wide range of services</h2>
+      <p class="section-sub">From new construction and full remodels to repiping and emergency repairs, our licensed plumbers deliver clean, code-compliant work throughout the Sacramento area.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon-box">🏗️</div>
+        <h3>New Construction &amp; ADUs</h3>
+        <p>Complete plumbing systems for new homes, custom builds, ADUs, and multi-unit developments. From underground rough-ins to final fixture installation, we deliver code-compliant plumbing built to last.</p>
+        <a href="#contact" class="service-link">Learn More →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon-box">🔥</div>
+        <h3>Water Heater Installation &amp; Repair</h3>
+        <p>Tank and tankless water heater installs, repairs, and replacements. We work with all major brands and offer same-day service.</p>
+        <a href="#contact" class="service-link">Book Service →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon-box">🔨</div>
+        <h3>Remodels &amp; Additions</h3>
+        <p>Expert plumbing for kitchen remodels, bathroom renovations, home additions, and layout changes. We coordinate every phase to ensure a smooth and professional installation.</p>
+        <a href="#contact" class="service-link">Learn More →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon-box">🔧</div>
+        <h3>Pipe Repair &amp; Repiping</h3>
+        <p>Full-home repiping in copper or PEX. We re-route and repair broken, corroded, or aging pipes with minimal disruption to your home.</p>
+        <a href="#contact" class="service-link">Book Service →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon-box">🛠️</div>
+        <h3>Whole-Home Repiping</h3>
+        <p>Upgrade aging or failing plumbing with a complete PEX or copper repipe. Improve water flow, reliability, and long-term performance throughout your home.</p>
+        <a href="#contact" class="service-link">Learn More →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon-box">⚡</div>
+        <h3>Emergency Plumbing</h3>
+        <p>Burst pipes, sewage backups, and flooding don't wait — neither do we. Our emergency team is available 24 hours a day, 7 days a week.</p>
+        <a href="#contact" class="service-link">Call Now →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ OUR WORK ═══ -->
+<section class="our-work-section" id="our-work" aria-labelledby="ow-heading">
+  <div class="ow-inner">
+    <div class="ow-grid">
+
+      <!-- LEFT: copy + CTA -->
+      <div class="ow-content">
+        <p class="section-label">Our Work</p>
+        <h2 class="section-title" id="ow-heading">See The Quality<br>Behind Every Job</h2>
+        <p class="section-sub" style="margin-bottom:36px;">
+          From leak repairs and water heater installations to sewer replacements and full repipes,
+          we take pride in delivering clean, professional workmanship throughout the Sacramento area.
+        </p>
+        <a href="#contact" class="btn btn-amber-lg">
+          View More Projects
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <div class="ow-trust-row">
+          <span class="ow-trust-badge"><span class="ow-trust-check" aria-hidden="true">✓</span>500+ Projects Completed</span>
+          <span class="ow-trust-badge"><span class="ow-trust-check" aria-hidden="true">✓</span>Sacramento Region</span>
+          <span class="ow-trust-badge"><span class="ow-trust-check" aria-hidden="true">✓</span>Licensed &amp; Insured</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: infinite gallery -->
+      <div class="ow-gallery-col">
+        <div class="ow-gallery-wrapper">
+          <div class="ow-gallery-track">
+
+            <div class="ow-card">
+              <img src="Home Page Pics/IMG_0016.jpeg" alt="Bathroom Remodel — Fixture Installation" loading="lazy" draggable="false">
+              <div class="ow-card-base" aria-hidden="true"></div>
+              <div class="ow-card-overlay" aria-hidden="true"></div>
+              <div class="ow-card-bar" aria-hidden="true"></div>
+              <div class="ow-card-info">
+                <p class="ow-card-service">Fixture Installation</p>
+                <h3 class="ow-card-title">Bathroom Remodel</h3>
+                <p class="ow-card-desc">Sacramento, CA</p>
+              </div>
+            </div>
+
+            <div class="ow-card">
+              <img src="Home Page Pics/IMG_2241.jpeg" alt="Whole Home Repipe — PEX Repiping" loading="lazy" draggable="false">
+              <div class="ow-card-base" aria-hidden="true"></div>
+              <div class="ow-card-overlay" aria-hidden="true"></div>
+              <div class="ow-card-bar" aria-hidden="true"></div>
+              <div class="ow-card-info">
+                <p class="ow-card-service">PEX Repiping</p>
+                <h3 class="ow-card-title">Whole Home Repipe</h3>
+                <p class="ow-card-desc">Elk Grove, CA</p>
+              </div>
+            </div>
+
+            <div class="ow-card">
+              <img src="Home Page Pics/IMG_2275.jpeg" alt="Dual Tankless Install — Water Heater Installation" loading="lazy" draggable="false">
+              <div class="ow-card-base" aria-hidden="true"></div>
+              <div class="ow-card-overlay" aria-hidden="true"></div>
+              <div class="ow-card-bar" aria-hidden="true"></div>
+              <div class="ow-card-info">
+                <p class="ow-card-service">Water Heater Installation</p>
+                <h3 class="ow-card-title">Dual Tankless Install</h3>
+                <p class="ow-card-desc">Folsom, CA</p>
+              </div>
+            </div>
+
+            <div class="ow-card">
+              <img src="Home Page Pics/IMG_4520.jpeg" alt="New Construction — Rough-In Plumbing" loading="lazy" draggable="false">
+              <div class="ow-card-base" aria-hidden="true"></div>
+              <div class="ow-card-overlay" aria-hidden="true"></div>
+              <div class="ow-card-bar" aria-hidden="true"></div>
+              <div class="ow-card-info">
+                <p class="ow-card-service">Rough-In Plumbing</p>
+                <h3 class="ow-card-title">New Construction</h3>
+                <p class="ow-card-desc">Rocklin, CA</p>
+              </div>
+            </div>
+
+            <div class="ow-card">
+              <img src="Home Page Pics/IMG_4605.jpeg" alt="Overhead Pipe Run — Copper Repiping" loading="lazy" draggable="false">
+              <div class="ow-card-base" aria-hidden="true"></div>
+              <div class="ow-card-overlay" aria-hidden="true"></div>
+              <div class="ow-card-bar" aria-hidden="true"></div>
+              <div class="ow-card-info">
+                <p class="ow-card-service">Valve Installation</p>
+                <h3 class="ow-card-title">Shower Valve Install</h3>
+                <p class="ow-card-desc">Elk Grove, CA</p>
+              </div>
+            </div>
+
+            <div class="ow-card">
+              <img src="Home Page Pics/IMG_4645.jpeg" alt="Sewer Line Replacement — Underground Sewer" loading="lazy" draggable="false">
+              <div class="ow-card-base" aria-hidden="true"></div>
+              <div class="ow-card-overlay" aria-hidden="true"></div>
+              <div class="ow-card-bar" aria-hidden="true"></div>
+              <div class="ow-card-info">
+                <p class="ow-card-service">Underground Plumbing</p>
+                <h3 class="ow-card-title">Underground Plumbing</h3>
+                <p class="ow-card-desc">Sacramento, CA</p>
+              </div>
+            </div>
+
+            <div class="ow-card">
+              <img src="Home Page Pics/IMG_4883.jpeg" alt="Exterior Gas &amp; Water — Copper Pipe Installation" loading="lazy" draggable="false">
+              <div class="ow-card-base" aria-hidden="true"></div>
+              <div class="ow-card-overlay" aria-hidden="true"></div>
+              <div class="ow-card-bar" aria-hidden="true"></div>
+              <div class="ow-card-info">
+                <p class="ow-card-service">Water Service</p>
+                <h3 class="ow-card-title">Water Service Install</h3>
+                <p class="ow-card-desc">Rancho Cordova, CA</p>
+              </div>
+            </div>
+
+          </div><!-- /.ow-gallery-track -->
+          <div class="ow-mask-l" aria-hidden="true"></div>
+          <div class="ow-mask-r" aria-hidden="true"></div>
+        </div><!-- /.ow-gallery-wrapper -->
+      </div><!-- /.ow-gallery-col -->
+
+    </div><!-- /.ow-grid -->
+  </div><!-- /.ow-inner -->
+</section>
+
+<!-- ═══════════════════════════════════════════ STATS ═══ -->
+<section class="stats-section" id="about">
+  <div class="stats-inner">
+    <div class="stat-card">
+      <div class="stat-num">500<span class="accent">+</span></div>
+      <div class="stat-label">5-Star Google Reviews</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">15<span class="accent">+</span></div>
+      <div class="stat-label">Years Serving Sacramento</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">24<span class="accent">/7</span></div>
+      <div class="stat-label">Emergency Service Available</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">100<span class="accent">%</span></div>
+      <div class="stat-label">Satisfaction Guaranteed</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ REVIEWS ═══ -->
+<section class="reviews-section" id="reviews">
+  <div class="reviews-inner">
+    <div class="reviews-header">
+      <div class="section-label">Testimonials</div>
+      <h2 class="section-title">What our clients say</h2>
+      <p class="section-sub">Don't just take our word for it. Here's what Sacramento homeowners say about Poly Plumbing.</p>
+    </div>
+    <div class="reviews-grid">
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Had a major slab leak and Poly Plumbing came out the same day. Max and his crew were professional, fast, and their price was very fair. My floors are intact and the leak is gone. Highly recommend!"</p>
+        <div class="review-author">
+          <div class="review-avatar">
+            <img src="https://placehold.co/46x46/163660/FFFFFF?text=JR" alt="Jennifer R." />
+          </div>
+          <div>
+            <div class="review-name">Jennifer R.</div>
+            <div class="review-meta"><span class="g-blue">G</span> Google Review · Elk Grove</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Called at 11pm for a burst pipe emergency. Poly Plumbing was at my door in under an hour. They shut off the water, fixed the pipe, and cleaned up everything. Absolutely saved us."</p>
+        <div class="review-author">
+          <div class="review-avatar">
+            <img src="https://placehold.co/46x46/163660/FFFFFF?text=DM" alt="David M." />
+          </div>
+          <div>
+            <div class="review-name">David M.</div>
+            <div class="review-meta"><span class="g-blue">G</span> Google Review · Folsom</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Replaced our old water heater with a tankless unit. The team explained everything clearly, finished ahead of schedule, and the price matched the quote exactly. Will use again."</p>
+        <div class="review-author">
+          <div class="review-avatar">
+            <img src="https://placehold.co/46x46/163660/FFFFFF?text=ST" alt="Sara T." />
+          </div>
+          <div>
+            <div class="review-name">Sara T.</div>
+            <div class="review-meta"><span class="g-blue">G</span> Google Review · Roseville</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ GUARANTEE ═══ -->
+<section class="guarantee-section">
+  <div class="guarantee-inner">
+    <div class="guarantee-seal">
+      <div class="seal-pct">100%</div>
+      <div class="seal-label">Satisfaction Guarantee</div>
+    </div>
+    <h2>Our 100% Satisfaction Guarantee</h2>
+    <p>If you're not completely satisfied with our work, we'll come back and make it right — free of charge. We stand behind every job we do because your trust is everything to us.</p>
+    <a href="#contact" class="btn btn-amber-lg">Get a Free Quote</a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ SERVICE AREA ═══ -->
+<section class="area-section" id="service-area">
+  <div class="area-inner">
+    <div>
+      <div class="section-label">Where We Work</div>
+      <h2 class="section-title">Proudly serving the greater Sacramento area</h2>
+      <p class="section-sub">Our licensed plumbers cover Sacramento and the surrounding communities — usually available same-day.</p>
+      <div class="area-cities">
+        <div class="area-city"><span class="city-check">✓</span> Sacramento</div>
+        <div class="area-city"><span class="city-check">✓</span> Roseville</div>
+        <div class="area-city"><span class="city-check">✓</span> Elk Grove</div>
+        <div class="area-city"><span class="city-check">✓</span> Rocklin</div>
+        <div class="area-city"><span class="city-check">✓</span> Folsom</div>
+        <div class="area-city"><span class="city-check">✓</span> Lincoln</div>
+        <div class="area-city"><span class="city-check">✓</span> Rancho Cordova</div>
+        <div class="area-city"><span class="city-check">✓</span> Auburn</div>
+        <div class="area-city"><span class="city-check">✓</span> Citrus Heights</div>
+        <div class="area-city"><span class="city-check">✓</span> Granite Bay</div>
+        <div class="area-city"><span class="city-check">✓</span> Carmichael</div>
+        <div class="area-city"><span class="city-check">✓</span> Fair Oaks</div>
+        <div class="area-city"><span class="city-check">✓</span> Davis</div>
+        <div class="area-city"><span class="city-check">✓</span> Woodland</div>
+        <div class="area-city"><span class="city-check">✓</span> West Sacramento</div>
+        <div class="area-city"><span class="city-check">✓</span> Loomis</div>
+      </div>
+    </div>
+    <div class="map-box">
+      <img src="https://placehold.co/600x450/C8D8E8/A0B4C8?text=Sacramento+Area" alt="Sacramento service area map" />
+      <div class="map-pin">📍</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ CONTACT ═══ -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <div class="section-label light">Get In Touch</div>
+      <h2>Get in touch today</h2>
+      <p>Ready to fix that leak or install a new water heater? Fill out the form and we'll get back to you within 1 hour — or call us directly for emergencies.</p>
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div class="contact-dtxt"><a href="tel:9165550100">(916) 555-0100</a></div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-dtxt"><a href="mailto:max@polyplumbing.com">max@polyplumbing.com</a></div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-dtxt">Mon–Sat 7am–7pm · Emergency 24/7</div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Request a Free Estimate</h3>
+      <form onsubmit="return false;">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="fname">First Name</label>
+            <input class="form-input" type="text" id="fname" placeholder="John" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="lname">Last Name</label>
+            <input class="form-input" type="text" id="lname" placeholder="Smith" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="phone">Phone Number</label>
+            <input class="form-input" type="tel" id="phone" placeholder="(916) 555-0000" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input class="form-input" type="email" id="email" placeholder="you@email.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="service">Service Needed</label>
+          <select class="form-select" id="service">
+            <option value="">Select a service...</option>
+            <option>Drain Cleaning</option>
+            <option>Water Heater</option>
+            <option>Leak Detection &amp; Repair</option>
+            <option>Pipe Repair / Repiping</option>
+            <option>Sewer Line Service</option>
+            <option>Emergency Plumbing</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="message">Describe the Issue</label>
+          <textarea class="form-textarea" id="message" placeholder="Tell us a bit about what's going on..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-amber-lg" style="width:100%; margin-top:4px;">
+          Send My Request
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ BLOG ═══ -->
+<section class="blog-section">
+  <div class="blog-inner">
+    <div class="blog-header">
+      <div>
+        <div class="section-label">Tips &amp; News</div>
+        <h2 class="section-title">Check out our latest articles</h2>
+      </div>
+      <a href="#" class="btn btn-navy">View All Articles</a>
+    </div>
+    <div class="blog-grid">
+
+      <a href="#" class="blog-card">
+        <div class="blog-img-wrap">
+          <img src="https://placehold.co/600x340/0E2342/163660?text=+" alt="Blog article" />
+        </div>
+        <div class="blog-body">
+          <div class="blog-tag">Water Heaters</div>
+          <h3>Tank vs. Tankless: Which Water Heater Is Right for Your Sacramento Home?</h3>
+          <p>We break down the pros, cons, and long-term costs of both options so you can make the best choice for your family.</p>
+          <div class="blog-meta">June 1, 2026 · 4 min read</div>
+        </div>
+      </a>
+
+      <a href="#" class="blog-card">
+        <div class="blog-img-wrap">
+          <img src="https://placehold.co/600x340/0E2342/163660?text=+" alt="Blog article" />
+        </div>
+        <div class="blog-body">
+          <div class="blog-tag">Drain Care</div>
+          <h3>5 Warning Signs Your Drains Are About to Get a Lot Worse</h3>
+          <p>Gurgling sounds, slow water, and bad smells are your drains crying for help. Here's what they mean and what to do.</p>
+          <div class="blog-meta">May 22, 2026 · 3 min read</div>
+        </div>
+      </a>
+
+      <a href="#" class="blog-card">
+        <div class="blog-img-wrap">
+          <img src="https://placehold.co/600x340/0E2342/163660?text=+" alt="Blog article" />
+        </div>
+        <div class="blog-body">
+          <div class="blog-tag">Emergency Tips</div>
+          <h3>What to Do When a Pipe Bursts: A Step-by-Step Homeowner Guide</h3>
+          <p>Stay calm. Here's exactly what to do in the first 15 minutes to minimize damage before your plumber arrives.</p>
+          <div class="blog-meta">May 10, 2026 · 5 min read</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ FAQ ═══ -->
+<section class="faq-section">
+  <div class="faq-inner">
+    <div class="faq-header">
+      <div class="section-label">Common Questions</div>
+      <h2 class="section-title">Frequently asked questions</h2>
+      <p class="section-sub">Still have questions? Call us at <a href="tel:9165550100" style="color:var(--teal);font-weight:700;text-decoration:none;">(916) 555-0100</a> — we're happy to help.</p>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Are you licensed and insured in California?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes. Poly Plumbing is a fully licensed California contractor (CSLB Lic. #1234567) and carries full general liability and workers' compensation insurance. We can provide proof of coverage on request.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Do you offer 24/7 emergency plumbing service?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Absolutely. Plumbing emergencies don't follow a schedule and neither do we. Our emergency line is staffed 24 hours a day, 7 days a week, 365 days a year — including holidays.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          How quickly can you come out?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">For emergencies, we typically arrive within 60–90 minutes. For standard appointments, we offer same-day and next-day scheduling throughout the Sacramento area.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Do you offer free estimates?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes — we provide free, no-obligation written estimates for all non-emergency work. We give you the price upfront so there are never any surprise charges at the end of the job.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Do you warranty your work?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">All of our workmanship is backed by a 1-year labor warranty. If anything we installed or repaired fails within 12 months, we'll come back and fix it at no cost to you.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          What payment methods do you accept?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">We accept all major credit cards (Visa, Mastercard, American Express), checks, cash, and Zelle. Financing options are available for larger projects — ask us for details.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ FOOTER ═══ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="Brand Assets/Main Logo.png" alt="Poly Plumbing Inc." />
+        <p>Sacramento's trusted plumbing experts since 2009. Licensed, insured, and committed to doing the job right the first time.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Drain Cleaning</a></li>
+          <li><a href="#services">Water Heaters</a></li>
+          <li><a href="#services">Leak Repair</a></li>
+          <li><a href="#services">Repiping</a></li>
+          <li><a href="#services">Sewer Line</a></li>
+          <li><a href="#services">Emergency</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#service-area">Service Area</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:9165550100">(916) 555-0100</a></li>
+          <li><a href="mailto:max@polyplumbing.com">max@polyplumbing.com</a></li>
+          <li><a href="#">Sacramento, CA</a></li>
+          <li><a href="#contact">Get a Free Quote</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Poly Plumbing Inc. All rights reserved. CA Lic. #1234567</div>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Nav scroll shadow
+  const nav = document.getElementById('site-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  // ── FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+      document.querySelectorAll('.faq-q').forEach(b => b.setAttribute('aria-expanded', 'false'));
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // ── Our Work infinite gallery
+  (function initOurWork() {
+    const wrapper = document.querySelector('.ow-gallery-wrapper');
+    const track   = document.querySelector('.ow-gallery-track');
+    if (!wrapper || !track) return;
+
+    const CARD_W = 420, GAP = 20;
+    const SPEED  = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.55;
+
+    // Triple items for a seamless loop in both directions
+    const origCards = Array.from(track.children);
+    const N = origCards.length;
+    origCards.forEach(c => track.appendChild(c.cloneNode(true)));
+    origCards.forEach(c => track.appendChild(c.cloneNode(true)));
+
+    // Distance from card[0] of set-n to card[0] of set-(n+1)
+    const setW = N * (CARD_W + GAP);
+
+    let x          = 0;
+    let isPaused   = false;
+    let isDragging = false;
+    let lastPtrX   = 0;
+    let vel        = 0;
+    let momRaf     = null;
+
+    // Keeps x inside [−setW, 0] so the seamless reset always works
+    function clamp() {
+      while (x >  0)    x -= setW;
+      while (x < -setW) x += setW;
+    }
+
+    // Main rAF loop
+    (function loop() {
+      if (!isPaused && !isDragging) {
+        x -= SPEED;
+        if (x <= -setW) x += setW;
+      }
+      track.style.transform = 'translateX(' + x + 'px)';
+      requestAnimationFrame(loop);
+    })();
+
+    // Hover — pause auto-scroll
+    wrapper.addEventListener('mouseenter', function() { isPaused = true; });
+    wrapper.addEventListener('mouseleave', function() { if (!isDragging) isPaused = false; });
+
+    // Pointer drag (handles both mouse and touch)
+    wrapper.addEventListener('pointerdown', function(e) {
+      if (momRaf) cancelAnimationFrame(momRaf);
+      isDragging = true;
+      isPaused   = true;
+      lastPtrX   = e.clientX;
+      vel        = 0;
+      track.classList.add('ow-is-dragging');
+      wrapper.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+
+    wrapper.addEventListener('pointermove', function(e) {
+      if (!isDragging) return;
+      var dx = e.clientX - lastPtrX;
+      vel     = dx;
+      x      += dx;
+      clamp();
+      lastPtrX = e.clientX;
+    });
+
+    wrapper.addEventListener('pointerup',     endDrag);
+    wrapper.addEventListener('pointercancel', endDrag);
+
+    function endDrag() {
+      if (!isDragging) return;
+      isDragging = false;
+      track.classList.remove('ow-is-dragging');
+      var v = vel * 5;
+      (function momentum() {
+        v *= 0.90;
+        x += v;
+        clamp();
+        if (Math.abs(v) > 0.3) {
+          momRaf = requestAnimationFrame(momentum);
+        } else {
+          isPaused = false;
+        }
+      })();
+    }
+
+    // Keyboard scroll
+    wrapper.setAttribute('tabindex', '0');
+    wrapper.setAttribute('role', 'region');
+    wrapper.setAttribute('aria-label', 'Project gallery — use arrow keys to scroll');
+    wrapper.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowLeft')  { x += CARD_W + GAP; clamp(); }
+      if (e.key === 'ArrowRight') { x -= CARD_W + GAP; clamp(); }
+    });
+
+    // Section entry fade-in (same IntersectionObserver pattern as the rest of the page)
+    var owObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          owObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+    document.querySelectorAll('.ow-content, .ow-gallery-col').forEach(function(el, i) {
+      el.classList.add('js-fade');
+      el.style.transitionDelay = (i * 0.15) + 's';
+      owObserver.observe(el);
+    });
+  })();
+
+  // ── Scroll fade-in animations
+  const fadeEls = document.querySelectorAll(
+    '.service-card, .stat-card, .review-card, .blog-card, .faq-item, ' +
+    '.services-header, .reviews-header, .blog-header, .faq-header, ' +
+    '.guarantee-inner, .area-inner > div, .contact-info, .contact-form, ' +
+    '.hero-badge, .strip-item'
+  );
+  fadeEls.forEach((el, i) => {
+    el.classList.add('js-fade');
+    // stagger siblings within same parent
+    const siblings = el.parentElement.querySelectorAll('.js-fade');
+    const idx = Array.from(siblings).indexOf(el);
+    if (idx > 0) el.style.transitionDelay = (idx * 0.08) + 's';
+  });
+
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        fadeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+  fadeEls.forEach(el => fadeObserver.observe(el));
+</script>
+
+</body>
+</html>

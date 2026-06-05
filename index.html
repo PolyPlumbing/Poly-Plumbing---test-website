@@ -351,67 +351,272 @@
     }
     .section-sub.light { color: rgba(255,255,255,0.6); }
 
-    /* ── SERVICES ── */
-    .services-section {
-      padding: 100px 24px;
-      background: white;
+    /* ── SERVICES V2 ── */
+    :root { --brass: #C4942B; }
+
+    .sv2-section {
+      padding: 96px 0 88px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 100% 65% at -5% -5%,  rgba(25,194,204,0.07) 0%, transparent 55%),
+        radial-gradient(ellipse  70% 50% at 105% 105%, rgba(0,28,71,0.04)    0%, transparent 55%),
+        linear-gradient(180deg, #F2F7FB 0%, #ffffff 28%, #F5F9FC 100%);
     }
-    .services-inner { max-width: 1200px; margin: 0 auto; }
-    .services-header { margin-bottom: 56px; }
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+    .sv2-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(25,194,204,0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(25,194,204,0.032) 1px, transparent 1px);
+      background-size: 52px 52px;
+      pointer-events: none;
     }
-    .service-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 36px 30px;
-      box-shadow: 0 1px 4px rgba(0,28,71,0.05);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.2s;
+    .sv2-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
     }
-    .service-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 44px rgba(0,28,71,0.1);
-      border-color: rgba(25,194,204,0.4);
-    }
-    .service-icon-box {
-      width: 52px;
-      height: 52px;
-      border-radius: 10px;
-      background: rgba(25,194,204,0.1);
+
+    /* Header row */
+    .sv2-header {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 18px;
-      font-size: 22px;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      margin-bottom: 40px;
     }
-    .service-card h3 {
-      font-size: 17px;
-      font-weight: 700;
+    .sv2-arrows { display: flex; gap: 10px; flex-shrink: 0; padding-bottom: 4px; }
+    .sv2-arrow {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: white;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
       color: var(--navy);
-      letter-spacing: -0.015em;
-      margin-bottom: 10px;
+      transition: background 0.18s, border-color 0.18s, color 0.18s, transform 0.13s;
+      box-shadow: 0 2px 8px rgba(0,28,71,0.06);
+      outline: none;
     }
-    .service-card p {
-      font-size: 14.5px;
-      color: var(--muted);
-      line-height: 1.68;
-      margin-bottom: 18px;
+    .sv2-arrow:hover  { background: var(--teal); border-color: var(--teal); color: white; }
+    .sv2-arrow:active { transform: scale(0.92); }
+    .sv2-arrow:disabled { opacity: 0.3; cursor: default; pointer-events: none; }
+    .sv2-arrow:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+    /* Carousel container */
+    .sv2-carousel-outer { margin: 0 -24px; padding: 0 24px 16px; overflow: hidden; }
+    .sv2-carousel {
+      display: flex;
+      gap: 22px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      cursor: grab;
+      user-select: none;
     }
-    .service-link {
-      color: var(--teal);
-      font-size: 14px;
-      font-weight: 600;
+    .sv2-carousel::-webkit-scrollbar { display: none; }
+    .sv2-carousel.sv2-dragging { cursor: grabbing; scroll-behavior: auto; }
+    .sv2-carousel.sv2-dragging .sv2-card { pointer-events: none; }
+
+    /* Featured card — initial hidden state for stagger reveal */
+    .sv2-card {
+      flex: 0 0 360px;
+      scroll-snap-align: start;
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0,28,71,0.09);
+      box-shadow: 0 2px 16px rgba(0,28,71,0.07), 0 1px 4px rgba(0,28,71,0.04);
+      transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1),
+                  box-shadow 0.28s ease, border-color 0.2s;
+      position: relative;
+      will-change: transform;
+      /* Stagger reveal */
+      opacity: 0;
+      animation: sv2CardIn 0.52s ease forwards;
+      animation-play-state: paused;
+    }
+    .sv2-card:nth-child(1) { animation-delay: 0s; }
+    .sv2-card:nth-child(2) { animation-delay: 0.07s; }
+    .sv2-card:nth-child(3) { animation-delay: 0.14s; }
+    .sv2-card:nth-child(4) { animation-delay: 0.21s; }
+    .sv2-card:nth-child(5) { animation-delay: 0.28s; }
+    .sv2-card:nth-child(6) { animation-delay: 0.35s; }
+    .sv2-carousel.sv2-revealed .sv2-card { animation-play-state: running; }
+    @keyframes sv2CardIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .sv2-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 22px 60px rgba(0,28,71,0.13), 0 4px 16px rgba(25,194,204,0.1);
+      border-color: rgba(25,194,204,0.3);
+    }
+
+    /* Card image */
+    .sv2-card-img { position: relative; height: 218px; overflow: hidden; }
+    .sv2-card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: transform 0.55s ease;
+    }
+    .sv2-card:hover .sv2-card-img img { transform: scale(1.08); }
+    .sv2-card-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 38%, rgba(0,16,44,0.5) 100%);
+    }
+
+    /* Icon badge overlapping image bottom */
+    .sv2-card-badge {
+      position: absolute;
+      bottom: -21px; left: 22px;
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; z-index: 2;
+      border: 2.5px solid white;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s;
+    }
+    .sv2-card:hover .sv2-card-badge {
+      transform: scale(1.16) rotate(-5deg);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.22);
+    }
+    .sv2-b-teal  { background: var(--teal); }
+    .sv2-b-navy  { background: var(--navy); }
+    .sv2-b-brass { background: var(--brass); }
+
+    /* Card body */
+    .sv2-card-body { padding: 34px 22px 24px; }
+    .sv2-card-body h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 17px; font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.024em; line-height: 1.25;
+      margin-bottom: 9px;
+    }
+    .sv2-card-body p {
+      font-size: 13.5px; color: var(--muted);
+      line-height: 1.72; margin-bottom: 18px;
+    }
+    .sv2-view-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 700;
+      color: var(--teal); text-decoration: none;
+      transition: gap 0.18s ease, color 0.15s;
+    }
+    .sv2-view-link svg { transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1); flex-shrink: 0; }
+    .sv2-card:hover .sv2-view-link { gap: 10px; }
+    .sv2-card:hover .sv2-view-link svg { transform: translateX(4px); }
+    .sv2-view-link:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+
+    /* Progress dots */
+    .sv2-dots {
+      display: flex; justify-content: center;
+      gap: 7px; margin-top: 20px;
+    }
+    .sv2-dot {
+      width: 7px; height: 7px; border-radius: 4px;
+      background: var(--border); border: none;
+      cursor: pointer; padding: 0;
+      transition: background 0.2s, width 0.22s, opacity 0.2s;
+    }
+    .sv2-dot.sv2-dot-on { background: var(--teal); width: 22px; }
+    .sv2-dot:focus-visible { outline: 2px solid var(--teal); }
+
+    /* Mini services */
+    .sv2-mini-section { margin-top: 60px; padding-top: 44px; border-top: 1px solid var(--border); }
+    .sv2-mini-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 21px; font-weight: 800;
+      color: var(--navy); letter-spacing: -0.025em;
+      margin-top: 6px; margin-bottom: 22px;
+    }
+    .sv2-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+    .sv2-mini-item {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 7px;
+      padding: 16px 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: white; text-align: center;
+      transition: background 0.18s, border-color 0.18s,
+                  transform 0.22s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.18s;
+    }
+    .sv2-mini-item:hover {
+      background: rgba(25,194,204,0.05);
+      border-color: rgba(25,194,204,0.28);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(25,194,204,0.09);
+    }
+    .sv2-mini-icon {
+      font-size: 22px; line-height: 1;
+      transition: transform 0.24s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .sv2-mini-item:hover .sv2-mini-icon { transform: scale(1.22); }
+    .sv2-mini-label {
+      font-size: 11px; font-weight: 600;
+      color: var(--navy); line-height: 1.35;
+    }
+
+    /* CTA pill */
+    .sv2-cta-bar { margin-top: 52px; text-align: center; }
+    .sv2-cta-pill {
+      display: inline-flex; align-items: center; gap: 14px;
+      background: var(--navy); color: white;
+      padding: 15px 28px; border-radius: 100px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px; font-weight: 600;
       text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: color 0.2s, gap 0.18s;
+      box-shadow: 0 8px 36px rgba(0,28,71,0.22), 0 2px 8px rgba(0,28,71,0.1);
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
     }
-    .service-link:hover { color: var(--teal-hover); gap: 9px; }
-    .service-link:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+    .sv2-cta-pill:hover {
+      background: #00254d;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 48px rgba(0,28,71,0.28);
+    }
+    .sv2-cta-pill:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+    .sv2-cta-badge {
+      background: var(--teal); color: white;
+      font-size: 11px; font-weight: 700;
+      padding: 4px 12px; border-radius: 100px;
+      letter-spacing: 0.07em; text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Scroll-reveal */
+    .sv2-fade-up {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .sv2-visible { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 1023px) {
+      .sv2-card { flex: 0 0 310px; }
+      .sv2-mini-grid { grid-template-columns: repeat(4, 1fr); }
+      .sv2-header { flex-direction: column; align-items: flex-start; }
+      .sv2-arrows { align-self: flex-end; }
+    }
+    @media (max-width: 639px) {
+      .sv2-section { padding: 72px 0 64px; }
+      .sv2-card { flex: 0 0 min(310px, calc(100vw - 64px)); }
+      .sv2-mini-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .sv2-mini-item { padding: 12px 6px 10px; }
+      .sv2-cta-pill { padding: 13px 22px; font-size: 14px; gap: 10px; }
+    }
 
     /* ── STATS ── */
     .stats-section {
@@ -1735,58 +1940,169 @@
 </div>
 
 <!-- ═══════════════════════════════════════════ SERVICES ═══ -->
-<section class="services-section" id="services">
-  <div class="services-inner">
-    <div class="services-header">
-      <div class="section-label">What We Do</div>
-      <h2 class="section-title">A wide range of services</h2>
-      <p class="section-sub">From new construction and full remodels to repiping and emergency repairs, our licensed plumbers deliver clean, code-compliant work throughout the Sacramento area.</p>
+<section class="sv2-section" id="services">
+  <div class="sv2-inner">
+
+    <!-- Section header -->
+    <div class="sv2-header">
+      <div class="sv2-fade-up">
+        <div class="section-label">What We Do</div>
+        <h2 class="section-title" style="max-width:540px;">Expert plumbing for every project</h2>
+        <p class="section-sub" style="max-width:520px;margin-top:10px;">From new construction and complete remodels to 24/7 emergency repairs — Sacramento's licensed plumbers, ready when you need us.</p>
+      </div>
+      <div class="sv2-arrows sv2-fade-up" style="transition-delay:0.1s">
+        <button class="sv2-arrow" id="sv2-arrow-l" aria-label="Previous services">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="sv2-arrow" id="sv2-arrow-r" aria-label="Next services">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
     </div>
-    <div class="services-grid">
 
-      <div class="service-card">
-        <div class="service-icon-box">🏗️</div>
-        <h3>New Construction &amp; ADUs</h3>
-        <p>Complete plumbing systems for new homes, custom builds, ADUs, and multi-unit developments. From underground rough-ins to final fixture installation, we deliver code-compliant plumbing built to last.</p>
-        <a href="#contact" class="service-link">Learn More →</a>
-      </div>
+    <!-- Featured carousel -->
+    <div class="sv2-carousel-outer">
+      <div class="sv2-carousel" id="sv2-carousel" role="list">
 
-      <div class="service-card">
-        <div class="service-icon-box">🔥</div>
-        <h3>Water Heater Installation &amp; Repair</h3>
-        <p>Tank and tankless water heater installs, repairs, and replacements. We work with all major brands and offer same-day service.</p>
-        <a href="#contact" class="service-link">Book Service →</a>
-      </div>
+        <!-- Card 1: New Construction -->
+        <article class="sv2-card" role="listitem">
+          <div class="sv2-card-img">
+            <img src="Home Page Pics/IMG_4520.jpeg" alt="Rough-in plumbing for new construction" loading="lazy"/>
+            <div class="sv2-card-badge sv2-b-brass" aria-hidden="true">🏗️</div>
+          </div>
+          <div class="sv2-card-body">
+            <h3>New Construction &amp; ADUs</h3>
+            <p>Complete plumbing systems for new homes, custom builds, and ADUs. Code-compliant from underground rough-in to final trim.</p>
+            <a href="#contact" class="sv2-view-link">
+              View Service
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
 
-      <div class="service-card">
-        <div class="service-icon-box">🔨</div>
-        <h3>Remodels &amp; Additions</h3>
-        <p>Expert plumbing for kitchen remodels, bathroom renovations, home additions, and layout changes. We coordinate every phase to ensure a smooth and professional installation.</p>
-        <a href="#contact" class="service-link">Learn More →</a>
-      </div>
+        <!-- Card 2: Remodels -->
+        <article class="sv2-card" role="listitem">
+          <div class="sv2-card-img">
+            <img src="Home Page Pics/IMG_0016.jpeg" alt="Bathroom remodel plumbing installation" loading="lazy"/>
+            <div class="sv2-card-badge sv2-b-teal" aria-hidden="true">🔨</div>
+          </div>
+          <div class="sv2-card-body">
+            <h3>Remodels &amp; Additions</h3>
+            <p>Expert plumbing for kitchen remodels, bathroom renovations, and home additions. Every phase professionally coordinated.</p>
+            <a href="#contact" class="sv2-view-link">
+              View Service
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
 
-      <div class="service-card">
-        <div class="service-icon-box">🔧</div>
-        <h3>Pipe Repair &amp; Repiping</h3>
-        <p>Full-home repiping in copper or PEX. We re-route and repair broken, corroded, or aging pipes with minimal disruption to your home.</p>
-        <a href="#contact" class="service-link">Book Service →</a>
-      </div>
+        <!-- Card 3: Repiping -->
+        <article class="sv2-card" role="listitem">
+          <div class="sv2-card-img">
+            <img src="Home Page Pics/IMG_2241.jpeg" alt="Whole-home PEX repiping" loading="lazy"/>
+            <div class="sv2-card-badge sv2-b-navy" aria-hidden="true">🔄</div>
+          </div>
+          <div class="sv2-card-body">
+            <h3>Whole-Home Repiping</h3>
+            <p>Complete PEX or copper repipes with minimal disruption. Improved flow, pressure, and decades of reliable performance.</p>
+            <a href="#contact" class="sv2-view-link">
+              View Service
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
 
-      <div class="service-card">
-        <div class="service-icon-box">🛠️</div>
-        <h3>Whole-Home Repiping</h3>
-        <p>Upgrade aging or failing plumbing with a complete PEX or copper repipe. Improve water flow, reliability, and long-term performance throughout your home.</p>
-        <a href="#contact" class="service-link">Learn More →</a>
-      </div>
+        <!-- Card 4: Water Heater -->
+        <article class="sv2-card" role="listitem">
+          <div class="sv2-card-img">
+            <img src="Home Page Pics/IMG_2275.jpeg" alt="Dual tankless water heater installation" loading="lazy"/>
+            <div class="sv2-card-badge sv2-b-brass" aria-hidden="true">🔥</div>
+          </div>
+          <div class="sv2-card-body">
+            <h3>Water Heater Installation</h3>
+            <p>Tank and tankless installs, repairs, and replacements. All major brands, same-day service available throughout Sacramento.</p>
+            <a href="#contact" class="sv2-view-link">
+              View Service
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
 
-      <div class="service-card">
-        <div class="service-icon-box">⚡</div>
-        <h3>Emergency Plumbing</h3>
-        <p>Burst pipes, sewage backups, and flooding don't wait — neither do we. Our emergency team is available 24 hours a day, 7 days a week.</p>
-        <a href="#contact" class="service-link">Call Now →</a>
-      </div>
+        <!-- Card 5: Emergency -->
+        <article class="sv2-card" role="listitem">
+          <div class="sv2-card-img">
+            <img src="Home Page Pics/IMG_4883.jpeg" alt="Emergency water service installation" loading="lazy"/>
+            <div class="sv2-card-badge sv2-b-navy" aria-hidden="true">⚡</div>
+          </div>
+          <div class="sv2-card-body">
+            <h3>Emergency Plumbing</h3>
+            <p>Burst pipes, sewage backups, and flooding don't wait — neither do we. 24/7 emergency response across the Sacramento region.</p>
+            <a href="#contact" class="sv2-view-link">
+              View Service
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
 
+        <!-- Card 6: Pipe Repair -->
+        <article class="sv2-card" role="listitem">
+          <div class="sv2-card-img">
+            <img src="Home Page Pics/IMG_4645.jpeg" alt="Underground plumbing pipe installation" loading="lazy"/>
+            <div class="sv2-card-badge sv2-b-teal" aria-hidden="true">🔧</div>
+          </div>
+          <div class="sv2-card-body">
+            <h3>Pipe Repair &amp; Repiping</h3>
+            <p>Reroute and repair broken, corroded, or aging pipes. Full copper and PEX solutions with clean, disruption-free installs.</p>
+            <a href="#contact" class="sv2-view-link">
+              View Service
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+      </div><!-- /sv2-carousel -->
+    </div><!-- /sv2-carousel-outer -->
+
+    <!-- Progress dots -->
+    <div class="sv2-dots" id="sv2-dots" role="group" aria-label="Service carousel position">
+      <button class="sv2-dot sv2-dot-on" aria-label="Service 1 of 6"></button>
+      <button class="sv2-dot" aria-label="Service 2 of 6"></button>
+      <button class="sv2-dot" aria-label="Service 3 of 6"></button>
+      <button class="sv2-dot" aria-label="Service 4 of 6"></button>
+      <button class="sv2-dot" aria-label="Service 5 of 6"></button>
+      <button class="sv2-dot" aria-label="Service 6 of 6"></button>
     </div>
+
+    <!-- Mini services -->
+    <div class="sv2-mini-section">
+      <div class="sv2-fade-up">
+        <div class="section-label">Also Available</div>
+        <p class="sv2-mini-title">More Plumbing Services</p>
+      </div>
+      <div class="sv2-mini-grid">
+        <div class="sv2-mini-item sv2-fade-up" style="transition-delay:0.04s"><span class="sv2-mini-icon">🔥</span><span class="sv2-mini-label">Water Heater<br>Replacement</span></div>
+        <div class="sv2-mini-item sv2-fade-up" style="transition-delay:0.08s"><span class="sv2-mini-icon">💧</span><span class="sv2-mini-label">Tankless<br>Water Heaters</span></div>
+        <div class="sv2-mini-item sv2-fade-up" style="transition-delay:0.12s"><span class="sv2-mini-icon">🛁</span><span class="sv2-mini-label">Bathroom Remodel<br>Plumbing</span></div>
+        <div class="sv2-mini-item sv2-fade-up" style="transition-delay:0.16s"><span class="sv2-mini-icon">🍳</span><span class="sv2-mini-label">Kitchen Remodel<br>Plumbing</span></div>
+        <div class="sv2-mini-item sv2-fade-up" style="transition-delay:0.20s"><span class="sv2-mini-icon">🔥</span><span class="sv2-mini-label">Gas Lines</span></div>
+        <div class="sv2-mini-item sv2-fade-up" style="transition-delay:0.24s"><span class="sv2-mini-icon">🚰</span><span class="sv2-mini-label">Fixture<br>Installation</span></div>
+        <div class="sv2-mini-item sv2-fade-up" style="transition-delay:0.28s"><span class="sv2-mini-icon">🚽</span><span class="sv2-mini-label">Toilet<br>Installation</span></div>
+        <div class="sv2-mini-item sv2-fade-up" style="transition-delay:0.32s"><span class="sv2-mini-icon">🚿</span><span class="sv2-mini-label">Shower Valves</span></div>
+        <div class="sv2-mini-item sv2-fade-up" style="transition-delay:0.36s"><span class="sv2-mini-icon">👕</span><span class="sv2-mini-label">Laundry<br>Plumbing</span></div>
+        <div class="sv2-mini-item sv2-fade-up" style="transition-delay:0.40s"><span class="sv2-mini-icon">🏠</span><span class="sv2-mini-label">ADU Plumbing</span></div>
+        <div class="sv2-mini-item sv2-fade-up" style="transition-delay:0.44s"><span class="sv2-mini-icon">🏢</span><span class="sv2-mini-label">Commercial<br>Plumbing</span></div>
+        <div class="sv2-mini-item sv2-fade-up" style="transition-delay:0.48s"><span class="sv2-mini-icon">🔩</span><span class="sv2-mini-label">Copper &amp; PEX<br>Repiping</span></div>
+      </div>
+    </div>
+
+    <!-- Bottom CTA -->
+    <div class="sv2-cta-bar sv2-fade-up" style="transition-delay:0.1s">
+      <a href="#contact" class="sv2-cta-pill">
+        <span>Need plumbing help?</span>
+        <span class="sv2-cta-badge">Get a Free Quote</span>
+      </a>
+    </div>
+
   </div>
 </section>
 
@@ -2483,6 +2799,99 @@
   fadeEls.forEach(el => fadeObserver.observe(el));
 </script>
 
+
+<script>
+/* ─ Services V2: carousel + scroll-reveal ─ */
+(function () {
+  'use strict';
+
+  var carousel = document.getElementById('sv2-carousel');
+  if (!carousel) return;
+
+  var arrowL = document.getElementById('sv2-arrow-l');
+  var arrowR = document.getElementById('sv2-arrow-r');
+  var dots   = document.querySelectorAll('#sv2-dots .sv2-dot');
+
+  function cardWidth() {
+    var c = carousel.querySelector('.sv2-card');
+    return c ? c.offsetWidth + 22 : 382; // card + gap
+  }
+
+  /* ── Arrow navigation ── */
+  arrowL.addEventListener('click', function () {
+    carousel.scrollBy({ left: -cardWidth(), behavior: 'smooth' });
+  });
+  arrowR.addEventListener('click', function () {
+    carousel.scrollBy({ left: cardWidth(), behavior: 'smooth' });
+  });
+
+  /* ── Dot navigation ── */
+  dots.forEach(function (dot, i) {
+    dot.addEventListener('click', function () {
+      carousel.scrollTo({ left: i * cardWidth(), behavior: 'smooth' });
+    });
+  });
+
+  /* ── Sync dots + arrow state on scroll ── */
+  function syncState() {
+    var sl  = carousel.scrollLeft;
+    var max = carousel.scrollWidth - carousel.clientWidth;
+    var idx = Math.round(sl / cardWidth());
+    dots.forEach(function (d, i) {
+      d.classList.toggle('sv2-dot-on', i === idx);
+    });
+    arrowL.disabled = sl < 6;
+    arrowR.disabled = sl > max - 6;
+  }
+  carousel.addEventListener('scroll', syncState, { passive: true });
+  syncState();
+
+  /* ── Mouse drag ── */
+  var dragging = false, startX = 0, startScroll = 0;
+  carousel.addEventListener('mousedown', function (e) {
+    dragging    = true;
+    startX      = e.pageX;
+    startScroll = carousel.scrollLeft;
+    carousel.classList.add('sv2-dragging');
+    carousel.style.scrollBehavior = 'auto';
+  });
+  document.addEventListener('mouseup', function () {
+    if (!dragging) return;
+    dragging = false;
+    carousel.classList.remove('sv2-dragging');
+    carousel.style.scrollBehavior = '';
+  });
+  document.addEventListener('mousemove', function (e) {
+    if (!dragging) return;
+    carousel.scrollLeft = startScroll - (e.pageX - startX) * 1.15;
+  });
+
+  /* ── Scroll-reveal: sv2-fade-up ── */
+  var fadeObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('sv2-visible');
+        fadeObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+
+  document.querySelectorAll('.sv2-fade-up').forEach(function (el) {
+    fadeObs.observe(el);
+  });
+
+  /* ── Card stagger reveal on scroll ── */
+  var carouselObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('sv2-revealed');
+        carouselObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  carouselObs.observe(carousel);
+})();
+</script>
 
 </body>
 </html>

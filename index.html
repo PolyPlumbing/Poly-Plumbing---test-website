@@ -730,98 +730,192 @@
     .g-blue { color: #4285F4; font-weight: 800; }
 
     /* ── GUARANTEE ── */
-    .guarantee-section {
-      background: var(--navy);
-      padding: 100px 24px;
-      text-align: center;
+    /* ── WHY HOMEOWNERS TRUST POLY PLUMBING ── */
+    .wt-section {
       position: relative;
+      background:
+        radial-gradient(ellipse 60% 50% at 88% 8%, rgba(25,194,204,0.06) 0%, transparent 60%),
+        var(--navy);
+      padding: 110px 24px;
       overflow: hidden;
     }
-    .guarantee-section::before {
+    /* Blueprint grid texture (masked so edges fade) */
+    .wt-section::before {
       content: '';
-      position: absolute;
-      top: -300px; left: 50%;
-      transform: translateX(-50%);
-      width: 800px; height: 800px;
-      background: radial-gradient(circle, rgba(25,194,204,0.07) 0%, transparent 65%);
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(25,194,204,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(25,194,204,0.05) 1px, transparent 1px);
+      background-size: 54px 54px;
+      -webkit-mask-image: radial-gradient(ellipse 95% 85% at 50% 40%, #000 28%, transparent 80%);
+              mask-image: radial-gradient(ellipse 95% 85% at 50% 40%, #000 28%, transparent 80%);
       pointer-events: none;
     }
-    .guarantee-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 1fr 1.02fr;
-      gap: 60px;
-      align-items: center;
-      text-align: left;
+    /* Soft teal glow blobs */
+    .wt-glow {
+      position: absolute; border-radius: 50%;
+      pointer-events: none; filter: blur(90px);
     }
-    .guarantee-photo {
-      border-radius: 16px;
-      overflow: hidden;
-      aspect-ratio: 1 / 1;
-      box-shadow: 0 24px 64px rgba(0,0,0,0.4), 0 0 0 1px rgba(25,194,204,0.14);
+    .wt-glow-1 { width: 560px; height: 560px; top: -180px; left: -140px;
+      background: radial-gradient(circle, rgba(25,194,204,0.16) 0%, transparent 66%); }
+    .wt-glow-2 { width: 640px; height: 640px; bottom: -240px; right: -180px;
+      background: radial-gradient(circle, rgba(25,194,204,0.10) 0%, transparent 68%); }
+
+    .wt-inner {
+      position: relative; z-index: 1;
+      max-width: 1180px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.06fr;
+      gap: 56px; align-items: center;
     }
-    .guarantee-photo img {
-      width: 100%; height: 100%;
-      object-fit: cover; display: block;
+
+    /* LEFT — showcase image */
+    .wt-media { position: relative; }
+    .wt-photo {
+      border-radius: 20px; overflow: hidden;
+      aspect-ratio: 4 / 5;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(25,194,204,0.18);
     }
-    .guarantee-content { min-width: 0; }
-    .guarantee-content .guarantee-seal { margin: 0 0 28px; }
-    .guarantee-content > p { margin: 0 0 32px; max-width: 480px; }
-    @media (max-width: 860px) {
-      .guarantee-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; max-width: 560px; }
-      .guarantee-content .guarantee-seal { margin: 0 auto 28px; }
-      .guarantee-content > p { margin: 0 auto 32px; }
+    .wt-photo::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,16,44,0.45) 0%, transparent 42%);
+      pointer-events: none;
     }
-    .guarantee-seal {
-      width: 168px;
-      height: 168px;
-      border-radius: 50%;
-      border: 3px solid var(--teal);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 44px;
-      background: rgba(25,194,204,0.08);
-      box-shadow:
-        0 0 0 10px rgba(25,194,204,0.06),
-        0 0 0 20px rgba(25,194,204,0.03);
+    .wt-photo img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.7s cubic-bezier(0.2,0.6,0.2,1);
     }
-    .seal-pct {
+    .wt-media:hover .wt-photo img { transform: scale(1.045); }
+    /* Floating glass chip over image */
+    .wt-float-chip {
+      position: absolute; bottom: 22px; left: -24px;
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(10,28,58,0.55);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px; padding: 13px 18px;
+      box-shadow: 0 18px 44px rgba(0,0,0,0.4);
+    }
+    .wt-float-num {
       font-family: 'Montserrat', sans-serif;
-      font-size: 38px;
-      font-weight: 800;
-      color: var(--teal);
-      letter-spacing: -0.04em;
-      line-height: 1;
+      font-size: 26px; font-weight: 800; color: var(--teal);
+      letter-spacing: -0.03em; line-height: 1;
     }
-    .seal-label {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.58);
-      text-align: center;
-      margin-top: 5px;
-      max-width: 90px;
-      line-height: 1.3;
+    .wt-float-label {
+      font-size: 11px; font-weight: 600; line-height: 1.3;
+      color: rgba(255,255,255,0.8);
+      text-transform: uppercase; letter-spacing: 0.05em;
     }
-    .guarantee-inner h2 {
-      font-size: clamp(26px, 3.2vw, 40px);
-      font-weight: 800;
-      color: white;
-      letter-spacing: -0.025em;
+
+    /* RIGHT — glassmorphism card */
+    .wt-card {
+      min-width: 0;
+      background: rgba(255,255,255,0.045);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 22px;
+      padding: 42px 42px 38px;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .wt-eyebrow {
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 12px;
+    }
+    .wt-card h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(26px, 3vw, 38px); font-weight: 800;
+      color: white; letter-spacing: -0.03em; line-height: 1.12;
       margin-bottom: 16px;
     }
-    .guarantee-inner > p {
-      font-size: 16px;
-      color: rgba(255,255,255,0.6);
-      max-width: 540px;
-      margin: 0 auto 40px;
-      line-height: 1.72;
+    .wt-desc {
+      font-size: 15.5px; color: rgba(255,255,255,0.62);
+      line-height: 1.72; margin-bottom: 30px; max-width: 520px;
+    }
+
+    /* Metrics grid */
+    .wt-metrics {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 14px; margin-bottom: 28px;
+    }
+    .wt-metric {
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 14px; padding: 18px 20px;
+      transition: transform 0.26s cubic-bezier(0.34,1.56,0.64,1),
+                  border-color 0.24s, background 0.24s, box-shadow 0.24s;
+    }
+    .wt-metric:hover {
+      transform: translateY(-4px);
+      border-color: rgba(25,194,204,0.45);
+      background: rgba(25,194,204,0.07);
+      box-shadow: 0 12px 32px rgba(25,194,204,0.12);
+    }
+    .wt-metric-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 30px; font-weight: 800; color: var(--teal);
+      letter-spacing: -0.035em; line-height: 1; margin-bottom: 7px;
+    }
+    .wt-metric-label {
+      font-size: 12.5px; font-weight: 500;
+      color: rgba(255,255,255,0.6); line-height: 1.35;
+    }
+
+    /* Trust badges */
+    .wt-badges {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 12px 20px; margin-bottom: 32px;
+    }
+    .wt-badge {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 13.5px; font-weight: 500; color: rgba(255,255,255,0.82);
+    }
+    .wt-badge-check {
+      width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
+      background: var(--teal); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; line-height: 1;
+      box-shadow: 0 2px 8px rgba(25,194,204,0.4);
+      transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .wt-badge:hover .wt-badge-check { transform: scale(1.18); }
+
+    /* Reveal animation */
+    .wt-reveal { opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease; }
+    .wt-section.wt-active .wt-reveal { opacity: 1; transform: none; }
+    .wt-section.wt-active .wt-media        { transition-delay: 0s; }
+    .wt-section.wt-active .wt-eyebrow      { transition-delay: 0.08s; }
+    .wt-section.wt-active .wt-card h2      { transition-delay: 0.14s; }
+    .wt-section.wt-active .wt-desc         { transition-delay: 0.20s; }
+    .wt-section.wt-active .wt-metric:nth-child(1) { transition-delay: 0.26s; }
+    .wt-section.wt-active .wt-metric:nth-child(2) { transition-delay: 0.32s; }
+    .wt-section.wt-active .wt-metric:nth-child(3) { transition-delay: 0.38s; }
+    .wt-section.wt-active .wt-metric:nth-child(4) { transition-delay: 0.44s; }
+    .wt-section.wt-active .wt-badge:nth-child(1)  { transition-delay: 0.48s; }
+    .wt-section.wt-active .wt-badge:nth-child(2)  { transition-delay: 0.53s; }
+    .wt-section.wt-active .wt-badge:nth-child(3)  { transition-delay: 0.58s; }
+    .wt-section.wt-active .wt-badge:nth-child(4)  { transition-delay: 0.63s; }
+    .wt-section.wt-active .wt-cta-wrap     { transition-delay: 0.68s; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .wt-inner { grid-template-columns: 1fr; gap: 44px; max-width: 560px; }
+      .wt-photo { aspect-ratio: 16 / 11; }
+      .wt-card { padding: 34px 26px 32px; }
+      .wt-float-chip { left: 16px; }
+    }
+    @media (max-width: 480px) {
+      .wt-section { padding: 72px 18px; }
+      .wt-metrics { gap: 10px; }
+      .wt-metric { padding: 15px 16px; }
+      .wt-metric-num { font-size: 26px; }
+      .wt-badges { grid-template-columns: 1fr; gap: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wt-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .wt-photo img { transition: none !important; }
     }
 
     /* ── SERVICE AREA ── */
@@ -2599,21 +2693,63 @@
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════ GUARANTEE ═══ -->
-<section class="guarantee-section">
-  <div class="guarantee-inner">
-    <div class="guarantee-photo">
-      <img src="Brand Assets/owner-truck.jpeg" alt="Poly Plumbing owner with company truck" loading="lazy" />
-    </div>
-    <div class="guarantee-content">
-      <div class="guarantee-seal">
-        <div class="seal-pct">100%</div>
-        <div class="seal-label">Satisfaction Guarantee</div>
+<!-- ═══════════════════════════════════════ WHY TRUST ═══ -->
+<section class="wt-section" id="why-us">
+  <div class="wt-glow wt-glow-1" aria-hidden="true"></div>
+  <div class="wt-glow wt-glow-2" aria-hidden="true"></div>
+
+  <div class="wt-inner">
+
+    <!-- LEFT: showcase image -->
+    <div class="wt-media wt-reveal">
+      <div class="wt-photo">
+        <img src="Brand Assets/owner-truck.jpeg" alt="Poly Plumbing owner with company service truck" loading="lazy" />
       </div>
-      <h2>Our 100% Satisfaction Guarantee</h2>
-      <p>If you're not completely satisfied with our work, we'll come back and make it right — free of charge. We stand behind every job we do because your trust is everything to us.</p>
-      <a href="#contact" class="btn btn-amber-lg">Get a Free Quote</a>
+      <div class="wt-float-chip">
+        <span class="wt-float-num" data-count="15" data-suffix="+">15+</span>
+        <span class="wt-float-label">Years Serving<br>Sacramento</span>
+      </div>
     </div>
+
+    <!-- RIGHT: glass content card -->
+    <div class="wt-card">
+      <p class="wt-eyebrow wt-reveal">Why Choose Poly Plumbing</p>
+      <h2 class="wt-reveal">Why Homeowners Trust Poly Plumbing</h2>
+      <p class="wt-desc wt-reveal">From custom homes and ADUs to repipes, water heaters, and remodels, we deliver quality workmanship backed by honest communication and dependable service.</p>
+
+      <!-- Metrics -->
+      <div class="wt-metrics">
+        <div class="wt-metric wt-reveal">
+          <div class="wt-metric-num" data-count="500" data-suffix="+">0+</div>
+          <div class="wt-metric-label">Projects Completed</div>
+        </div>
+        <div class="wt-metric wt-reveal">
+          <div class="wt-metric-num" data-count="5" data-suffix="-Star">0-Star</div>
+          <div class="wt-metric-label">Customer Service</div>
+        </div>
+        <div class="wt-metric wt-reveal">
+          <div class="wt-metric-num" data-count="24" data-suffix="/7">0/7</div>
+          <div class="wt-metric-label">Emergency Availability</div>
+        </div>
+        <div class="wt-metric wt-reveal">
+          <div class="wt-metric-num" data-count="100" data-suffix="%">0%</div>
+          <div class="wt-metric-label">Satisfaction Guarantee</div>
+        </div>
+      </div>
+
+      <!-- Badges -->
+      <div class="wt-badges">
+        <div class="wt-badge wt-reveal"><span class="wt-badge-check" aria-hidden="true">✓</span>Licensed &amp; Insured</div>
+        <div class="wt-badge wt-reveal"><span class="wt-badge-check" aria-hidden="true">✓</span>New Construction Specialists</div>
+        <div class="wt-badge wt-reveal"><span class="wt-badge-check" aria-hidden="true">✓</span>Remodel Experts</div>
+        <div class="wt-badge wt-reveal"><span class="wt-badge-check" aria-hidden="true">✓</span>Locally Owned &amp; Operated</div>
+      </div>
+
+      <div class="wt-cta-wrap wt-reveal">
+        <a href="#contact" class="btn btn-amber-lg">Get a Free Quote</a>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -3073,7 +3209,7 @@
   const fadeEls = document.querySelectorAll(
     '.service-card, .stat-card, .review-card, .blog-card, .faq-item, ' +
     '.services-header, .reviews-header, .blog-header, .faq-header, ' +
-    '.guarantee-inner, .area-inner > div, .contact-info, .contact-form, ' +
+    '.area-inner > div, .contact-info, .contact-form, ' +
     '.hero-badge, .strip-item'
   );
   fadeEls.forEach((el, i) => {
@@ -3094,6 +3230,48 @@
   }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
 
   fadeEls.forEach(el => fadeObserver.observe(el));
+</script>
+
+
+<script>
+/* ─ Why Trust: staggered reveal + animated counters ─ */
+(function () {
+  'use strict';
+  var section = document.getElementById('why-us');
+  if (!section) return;
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var counters = section.querySelectorAll('[data-count]');
+
+  function animateCount(el) {
+    var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+    var suffix = el.getAttribute('data-suffix') || '';
+    if (reduce) { el.textContent = target + suffix; return; }
+    var dur = 1500, start = null;
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3); // easeOutCubic
+      el.textContent = Math.round(eased * target) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target + suffix;
+    }
+    requestAnimationFrame(step);
+  }
+
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      section.classList.add('wt-active');
+      counters.forEach(function (c, i) {
+        setTimeout(function () { animateCount(c); }, reduce ? 0 : 260 + i * 60);
+      });
+      obs.unobserve(section);
+    });
+  }, { threshold: 0.2 });
+
+  obs.observe(section);
+})();
 </script>
 
 

@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Icon from '@components/Icon.astro';
+import { site } from '@data/site';
+import { graph, businessNode } from '@lib/schema';
+const path = '/thank-you/';
+const schema = graph([businessNode()]);
+---
+<BaseLayout
+  title="Thank You | Poly Plumbing Inc."
+  description="Thanks for contacting Poly Plumbing. We'll be in touch shortly."
+  path={path} schema={schema} noindex={true}>
+  <section class="page-hero"><div class="container">
+    <h1>Thanks — we got your request!</h1>
+    <p class="page-hero__sub">A member of the Poly Plumbing team will reach out shortly. Need help right now? Call us — phone is the fastest way to reach us.</p>
+    <div class="page-hero__cta">
+      <a href={site.phoneHref} class="btn btn--primary"><Icon name="phone" size={16} /> Call {site.phoneDisplay}</a>
+      <a href="/" class="btn btn--ghost">Back to Home <Icon name="arrow" size={16} /></a>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <p class="lead">In the meantime, explore our <a href="/services/" style="color:var(--teal);font-weight:700">plumbing services</a> or see the <a href="/service-areas/" style="color:var(--teal);font-weight:700">areas we serve</a> across the {site.metro}.</p>
+  </div></section>
+</BaseLayout>

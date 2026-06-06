@@ -1,0 +1,129 @@
+---
+// Reusable quote form — wired for Netlify Forms.
+// NOTE: Netlify only PROCESSES submissions after deploy to Netlify.
+// Locally the POST will not be captured (documented in README/launch notes).
+interface Props { heading?: string; sub?: string; }
+const {
+  heading = 'Get a Free Quote in Under 60 Seconds',
+  sub = "Tell us what you need and we'll get back to you as soon as possible.",
+} = Astro.props;
+const serviceOptions = ['Water Heater', 'Repipe', 'Remodel', 'ADU', 'New Construction', 'Emergency Plumbing', 'Commercial'];
+---
+<div class="qf-col">
+  <div class="qf-glow" aria-hidden="true"></div>
+  <div class="qf-wrap">
+    <div class="qf-card">
+      <h3 class="qf-h">{heading}</h3>
+      <p class="qf-sub">{sub}</p>
+
+      <form class="qf-form" name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you/">
+        <!-- Netlify: required hidden form name -->
+        <input type="hidden" name="form-name" value="quote" />
+        <!-- Honeypot (hidden from humans; bots that fill it are dropped) -->
+        <p class="qf-hp" aria-hidden="true"><label>Don’t fill this out if you’re human: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+        <div class="qf-row">
+          <div class="qf-group">
+            <label class="qf-label" for="qf-fname">First Name</label>
+            <input class="qf-input" type="text" id="qf-fname" name="first_name" placeholder="John" autocomplete="given-name" required />
+          </div>
+          <div class="qf-group">
+            <label class="qf-label" for="qf-lname">Last Name</label>
+            <input class="qf-input" type="text" id="qf-lname" name="last_name" placeholder="Smith" autocomplete="family-name" />
+          </div>
+        </div>
+
+        <div class="qf-row">
+          <div class="qf-group">
+            <label class="qf-label" for="qf-phone">Phone Number</label>
+            <input class="qf-input" type="tel" id="qf-phone" name="phone" placeholder="(916) 555-0000" autocomplete="tel" required />
+          </div>
+          <div class="qf-group">
+            <label class="qf-label" for="qf-email">Email Address</label>
+            <input class="qf-input" type="email" id="qf-email" name="email" placeholder="you@email.com" autocomplete="email" required />
+          </div>
+        </div>
+
+        <div class="qf-group">
+          <span class="qf-label">Service Needed</span>
+          <div class="qf-pills" role="group" aria-label="Service needed">
+            {serviceOptions.map((s) => <button type="button" class="qf-pill" aria-pressed="false">{s}</button>)}
+          </div>
+          <input type="hidden" name="service" class="qf-service" value="" />
+        </div>
+
+        <div class="qf-group">
+          <label class="qf-label" for="qf-message">Describe the Issue</label>
+          <textarea class="qf-textarea" id="qf-message" name="message" placeholder="Tell us a bit about what's going on..."></textarea>
+        </div>
+
+        <div class="qf-guarantee">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Average Response Time: <strong>Under 1 Hour</strong>
+        </div>
+
+        <button type="submit" class="qf-submit">
+          Send My Request
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+
+        <div class="qf-assure">
+          <span class="qf-assure-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>No Obligation</span>
+          <span class="qf-assure-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>No Spam</span>
+          <span class="qf-assure-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Fast Response</span>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<style>
+  .qf-col { position: relative; }
+  .qf-glow { position: absolute; inset: 14px; border-radius: 28px; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 70% 60% at 62% 24%, rgba(25,194,204,.32) 0%, transparent 70%); filter: blur(56px); }
+  .qf-wrap { position: relative; z-index: 1; border-radius: 22px; padding: 1.5px; background: linear-gradient(150deg, rgba(25,194,204,.55) 0%, rgba(25,194,204,.06) 38%, rgba(255,255,255,.1) 100%); box-shadow: 0 40px 90px rgba(0,0,0,.5), 0 0 0 1px rgba(25,194,204,.12), 0 0 60px rgba(25,194,204,.08); }
+  .qf-card { background: rgba(7,22,48,.74); backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%); border-radius: 21px; padding: 34px 34px 30px; }
+  .qf-h { font-family: 'Montserrat', sans-serif; font-size: 21px; font-weight: 800; color: #fff; letter-spacing: -.025em; line-height: 1.2; margin-bottom: 6px; }
+  .qf-sub { font-size: 13.5px; color: rgba(255,255,255,.55); line-height: 1.6; margin-bottom: 22px; }
+  .qf-hp { position: absolute; left: -9999px; }
+  .qf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .qf-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .qf-label { font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,.8); letter-spacing: .01em; }
+  .qf-input, .qf-textarea { font-family: 'Inter', sans-serif; font-size: 14.5px; color: #fff; background: rgba(255,255,255,.05); border: 1.5px solid rgba(255,255,255,.12); border-radius: 9px; padding: 12px 15px; outline: none; width: 100%; transition: border-color .2s, box-shadow .2s, background .2s; -webkit-appearance: none; }
+  .qf-input::placeholder, .qf-textarea::placeholder { color: rgba(255,255,255,.34); }
+  .qf-input:focus, .qf-textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(25,194,204,.18); background: rgba(255,255,255,.08); }
+  .qf-input:user-invalid { border-color: #E5736A; }
+  .qf-textarea { resize: vertical; min-height: 96px; }
+  .qf-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .qf-pill { font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 600; padding: 9px 15px; border-radius: 100px; cursor: pointer; background: rgba(255,255,255,.05); border: 1.5px solid rgba(255,255,255,.14); color: rgba(255,255,255,.78); transition: background .2s, border-color .2s, color .2s, transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s; }
+  .qf-pill:hover { border-color: rgba(25,194,204,.5); color: #fff; transform: translateY(-2px); }
+  .qf-pill[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; box-shadow: 0 6px 20px rgba(25,194,204,.6), 0 0 0 3px rgba(25,194,204,.22); transform: translateY(-1px) scale(1.04); }
+  .qf-pill:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .qf-guarantee { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: rgba(255,255,255,.6); margin: 6px 0 14px; }
+  .qf-guarantee svg { color: var(--teal); flex-shrink: 0; }
+  .qf-guarantee strong { color: #fff; font-weight: 700; margin-left: 3px; }
+  .qf-submit { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--teal); color: #fff; border: none; cursor: pointer; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 16px; padding: 16px 24px; border-radius: 8px; line-height: 1; transition: background .2s, transform .18s, box-shadow .2s; }
+  .qf-submit:hover { background: var(--teal-hover); transform: translateY(-2px); box-shadow: 0 8px 26px rgba(25,194,204,.4); }
+  .qf-submit:active { transform: scale(.98); }
+  .qf-submit svg { transition: transform .2s cubic-bezier(.34,1.56,.64,1); }
+  .qf-submit:hover svg { transform: translateX(4px); }
+  .qf-submit:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+  .qf-assure { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 15px; }
+  .qf-assure-item { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,.62); }
+  .qf-assure-item svg { color: var(--teal); flex-shrink: 0; }
+  @media (max-width: 520px) { .qf-row { grid-template-columns: 1fr; gap: 0; } .qf-card { padding: 26px 22px 24px; } }
+</style>
+
+<script>
+  // Wire each quote form's service pills -> hidden "service" input. Scoped per form.
+  document.querySelectorAll('.qf-form').forEach((form) => {
+    const hidden = form.querySelector('.qf-service');
+    form.querySelectorAll('.qf-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const on = pill.getAttribute('aria-pressed') === 'true';
+        form.querySelectorAll('.qf-pill').forEach((p) => p.setAttribute('aria-pressed', 'false'));
+        if (!on) { pill.setAttribute('aria-pressed', 'true'); hidden.value = pill.textContent.trim(); }
+        else { hidden.value = ''; }
+      });
+    });
+  });
+</script>

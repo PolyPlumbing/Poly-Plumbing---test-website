@@ -14,6 +14,8 @@ export const GET: APIRoute = () => {
     '/reviews/',
     '/blog/',
     '/contact/',
+    '/privacy/',
+    '/terms/',
     ...publishedServices.map((s) => `/services/${s.slug}/`),
     ...publishedCities.map((c) => `/service-areas/${c.slug}/`),
   ];

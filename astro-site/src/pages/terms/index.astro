@@ -1,0 +1,50 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { site } from '@data/site';
+import { graph, businessNode, breadcrumbNode } from '@lib/schema';
+const path = '/terms/';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Terms of Service', url: path }];
+const schema = graph([businessNode(), breadcrumbNode(crumbs)]);
+const updated = 'June 6, 2026';
+---
+<BaseLayout
+  title="Terms of Service | Poly Plumbing Inc."
+  description="The terms for using the Poly Plumbing Inc. website and requesting plumbing services in the Greater Sacramento area."
+  path={path} schema={schema}>
+  <section class="page-hero"><div class="container">
+    <Breadcrumbs items={crumbs} />
+    <h1>Terms of Service</h1>
+  </div></section>
+
+  <section class="section"><div class="container legal">
+    <p class="updated">Last updated: {updated}</p>
+    <p>These Terms govern your use of the {site.name} website. By using this site you agree to these Terms. This page is provided for general information and is not legal advice.</p>
+
+    <h2>Use of this website</h2>
+    <p>This site is provided for informational purposes and to let you request plumbing services. You agree to provide accurate information when contacting us and not to misuse the site.</p>
+
+    <h2>Quotes &amp; estimates</h2>
+    <p>Information on this site does not constitute a binding quote. Pricing, availability, and scope are confirmed in writing after an on-site assessment. Estimates are free for non-emergency work.</p>
+
+    <h2>Service area</h2>
+    <p>We provide plumbing services throughout the {site.metro}. Service availability and response times may vary by location and demand.</p>
+
+    <h2>Communications</h2>
+    <p>By submitting our form or contacting us, you agree we may respond by phone, SMS, or email. See our <a href="/privacy/">Privacy Policy</a> for details.</p>
+
+    <h2>Workmanship</h2>
+    <p>Our workmanship is backed by the warranty described at the time of service. Manufacturer warranties on parts and equipment are provided by their respective manufacturers.</p>
+
+    <h2>Licensing</h2>
+    <p>{site.name} is a licensed California plumbing contractor (CA CSLB Lic. #{site.cslb}) and carries general liability and workers’ compensation insurance.</p>
+
+    <h2>Limitation of liability</h2>
+    <p>This website is provided “as is.” To the extent permitted by law, we are not liable for damages arising from use of the site itself. Service work is covered by the agreement and warranty provided at the time of service.</p>
+
+    <h2>Contact us</h2>
+    <p>{site.name}<br>{site.address.street}, {site.address.city}, {site.address.region} {site.address.postalCode}<br>
+      Phone: <a href={site.phoneHref}>{site.phoneDisplay}</a><br>
+      Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+  </div></section>
+</BaseLayout>

@@ -114,6 +114,14 @@ img { max-width: 100%; display: block; }
 .linklist a:hover { color: var(--teal); }
 .linklist a::before { content: '✓'; color: var(--teal); font-weight: 800; font-size: 12px; }
 
+/* Legal / long-form content */
+.legal { max-width: 820px; }
+.legal h2 { font-size: 20px; color: var(--navy); margin: 28px 0 10px; }
+.legal p, .legal li { font-size: 15px; color: var(--text); line-height: 1.75; }
+.legal ul { margin: 8px 0 8px 20px; }
+.legal a { color: var(--teal); font-weight: 600; }
+.legal .updated { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+
 /* Two-column content layout (service/city body + aside) */
 .layout-2 { display: grid; grid-template-columns: 1fr 320px; gap: 48px; align-items: start; }
 .aside-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; position: sticky; top: 96px; }

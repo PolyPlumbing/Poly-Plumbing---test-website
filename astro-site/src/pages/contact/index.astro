@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import Icon from '@components/Icon.astro';
+import QuoteForm from '@components/QuoteForm.astro';
 import { site } from '@data/site';
 import { graph, businessNode, breadcrumbNode } from '@lib/schema';
 
@@ -23,13 +24,9 @@ const mapSrc = 'https://maps.google.com/maps?q=' + encodeURIComponent('1100 Melo
     </div>
   </div></section>
 
-  <section class="section"><div class="container layout-2">
+  <section class="section section--navy"><div class="container layout-2">
     <div>
-      <h2 class="section-title">Get a free quote</h2>
-      <p class="lead">Tell us what you need and we'll get back to you as soon as possible — average response under 1 hour during business hours.</p>
-      <!-- TODO: port the styled glass quote form + service pills from the current index.html,
-           or wire a form provider (Netlify Forms / Formspree). Placeholder below. -->
-      <p style="margin-top:20px"><a href={site.phoneHref} class="btn btn--primary"><Icon name="phone" size={16}/> Call {site.phoneDisplay}</a></p>
+      <QuoteForm />
     </div>
     <aside class="aside-card">
       <h3>Poly Plumbing Inc.</h3>

@@ -10,13 +10,14 @@ interface Props {
   description: string;
   path: string;        // e.g. "/services/repiping/"
   schema?: unknown;    // JSON-LD @graph object
+  noindex?: boolean;
 }
-const { title, description, path, schema } = Astro.props;
+const { title, description, path, schema, noindex } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead title={title} description={description} path={path} />
+    <BaseHead title={title} description={description} path={path} noindex={noindex} />
     {schema && <JsonLd data={schema} />}
   </head>
   <body>

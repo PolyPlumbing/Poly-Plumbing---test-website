@@ -1,6 +1,7 @@
 ---
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
+import QuoteForm from '@components/QuoteForm.astro';
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -1340,93 +1341,7 @@ import Footer from '@components/Footer.astro';
 
     /* RIGHT — glass form with gradient border + glow */
     .ct-form-col { position: relative; }
-    .ct-form-glow {
-      position: absolute; inset: 14px; border-radius: 28px; z-index: 0; pointer-events: none;
-      background: radial-gradient(ellipse 70% 60% at 62% 24%, rgba(25,194,204,0.32) 0%, transparent 70%);
-      filter: blur(56px);
-    }
-    .ct-form-wrap {
-      position: relative; z-index: 1;
-      border-radius: 22px; padding: 1.5px;
-      background: linear-gradient(150deg, rgba(25,194,204,0.55) 0%, rgba(25,194,204,0.06) 38%, rgba(255,255,255,0.1) 100%);
-      box-shadow: 0 40px 90px rgba(0,0,0,0.5), 0 0 0 1px rgba(25,194,204,0.12), 0 0 60px rgba(25,194,204,0.08);
-    }
-    .ct-form {
-      background: rgba(7,22,48,0.74);
-      backdrop-filter: blur(22px) saturate(140%);
-      -webkit-backdrop-filter: blur(22px) saturate(140%);
-      border-radius: 21px; padding: 34px 34px 30px;
-    }
-    .ct-form h3 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 21px; font-weight: 800; color: white;
-      letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 6px;
-    }
-    .ct-form-sub { font-size: 13.5px; color: rgba(255,255,255,0.55); line-height: 1.6; margin-bottom: 22px; }
-
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    .form-label { font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,0.8); letter-spacing: 0.01em; }
-    .form-input, .form-textarea {
-      font-family: 'Inter', sans-serif; font-size: 14.5px; color: #fff;
-      background: rgba(255,255,255,0.05);
-      border: 1.5px solid rgba(255,255,255,0.12);
-      border-radius: 9px; padding: 12px 15px; outline: none; width: 100%;
-      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
-      -webkit-appearance: none;
-    }
-    .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.34); }
-    .form-input:focus, .form-textarea:focus {
-      border-color: var(--teal);
-      box-shadow: 0 0 0 3px rgba(25,194,204,0.18);
-      background: rgba(255,255,255,0.08);
-    }
-    .form-textarea { resize: vertical; min-height: 96px; }
-
-    /* Service pills */
-    .ct-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .ct-pill {
-      font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 600;
-      padding: 9px 15px; border-radius: 100px; cursor: pointer;
-      background: rgba(255,255,255,0.05);
-      border: 1.5px solid rgba(255,255,255,0.14);
-      color: rgba(255,255,255,0.78);
-      transition: background 0.2s, border-color 0.2s, color 0.2s,
-                  transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s;
-    }
-    .ct-pill:hover { border-color: rgba(25,194,204,0.5); color: white; transform: translateY(-2px); }
-    .ct-pill[aria-pressed="true"] {
-      background: var(--teal); border-color: var(--teal); color: white;
-      box-shadow: 0 6px 20px rgba(25,194,204,0.6), 0 0 0 3px rgba(25,194,204,0.22);
-      transform: translateY(-1px) scale(1.04);
-    }
-    .ct-pill:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-
-    /* Response guarantee */
-    .ct-guarantee {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 12.5px; color: rgba(255,255,255,0.6);
-      margin: 6px 0 14px;
-    }
-    .ct-guarantee svg { color: var(--teal); flex-shrink: 0; }
-
-    /* Submit + call note */
-    .ct-submit { width: 100%; }
-    .ct-submit svg { transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1); }
-    .ct-submit:hover svg { transform: translateX(4px); }
-    .ct-callnote { text-align: center; font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 14px; }
-    .ct-callnote a { color: var(--teal); font-weight: 700; text-decoration: none; }
-    .ct-callnote a:hover { text-decoration: underline; }
-    /* Assurance row under submit */
-    .ct-assure {
-      display: flex; flex-wrap: wrap; justify-content: center;
-      gap: 8px 18px; margin-top: 15px;
-    }
-    .ct-assure-item {
-      display: flex; align-items: center; gap: 6px;
-      font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,0.62);
-    }
-    .ct-assure-item svg { color: var(--teal); flex-shrink: 0; }
+    /* Form styles now live in the shared QuoteForm.astro component */
 
     /* Reveal */
     .ct-reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
@@ -2428,7 +2343,7 @@ import Footer from '@components/Footer.astro';
         <!-- Card 3: Repiping -->
         <article class="sv2-card" role="listitem">
           <div class="sv2-card-img">
-            <img src="/images/services/repipe.png" alt="Whole-home repiping copper and PEX pipes" loading="lazy"/>
+            <img src="/images/services/repipe.jpg" alt="Whole-home repiping copper and PEX pipes" loading="lazy"/>
             <div class="sv2-card-badge sv2-b-navy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M3 5v6M13 8V5a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v0M21 16H11M21 13v6M11 16v3a2 2 0 0 1-2 2h0a2 2 0 0 1-2-2v0"/></svg></div>
           </div>
           <div class="sv2-card-body">
@@ -2914,7 +2829,7 @@ import Footer from '@components/Footer.astro';
     </div>
     <div class="cs-card js-fade">
       <div class="cs-media">
-        <img src="/images/services/repipe.png" alt="Whole-home repipe in Roseville, CA — copper and PEX" loading="lazy" />
+        <img src="/images/services/repipe.jpg" alt="Whole-home repipe in Roseville, CA — copper and PEX" loading="lazy" />
         <div class="cs-media-badges">
           <span class="cs-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h12M3 5v6M15 8v7M15 15h6M18 12v6"/></svg>Whole-Home Repipe</span>
           <span class="cs-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg>Roseville, CA</span>
@@ -3204,73 +3119,7 @@ import Footer from '@components/Footer.astro';
 
     <!-- RIGHT: glass form -->
     <div class="ct-form-col ct-reveal">
-      <div class="ct-form-glow" aria-hidden="true"></div>
-      <div class="ct-form-wrap">
-        <div class="ct-form">
-          <h3>Get a Free Quote in Under 60 Seconds</h3>
-          <p class="ct-form-sub">Tell us what you need and we'll get back to you as soon as possible.</p>
-          <!-- TODO: FORM IS FRONT-END ONLY — it does not send anywhere yet.
-               Wire a handler before launch. Simplest options:
-               Netlify Forms (add netlify attr), Formspree (action=POST), EmailJS, or a custom endpoint. -->
-          <form onsubmit="return false;">
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label" for="fname">First Name</label>
-                <input class="form-input" type="text" id="fname" name="fname" placeholder="John" autocomplete="given-name" />
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="lname">Last Name</label>
-                <input class="form-input" type="text" id="lname" name="lname" placeholder="Smith" autocomplete="family-name" />
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label" for="phone">Phone Number</label>
-                <input class="form-input" type="tel" id="phone" name="phone" placeholder="(916) 555-0000" autocomplete="tel" />
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="email">Email Address</label>
-                <input class="form-input" type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" />
-              </div>
-            </div>
-
-            <div class="form-group">
-              <span class="form-label" id="service-label">Service Needed</span>
-              <div class="ct-pills" role="group" aria-labelledby="service-label" id="ct-pills">
-                <button type="button" class="ct-pill" aria-pressed="false">Water Heater</button>
-                <button type="button" class="ct-pill" aria-pressed="false">Repipe</button>
-                <button type="button" class="ct-pill" aria-pressed="false">Remodel</button>
-                <button type="button" class="ct-pill" aria-pressed="false">ADU</button>
-                <button type="button" class="ct-pill" aria-pressed="false">New Construction</button>
-                <button type="button" class="ct-pill" aria-pressed="false">Emergency Plumbing</button>
-                <button type="button" class="ct-pill" aria-pressed="false">Commercial</button>
-              </div>
-              <input type="hidden" id="service" name="service" value="" />
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="message">Describe the Issue</label>
-              <textarea class="form-textarea" id="message" name="message" placeholder="Tell us a bit about what's going on..."></textarea>
-            </div>
-
-            <div class="ct-guarantee">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-              Average Response Time: <strong style="color:#fff;font-weight:700;margin-left:3px;">Under 1 Hour</strong>
-            </div>
-
-            <button type="submit" class="btn btn-amber-lg ct-submit">
-              Send My Request
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-            </button>
-
-            <div class="ct-assure">
-              <span class="ct-assure-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>No Obligation</span>
-              <span class="ct-assure-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>No Spam</span>
-              <span class="ct-assure-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Fast Response</span>
-            </div>
-          </form>
-        </div>
-      </div>
+      <QuoteForm />
     </div>
 
   </div>
@@ -3307,7 +3156,7 @@ import Footer from '@components/Footer.astro';
       <a href="#" class="blog-card">
         <div class="blog-img-wrap">
           <div class="blog-tag">Repiping</div>
-          <img src="/images/services/repipe.png" alt="Whole-home repipe with copper and PEX" loading="lazy" />
+          <img src="/images/services/repipe.jpg" alt="Whole-home repipe with copper and PEX" loading="lazy" />
         </div>
         <div class="blog-body">
           <h3>Warning Signs You Need a Repipe (Before It's an Emergency)</h3>
@@ -3670,25 +3519,7 @@ import Footer from '@components/Footer.astro';
   var section = document.getElementById('contact');
   if (!section) return;
 
-  // Service pills (single-select)
-  var pillWrap = document.getElementById('ct-pills');
-  var hidden = document.getElementById('service');
-  if (pillWrap && hidden) {
-    pillWrap.addEventListener('click', function (e) {
-      var btn = e.target.closest('.ct-pill');
-      if (!btn) return;
-      var alreadyOn = btn.getAttribute('aria-pressed') === 'true';
-      pillWrap.querySelectorAll('.ct-pill').forEach(function (p) {
-        p.setAttribute('aria-pressed', 'false');
-      });
-      if (!alreadyOn) {
-        btn.setAttribute('aria-pressed', 'true');
-        hidden.value = btn.textContent.trim();
-      } else {
-        hidden.value = '';
-      }
-    });
-  }
+  // (Service pills are handled inside the shared QuoteForm.astro component)
 
   // Per-city stagger for the service area list
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

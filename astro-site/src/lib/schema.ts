@@ -1,0 +1,97 @@
+// ─────────────────────────────────────────────────────────────
+// JSON-LD builders. All page-level schema references the single
+// business @id so Google consolidates one entity (not 28 businesses).
+// Confirmed data only — unconfirmed fields are omitted, not invented.
+// ─────────────────────────────────────────────────────────────
+import { site } from '@data/site';
+import { cities } from '@data/cities';
+import type { Service, Faq } from '@data/services';
+
+const allAreaServed = cities.map((c) => ({ '@type': 'City', name: `${c.name}, CA` }));
+
+/** Canonical LocalBusiness/Plumber entity. */
+export function businessNode() {
+  const node: Record<string, unknown> = {
+    '@type': 'Plumber',
+    '@id': site.businessId,
+    name: site.name,
+    url: site.domain + '/',
+    image: site.domain + '/favicon.svg',
+    logo: site.domain + '/favicon.svg',
+    telephone: '+19168499181',
+    email: site.email,
+    foundingDate: site.foundingDate,
+    identifier: { '@type': 'PropertyValue', propertyID: 'CSLB License', value: site.cslb },
+    description: `Licensed, insured plumbing company serving the ${site.metro}, including water heaters, repiping, remodels, new construction, and 24/7 emergency plumbing repairs.`,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: site.address.street,
+      addressLocality: site.address.city,
+      addressRegion: site.address.region,
+      postalCode: site.address.postalCode,
+      addressCountry: site.address.country,
+    },
+    areaServed: allAreaServed,
+    openingHoursSpecification: site.openingHours.map((h) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: h.days,
+      opens: h.opens,
+      closes: h.closes,
+    })),
+  };
+  if (site.sameAs.length) node.sameAs = site.sameAs;
+  return node;
+}
+
+export function websiteNode() {
+  return {
+    '@type': 'WebSite',
+    '@id': site.domain + '/#website',
+    url: site.domain + '/',
+    name: site.name,
+    publisher: { '@id': site.businessId },
+  };
+}
+
+/** Service schema for a service page, tied to the business as provider. */
+export function serviceNode(service: Service) {
+  return {
+    '@type': 'Service',
+    '@id': `${site.domain}/services/${service.slug}/#service`,
+    name: service.name,
+    serviceType: service.name,
+    description: service.metaDescription,
+    provider: { '@id': site.businessId },
+    areaServed: allAreaServed,
+    url: `${site.domain}/services/${service.slug}/`,
+  };
+}
+
+export function breadcrumbNode(items: { name: string; url: string }[]) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: it.name,
+      item: it.url.startsWith('http') ? it.url : site.domain + it.url,
+    })),
+  };
+}
+
+export function faqNode(faqs: Faq[]) {
+  if (!faqs?.length) return null;
+  return {
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+}
+
+/** Wrap nodes into a single @graph document. */
+export function graph(nodes: unknown[]) {
+  return { '@context': 'https://schema.org', '@graph': nodes.filter(Boolean) };
+}

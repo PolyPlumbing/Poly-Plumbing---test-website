@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import CtaBand from '@components/CtaBand.astro';
+import { graph, businessNode, breadcrumbNode } from '@lib/schema';
+const path = '/reviews/';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Reviews', url: path }];
+const schema = graph([businessNode(), breadcrumbNode(crumbs)]);
+// TODO: add AggregateRating/Review schema ONLY with real Google review data.
+---
+<BaseLayout
+  title="Reviews | Poly Plumbing Inc. — Sacramento Area"
+  description="Read what Greater Sacramento homeowners say about Poly Plumbing's licensed plumbing service."
+  path={path} schema={schema}>
+  <section class="page-hero"><div class="container">
+    <Breadcrumbs items={crumbs} />
+    <h1>Trusted by Homeowners Across Sacramento</h1>
+  </div></section>
+  <section class="section"><div class="container">
+    <!-- TODO: pull in real Google reviews + AggregateRating schema (needs confirmed rating/count). -->
+    <p class="lead">Reviews coming soon. In the meantime, see our work or request a free quote.</p>
+  </div></section>
+  <CtaBand />
+</BaseLayout>

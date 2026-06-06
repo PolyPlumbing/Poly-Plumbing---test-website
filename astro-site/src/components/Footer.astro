@@ -1,0 +1,53 @@
+---
+import { site } from '@data/site';
+import { publishedServices } from '@data/services';
+import { publishedCities } from '@data/cities';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="/images/logo-white.png" alt="Poly Plumbing Inc." style="height:32px;width:auto" />
+        <p>Licensed, insured plumbers serving the {site.metro} — committed to doing the job right the first time.</p>
+        <address class="footer-nap">
+          <span>{site.address.street}, {site.address.city}, {site.address.region} {site.address.postalCode}</span>
+          <a href={site.phoneHref}>{site.phoneDisplay}</a>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <span>{site.hours}</span>
+        </address>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          {publishedServices.map((s) => <li><a href={`/services/${s.slug}/`}>{s.navLabel}</a></li>)}
+          <li><a href="/services/">All Services</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Service Areas</h4>
+        <ul>
+          {publishedCities.map((c) => <li><a href={`/service-areas/${c.slug}/`}>{c.name}, CA</a></li>)}
+          <li><a href="/service-areas/">All Areas</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about/">About Us</a></li>
+          <li><a href="/reviews/">Reviews</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {year} {site.name} All rights reserved. · CA CSLB Lic. #{site.cslb}</span>
+      <span>{site.metro}</span>
+    </div>
+  </div>
+</footer>

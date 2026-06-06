@@ -1,0 +1,38 @@
+---
+import { site } from '@data/site';
+import { publishedServices } from '@data/services';
+import { publishedCities } from '@data/cities';
+import Icon from './Icon.astro';
+---
+<header class="site-header">
+  <nav class="nav container" aria-label="Primary">
+    <a href="/" class="nav__logo" aria-label="Poly Plumbing Inc. home">
+      <img src="/images/logo.png" alt="Poly Plumbing Inc. — Sacramento & Roseville plumber" height="34" style="height:34px;width:auto" />
+    </a>
+
+    <ul class="nav__menu">
+      <li class="has-dropdown">
+        <a href="/services/">Services ▾</a>
+        <div class="dropdown" role="menu">
+          {publishedServices.map((s) => <a role="menuitem" href={`/services/${s.slug}/`}>{s.navLabel}</a>)}
+          <a class="dropdown__all" href="/services/">View all services →</a>
+        </div>
+      </li>
+      <li class="has-dropdown">
+        <a href="/service-areas/">Service Areas ▾</a>
+        <div class="dropdown dropdown--single" role="menu">
+          {publishedCities.map((c) => <a role="menuitem" href={`/service-areas/${c.slug}/`}>{c.name}, CA</a>)}
+          <a class="dropdown__all" href="/service-areas/">View all areas →</a>
+        </div>
+      </li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/reviews/">Reviews</a></li>
+      <li><a href="/blog/">Blog</a></li>
+    </ul>
+
+    <div class="nav__right">
+      <a href={site.phoneHref} class="nav__phone"><Icon name="phone" size={15} /> {site.phoneDisplay}</a>
+      <a href="/contact/" class="btn btn--primary" style="padding:11px 20px;font-size:14px">Get a Free Quote</a>
+    </div>
+  </nav>
+</header>

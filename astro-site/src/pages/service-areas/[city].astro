@@ -1,0 +1,98 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import TrustStrip from '@components/TrustStrip.astro';
+import CtaBand from '@components/CtaBand.astro';
+import Faq from '@components/Faq.astro';
+import Icon from '@components/Icon.astro';
+import { site } from '@data/site';
+import { publishedServices } from '@data/services';
+import { publishedCities, getCity } from '@data/cities';
+import { graph, businessNode, breadcrumbNode, faqNode } from '@lib/schema';
+
+export function getStaticPaths() {
+  return publishedCities.map((c) => ({ params: { city: c.slug }, props: { city: c } }));
+}
+
+const { city } = Astro.props;
+const path = `/service-areas/${city.slug}/`;
+const crumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Service Areas', url: '/service-areas/' },
+  { name: `${city.name}, CA`, url: path },
+];
+const nearby = city.nearby
+  .map((slug) => getCity(slug))
+  .filter((c): c is NonNullable<typeof c> => Boolean(c) && c!.published);
+
+const mapQuery = city.isHQ
+  ? '1100 Melody Lane Suite 1030 Roseville CA 95678'
+  : `${city.name}, CA`;
+const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed&z=12&hl=en`;
+
+const schema = graph([
+  businessNode(),
+  breadcrumbNode(crumbs),
+  faqNode(city.faqs),
+]);
+---
+<BaseLayout title={city.metaTitle} description={city.metaDescription} path={path} schema={schema}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <h1>Plumber in {city.name}, CA</h1>
+      <p class="page-hero__sub">Licensed, insured plumbing in {city.name} — same-day appointments and 24/7 emergency service across the {site.metro}.</p>
+      <div class="page-hero__cta">
+        <a href={site.phoneHref} class="btn btn--primary"><Icon name="phone" size={16} /> Call {site.phoneDisplay}</a>
+        <a href="/contact/" class="btn btn--ghost">Get a Free Quote <Icon name="arrow" size={16} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section"><div class="container"><p class="lead" style="max-width:780px">{city.intro}</p></div></section>
+
+  <section class="section section--alt"><div class="container">
+    <p class="eyebrow">What we do in {city.name}</p>
+    <h2 class="section-title">Plumbing services in {city.name}</h2>
+    <ul class="linklist" style="margin-top:20px">
+      {publishedServices.map((s) => <li><a href={`/services/${s.slug}/`}>{s.navLabel}</a></li>)}
+    </ul>
+  </div></section>
+
+  {city.neighborhoods.length > 0 && (
+    <section class="section"><div class="container">
+      <p class="eyebrow">Local coverage</p>
+      <h2 class="section-title">Neighborhoods we serve in {city.name}</h2>
+      <div class="chips" style="margin-top:20px">{city.neighborhoods.map((n) => <span class="chip">{n}</span>)}</div>
+      {city.zips.length > 0 && <p class="lead" style="margin-top:18px">ZIP codes served: {city.zips.join(' · ')}</p>}
+    </div></section>
+  )}
+
+  <section class="section section--alt"><div class="container" style="text-align:center">
+    <p class="eyebrow">Why {city.name} chooses Poly</p>
+    <h2 class="section-title">Licensed, insured &amp; nearby</h2>
+    <p class="lead" style="margin:0 auto 28px">CSLB Lic. #{site.cslb} · upfront pricing · satisfaction guaranteed.</p>
+    <TrustStrip />
+  </div></section>
+
+  <section class="section"><div class="container">
+    <p class="eyebrow">Find us</p>
+    <h2 class="section-title">Serving {city.name}{city.isHQ ? ' from our local office' : ' from nearby Roseville'}</h2>
+    <div style="margin-top:20px;border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 8px 40px rgba(0,28,71,.12)">
+      <iframe src={mapSrc} title={`Map — plumber serving ${city.name}, CA`} width="100%" height="360" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div></section>
+
+  {nearby.length > 0 && (
+    <section class="section section--alt"><div class="container">
+      <p class="eyebrow">Nearby areas</p>
+      <h2 class="section-title">We also serve</h2>
+      <ul class="linklist" style="margin-top:20px">
+        {nearby.map((n) => <li><a href={`/service-areas/${n.slug}/`}>{n.name}, CA</a></li>)}
+      </ul>
+    </div></section>
+  )}
+
+  <Faq faqs={city.faqs} heading={`Plumbing in ${city.name} — FAQ`} />
+  <CtaBand heading={`Need a plumber in ${city.name}?`} />
+</BaseLayout>

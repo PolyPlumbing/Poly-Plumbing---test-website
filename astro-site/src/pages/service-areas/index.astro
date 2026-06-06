@@ -1,0 +1,42 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import CtaBand from '@components/CtaBand.astro';
+import Icon from '@components/Icon.astro';
+import { site } from '@data/site';
+import { publishedCities, cities } from '@data/cities';
+import { graph, businessNode, breadcrumbNode } from '@lib/schema';
+
+const path = '/service-areas/';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Service Areas', url: path }];
+const schema = graph([businessNode(), breadcrumbNode(crumbs)]);
+// Show published as links; list the full footprint as text for coverage signal.
+const upcoming = cities.filter((c) => !c.published).map((c) => c.name);
+---
+<BaseLayout
+  title="Plumbing Service Areas — Greater Sacramento, CA | Poly Plumbing Inc."
+  description="Poly Plumbing serves Roseville, Sacramento, Rocklin, Folsom and the wider Greater Sacramento area with licensed, 24/7 plumbing. Call (916) 849-9181."
+  path={path} schema={schema}>
+  <section class="page-hero"><div class="container">
+    <Breadcrumbs items={crumbs} />
+    <h1>Plumbing Service Areas Across the {site.metro}</h1>
+    <p class="page-hero__sub">Based in Roseville, serving homeowners throughout the Greater Sacramento region.</p>
+    <div class="page-hero__cta">
+      <a href={site.phoneHref} class="btn btn--primary"><Icon name="phone" size={16}/> Call {site.phoneDisplay}</a>
+      <a href="/contact/" class="btn btn--ghost">Get a Free Quote <Icon name="arrow" size={16}/></a>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <p class="eyebrow">Cities we serve</p>
+    <h2 class="section-title">Find your city</h2>
+    <ul class="linklist" style="margin-top:20px">
+      {publishedCities.map((c) => <li><a href={`/service-areas/${c.slug}/`}>{c.name}, CA</a></li>)}
+    </ul>
+    {upcoming.length > 0 && (
+      <p class="lead" style="margin-top:26px">We also serve {upcoming.join(', ')} and the surrounding {site.metro}. <a href="/contact/" style="color:var(--teal);font-weight:700">Contact us</a> for service in your city.</p>
+    )}
+  </div></section>
+
+  <CtaBand />
+</BaseLayout>

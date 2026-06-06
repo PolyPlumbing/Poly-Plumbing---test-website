@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import CtaBand from '@components/CtaBand.astro';
+import { site } from '@data/site';
+import { graph, businessNode, breadcrumbNode } from '@lib/schema';
+const path = '/about/';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'About', url: path }];
+const schema = graph([businessNode(), breadcrumbNode(crumbs)]);
+---
+<BaseLayout
+  title="About Poly Plumbing Inc. | Licensed Sacramento Plumber"
+  description="Poly Plumbing is a licensed, insured plumbing company based in Roseville, serving the Greater Sacramento area. CSLB Lic. #1145700."
+  path={path} schema={schema}>
+  <section class="page-hero"><div class="container">
+    <Breadcrumbs items={crumbs} />
+    <h1>About Poly Plumbing</h1>
+    <p class="page-hero__sub">Licensed, insured, and local to the {site.metro}.</p>
+  </div></section>
+  <section class="section"><div class="container">
+    <!-- TODO: add real About content (story, team, credentials, photos). -->
+    <p class="lead">Poly Plumbing Inc. is a licensed California plumbing contractor (CSLB Lic. #{site.cslb}) based in Roseville, serving homeowners across the {site.metro} with honest, upfront pricing and clean workmanship.</p>
+  </div></section>
+  <CtaBand />
+</BaseLayout>

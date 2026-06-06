@@ -1,0 +1,51 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import Icon from '@components/Icon.astro';
+import { site } from '@data/site';
+import { graph, businessNode, breadcrumbNode } from '@lib/schema';
+
+const path = '/contact/';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Contact', url: path }];
+const schema = graph([businessNode(), breadcrumbNode(crumbs)]);
+const mapSrc = 'https://maps.google.com/maps?q=' + encodeURIComponent('1100 Melody Lane Suite 1030 Roseville CA 95678') + '&output=embed&z=15&hl=en';
+---
+<BaseLayout
+  title="Contact Poly Plumbing Inc. | Sacramento & Roseville Plumber"
+  description="Contact Poly Plumbing for fast, licensed plumbing in the Greater Sacramento area. Call (916) 849-9181 or request a free quote. Office in Roseville, CA."
+  path={path} schema={schema}>
+  <section class="page-hero"><div class="container">
+    <Breadcrumbs items={crumbs} />
+    <h1>Contact Poly Plumbing</h1>
+    <p class="page-hero__sub">Free estimates · upfront pricing · 24/7 emergency service. Call or request a quote and we'll respond fast.</p>
+    <div class="page-hero__cta">
+      <a href={site.phoneHref} class="btn btn--primary"><Icon name="phone" size={16}/> Call {site.phoneDisplay}</a>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="container layout-2">
+    <div>
+      <h2 class="section-title">Get a free quote</h2>
+      <p class="lead">Tell us what you need and we'll get back to you as soon as possible — average response under 1 hour during business hours.</p>
+      <!-- TODO: port the styled glass quote form + service pills from the current index.html,
+           or wire a form provider (Netlify Forms / Formspree). Placeholder below. -->
+      <p style="margin-top:20px"><a href={site.phoneHref} class="btn btn--primary"><Icon name="phone" size={16}/> Call {site.phoneDisplay}</a></p>
+    </div>
+    <aside class="aside-card">
+      <h3>Poly Plumbing Inc.</h3>
+      <p style="font-size:14px;color:var(--muted);line-height:1.6">
+        {site.address.street}<br>{site.address.city}, {site.address.region} {site.address.postalCode}
+      </p>
+      <p style="margin-top:12px;font-size:14px"><a href={site.phoneHref} style="color:var(--teal);font-weight:700;text-decoration:none">{site.phoneDisplay}</a></p>
+      <p style="font-size:14px"><a href={`mailto:${site.email}`} style="color:var(--teal);text-decoration:none">{site.email}</a></p>
+      <p style="margin-top:12px;font-size:13.5px;color:var(--muted)">{site.hours}</p>
+      <p style="margin-top:12px;font-size:12.5px;color:var(--muted)">CA CSLB Lic. #{site.cslb}</p>
+    </aside>
+  </div></section>
+
+  <section class="section section--alt"><div class="container">
+    <div style="border-radius:16px;overflow:hidden;border:1px solid var(--border)">
+      <iframe src={mapSrc} title="Poly Plumbing office — 1100 Melody Lane Suite 1030, Roseville, CA" width="100%" height="380" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div></section>
+</BaseLayout>

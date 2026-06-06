@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+const badges = [
+  { icon: 'shield', label: 'Licensed & Insured', copper: false },
+  { icon: 'doc', label: 'CSLB Licensed', copper: false },
+  { icon: 'star', label: '5-Star Rated', copper: true },
+  { icon: 'clock', label: 'Same-Day Service', copper: false },
+  { icon: 'doc', label: 'Free Estimates', copper: true },
+];
+---
+<div class="trust">
+  {badges.map((b) => (
+    <div class="trust__badge">
+      <span class={`trust__ico ${b.copper ? 'trust__ico--copper' : ''}`}><Icon name={b.icon} size={18} /></span>
+      {b.label}
+    </div>
+  ))}
+</div>

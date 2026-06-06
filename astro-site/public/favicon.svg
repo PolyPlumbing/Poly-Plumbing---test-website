@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 216" role="img" aria-label="Poly Plumbing">
+  <rect width="216" height="216" rx="44" fill="#001C47"/>
+  <g transform="translate(22,8)" fill="#19C2CC" fill-rule="evenodd">
+    <path d="M 58 8 L 152 8 A 56 56 0 0 1 152 120 L 78 120 L 78 192 L 58 192 Z M 78 28 L 152 28 A 37 37 0 0 1 152 98 L 78 98 Z"/>
+    <rect x="10" y="100" width="68" height="36" rx="5"/>
+    <rect x="10" y="86" width="20" height="14" rx="3"/>
+    <rect x="10" y="136" width="20" height="14" rx="3"/>
+  </g>
+</svg>

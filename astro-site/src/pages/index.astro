@@ -1,0 +1,57 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import TrustStrip from '@components/TrustStrip.astro';
+import CtaBand from '@components/CtaBand.astro';
+import Icon from '@components/Icon.astro';
+import { site } from '@data/site';
+import { publishedServices } from '@data/services';
+import { publishedCities } from '@data/cities';
+import { graph, businessNode, websiteNode } from '@lib/schema';
+
+const schema = graph([businessNode(), websiteNode()]);
+// NOTE: The rich existing homepage (current /index.html) can be ported into
+// this template later. This is a clean, SEO-complete starting point.
+---
+<BaseLayout
+  title="Plumber in Sacramento & Roseville, CA | Poly Plumbing Inc."
+  description="Licensed, insured plumbers serving the Greater Sacramento area — water heaters, repiping, remodels, new construction & 24/7 emergency repairs. Call (916) 849-9181."
+  path="/" schema={schema}>
+
+  <section class="page-hero"><div class="container">
+    <p class="eyebrow" style="color:var(--teal)">Licensed Plumbers in Sacramento &amp; Roseville, CA</p>
+    <h1>Reliable plumbing for the {site.metro}</h1>
+    <p class="page-hero__sub">From emergency repairs to water heaters, repipes, and remodels — licensed, insured, and available 24/7.</p>
+    <div class="page-hero__cta">
+      <a href={site.phoneHref} class="btn btn--primary"><Icon name="phone" size={16}/> Call {site.phoneDisplay}</a>
+      <a href="/contact/" class="btn btn--ghost">Get a Free Quote <Icon name="arrow" size={16}/></a>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="container" style="text-align:center"><TrustStrip /></div></section>
+
+  <section class="section section--alt"><div class="container">
+    <p class="eyebrow">What we do</p>
+    <h2 class="section-title">Plumbing services for the Greater Sacramento area</h2>
+    <div class="grid grid--3" style="margin-top:28px">
+      {publishedServices.map((s) => (
+        <a class="card" href={`/services/${s.slug}/`}>
+          <span class="card__icon"><Icon name={s.icon} /></span>
+          <h3>{s.name}</h3>
+          <p>{s.heroSub || s.metaDescription}</p>
+          <span class="card__link">Learn more <Icon name="arrow" size={14} /></span>
+        </a>
+      ))}
+    </div>
+    <p style="margin-top:24px"><a href="/services/" class="btn btn--navy">View all services <Icon name="arrow" size={15}/></a></p>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <p class="eyebrow">Service area</p>
+    <h2 class="section-title">Serving the Greater Sacramento area</h2>
+    <ul class="linklist" style="margin-top:20px">
+      {publishedCities.map((c) => <li><a href={`/service-areas/${c.slug}/`}>{c.name}, CA</a></li>)}
+    </ul>
+  </div></section>
+
+  <CtaBand />
+</BaseLayout>

@@ -1,0 +1,104 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import TrustStrip from '@components/TrustStrip.astro';
+import CtaBand from '@components/CtaBand.astro';
+import Faq from '@components/Faq.astro';
+import Icon from '@components/Icon.astro';
+import { site } from '@data/site';
+import { publishedServices, getService } from '@data/services';
+import { publishedCities } from '@data/cities';
+import { graph, serviceNode, businessNode, breadcrumbNode, faqNode } from '@lib/schema';
+
+export function getStaticPaths() {
+  return publishedServices.map((s) => ({ params: { service: s.slug }, props: { service: s } }));
+}
+
+const { service } = Astro.props;
+const path = `/services/${service.slug}/`;
+const crumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Services', url: '/services/' },
+  { name: service.name, url: path },
+];
+const related = service.related
+  .map((slug) => getService(slug))
+  .filter((s): s is NonNullable<typeof s> => Boolean(s) && s!.published);
+
+const schema = graph([
+  businessNode(),
+  serviceNode(service),
+  breadcrumbNode(crumbs),
+  faqNode(service.faqs),
+]);
+---
+<BaseLayout title={service.metaTitle} description={service.metaDescription} path={path} schema={schema}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <h1>{service.name} in the {site.metro}</h1>
+      <p class="page-hero__sub">{service.heroSub}</p>
+      <div class="page-hero__cta">
+        <a href={site.phoneHref} class="btn btn--primary"><Icon name="phone" size={16} /> Call {site.phoneDisplay}</a>
+        <a href="/contact/" class="btn btn--ghost">Get a Free Quote <Icon name="arrow" size={16} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section"><div class="container"><p class="lead" style="max-width:760px">{service.intro}</p></div></section>
+
+  {service.included.length > 0 && (
+    <section class="section section--alt"><div class="container">
+      <p class="eyebrow">What's included</p>
+      <h2 class="section-title">Our {service.name.toLowerCase()} services</h2>
+      <div class="grid grid--2" style="margin-top:28px">
+        {service.included.map((f) => (
+          <div class="feature"><span class="feature__check">✓</span><div><h3>{f.title}</h3><p>{f.text}</p></div></div>
+        ))}
+      </div>
+    </div></section>
+  )}
+
+  {service.signs && service.signs.length > 0 && (
+    <section class="section"><div class="container">
+      <p class="eyebrow">When to call</p>
+      <h2 class="section-title">Signs you need {service.name.toLowerCase()}</h2>
+      <div class="chips" style="margin-top:22px">{service.signs.map((s) => <span class="chip">{s}</span>)}</div>
+    </div></section>
+  )}
+
+  <section class="section section--alt"><div class="container" style="text-align:center">
+    <p class="eyebrow">Why Poly Plumbing</p>
+    <h2 class="section-title">Licensed, insured &amp; local</h2>
+    <p class="lead" style="margin:0 auto 28px">CSLB Lic. #{site.cslb} · serving the {site.metro} with upfront pricing and a satisfaction guarantee.</p>
+    <TrustStrip />
+  </div></section>
+
+  <section class="section"><div class="container">
+    <p class="eyebrow">Service area</p>
+    <h2 class="section-title">{service.name} across the Sacramento area</h2>
+    <ul class="linklist" style="margin-top:20px">
+      {publishedCities.map((c) => <li><a href={`/service-areas/${c.slug}/`}>{c.name}, CA</a></li>)}
+    </ul>
+  </div></section>
+
+  {related.length > 0 && (
+    <section class="section section--alt"><div class="container">
+      <p class="eyebrow">Related services</p>
+      <h2 class="section-title">You may also need</h2>
+      <div class="grid grid--3" style="margin-top:24px">
+        {related.map((r) => (
+          <a class="card" href={`/services/${r.slug}/`}>
+            <span class="card__icon"><Icon name={r.icon} /></span>
+            <h3>{r.navLabel}</h3>
+            <p>{r.heroSub || r.metaDescription}</p>
+            <span class="card__link">Learn more <Icon name="arrow" size={14} /></span>
+          </a>
+        ))}
+      </div>
+    </div></section>
+  )}
+
+  <Faq faqs={service.faqs} heading={`${service.name} — FAQ`} />
+  <CtaBand />
+</BaseLayout>

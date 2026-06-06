@@ -1,0 +1,42 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import CtaBand from '@components/CtaBand.astro';
+import Icon from '@components/Icon.astro';
+import { site } from '@data/site';
+import { publishedServices } from '@data/services';
+import { graph, businessNode, breadcrumbNode } from '@lib/schema';
+
+const path = '/services/';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Services', url: path }];
+const schema = graph([businessNode(), breadcrumbNode(crumbs)]);
+---
+<BaseLayout
+  title="Plumbing Services in the Greater Sacramento Area | Poly Plumbing Inc."
+  description="Explore Poly Plumbing's services across the Greater Sacramento area — water heaters, tankless, repiping, drain cleaning & 24/7 emergency plumbing. Call (916) 849-9181."
+  path={path} schema={schema}>
+  <section class="page-hero"><div class="container">
+    <Breadcrumbs items={crumbs} />
+    <h1>Plumbing Services in the {site.metro}</h1>
+    <p class="page-hero__sub">Licensed, insured plumbing — from emergency repairs to water heaters, repipes, and drain cleaning.</p>
+    <div class="page-hero__cta">
+      <a href={site.phoneHref} class="btn btn--primary"><Icon name="phone" size={16}/> Call {site.phoneDisplay}</a>
+      <a href="/contact/" class="btn btn--ghost">Get a Free Quote <Icon name="arrow" size={16}/></a>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <div class="grid grid--3">
+      {publishedServices.map((s) => (
+        <a class="card" href={`/services/${s.slug}/`}>
+          <span class="card__icon"><Icon name={s.icon} /></span>
+          <h3>{s.name}</h3>
+          <p>{s.heroSub || s.metaDescription}</p>
+          <span class="card__link">Learn more <Icon name="arrow" size={14} /></span>
+        </a>
+      ))}
+    </div>
+  </div></section>
+
+  <CtaBand />
+</BaseLayout>

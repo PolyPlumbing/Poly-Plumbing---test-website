@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import CtaBand from '@components/CtaBand.astro';
+import { graph, businessNode, breadcrumbNode } from '@lib/schema';
+const path = '/blog/';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Blog', url: path }];
+const schema = graph([businessNode(), breadcrumbNode(crumbs)]);
+// TODO: convert to an Astro content collection (src/content/blog) with Article schema.
+---
+<BaseLayout
+  title="Plumbing Tips & Resources | Poly Plumbing Inc."
+  description="Plumbing tips and guides for Greater Sacramento homeowners from the licensed pros at Poly Plumbing."
+  path={path} schema={schema}>
+  <section class="page-hero"><div class="container">
+    <Breadcrumbs items={crumbs} />
+    <h1>Plumbing Tips &amp; Resources</h1>
+  </div></section>
+  <section class="section"><div class="container">
+    <!-- TODO: blog posts (Tank vs Tankless, Signs You Need a Repipe, What to Do When a Pipe Bursts). -->
+    <p class="lead">Articles coming soon.</p>
+  </div></section>
+  <CtaBand />
+</BaseLayout>

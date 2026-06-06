@@ -4,11 +4,11 @@ import { publishedServices } from '@data/services';
 import { publishedCities } from '@data/cities';
 const year = new Date().getFullYear();
 ---
-<footer class="site-footer">
-  <div class="container">
+<footer class="footer">
+  <div class="footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="/images/logo-white.png" alt="Poly Plumbing Inc." style="height:32px;width:auto" />
+        <a href="/" aria-label="Poly Plumbing Inc. home"><img src="/images/logo-white.png" alt="Poly Plumbing Inc." width="169" height="32" /></a>
         <p>Licensed, insured plumbers serving the {site.metro} — committed to doing the job right the first time.</p>
         <address class="footer-nap">
           <span>{site.address.street}, {site.address.city}, {site.address.region} {site.address.postalCode}</span>
@@ -41,13 +41,42 @@ const year = new Date().getFullYear();
           <li><a href="/reviews/">Reviews</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/contact/">Contact</a></li>
+          <li><a href={site.phoneHref}>Call {site.phoneDisplay}</a></li>
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span>© {year} {site.name} All rights reserved. · CA CSLB Lic. #{site.cslb}</span>
-      <span>{site.metro}</span>
+      <div class="footer-copy">© {year} {site.name} All rights reserved. · CA CSLB Lic. #{site.cslb}</div>
+      <div class="footer-legal">
+        <!-- TODO: add real Privacy Policy & Terms pages -->
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
     </div>
   </div>
 </footer>
+
+<style>
+  .footer { background: var(--navy); padding: 72px 24px 32px; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 52px; padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .footer-brand img { height: 32px; width: auto; margin-bottom: 16px; display: block; }
+  .footer-brand p { font-size: 14px; color: rgba(255,255,255,.4); line-height: 1.68; max-width: 280px; }
+  .footer-nap { font-style: normal; display: flex; flex-direction: column; gap: 6px; margin-top: 16px; font-size: 13.5px; color: rgba(255,255,255,.5); line-height: 1.5; max-width: 280px; }
+  .footer-nap a { color: rgba(255,255,255,.7); text-decoration: none; transition: color .2s; }
+  .footer-nap a:hover { color: var(--teal); }
+  .footer-col h4 { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.35); margin-bottom: 18px; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 11px; }
+  .footer-col a { color: rgba(255,255,255,.55); text-decoration: none; font-size: 14px; transition: color .2s; }
+  .footer-col a:hover { color: var(--teal); }
+  .footer-bottom { padding-top: 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .footer-copy { font-size: 13px; color: rgba(255,255,255,.32); }
+  .footer-legal { display: flex; gap: 20px; }
+  .footer-legal a { font-size: 13px; color: rgba(255,255,255,.32); text-decoration: none; transition: color .2s; }
+  .footer-legal a:hover { color: rgba(255,255,255,.7); }
+  @media (max-width: 900px) { .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; } }
+  @media (max-width: 560px) { .footer-top { grid-template-columns: 1fr; } }
+</style>

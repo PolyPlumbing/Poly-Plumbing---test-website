@@ -98,7 +98,26 @@
       "Bash(rm \"/Users/maxpolevoi/Desktop/Poly Plumbing Website/temporary screenshots/\"*.png && ls \"/Users/maxpolevoi/Desktop/Poly Plumbing Website/temporary screenshots/\")",
       "WebFetch(domain:unsplash.com)",
       "WebFetch(domain:www.pexels.com)",
-      "Bash(git mv *)"
+      "Bash(git mv *)",
+      "Bash(awk 'NR>=2724 && /<\\\\/section>/{print NR\": \"$0; exit}' index.html)",
+      "Bash(awk 'NR>=2736 && /<\\\\/section>/{print NR\": \"$0; exit}' index.html)",
+      "Bash(awk '{print length\": \"$0}')",
+      "Bash(python3 -c ' *)",
+      "Bash(npm install *)",
+      "Bash(command -v node npm)",
+      "Bash(npm -v)",
+      "Bash(npm run *)",
+      "Bash(cat dist/sitemap.xml)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:4321/sitemap.xml/)",
+      "Bash(lsof -ti:4321)",
+      "Bash(xargs kill)",
+      "Bash(awk 'NR>=1900 && NR<=1930' src/pages/index.astro)",
+      "Bash(lsof -ti:4322)",
+      "Bash(curl -s http://localhost:4321/)",
+      "Bash(python3)",
+      "Bash(cd \"/Users/maxpolevoi/Desktop/Poly *)",
+      "Read(//System/Library/Fonts/Supplemental/**)",
+      "Bash(rm -f \"/Users/maxpolevoi/Desktop/Poly Plumbing Website/temporary screenshots/\"*.png && echo \"Cleared\" && ls \"/Users/maxpolevoi/Desktop/Poly Plumbing Website/temporary screenshots/\")"
     ],
     "additionalDirectories": [
       "/Users/maxpolevoi/Desktop/Poly Plumbing Website/temporary screenshots"

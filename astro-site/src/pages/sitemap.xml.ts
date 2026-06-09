@@ -10,6 +10,7 @@ export const GET: APIRoute = () => {
     '/',
     '/services/',
     '/service-areas/',
+    '/projects/',
     '/about/',
     '/reviews/',
     '/blog/',

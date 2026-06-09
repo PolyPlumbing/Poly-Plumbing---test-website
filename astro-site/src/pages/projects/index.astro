@@ -1,0 +1,76 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import CtaBand from '@components/CtaBand.astro';
+import { graph, businessNode, breadcrumbNode } from '@lib/schema';
+
+const path = '/projects/';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Projects', url: path }];
+const schema = graph([businessNode(), breadcrumbNode(crumbs)]);
+
+const projects = [
+  { src: '/images/work/IMG_2275.jpeg', service: 'Water Heater Installation', title: 'Dual Tankless Install', loc: 'Folsom, CA' },
+  { src: '/images/work/IMG_0016.jpeg', service: 'Fixture Installation',      title: 'Bathroom Remodel',     loc: 'Sacramento, CA' },
+  { src: '/images/work/IMG_2241.jpeg', service: 'PEX Repiping',              title: 'Whole Home Repipe',    loc: 'Elk Grove, CA' },
+  { src: '/images/work/IMG_4520.jpeg', service: 'Rough-In Plumbing',         title: 'New Construction',     loc: 'Rocklin, CA' },
+  { src: '/images/work/IMG_4605.jpeg', service: 'Valve Installation',        title: 'Shower Valve Install', loc: 'Elk Grove, CA' },
+  { src: '/images/work/IMG_4645.jpeg', service: 'Underground Plumbing',      title: 'Sewer Line Replacement', loc: 'Sacramento, CA' },
+  { src: '/images/work/IMG_4883.jpeg', service: 'Water Service',             title: 'Water Service Install', loc: 'Rancho Cordova, CA' },
+];
+---
+<BaseLayout
+  title="Recent Plumbing Projects | Poly Plumbing — Sacramento & Roseville"
+  description="Browse recent plumbing projects across the Greater Sacramento area — water heater installations, repiping, sewer repairs, remodels, and new construction by Poly Plumbing."
+  path={path} schema={schema}>
+
+  <section class="page-hero"><div class="container">
+    <Breadcrumbs items={crumbs} />
+    <h1>Recent Plumbing Projects</h1>
+    <p class="page-hero__sub">A look at water heater installations, repiping, sewer repairs, and new construction completed across the Greater Sacramento area.</p>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <div class="proj-grid">
+      {projects.map((p) => (
+        <article class="proj-card">
+          <img src={p.src} alt={`${p.title} — ${p.service}, ${p.loc}`} loading="lazy" />
+          <div class="proj-info">
+            <p class="proj-svc">{p.service}</p>
+            <h2 class="proj-title">{p.title}</h2>
+            <p class="proj-loc">{p.loc}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div></section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .proj-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,28,71,.06), 0 16px 34px -18px rgba(0,28,71,.18);
+    transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s ease;
+  }
+  .proj-card:hover { transform: translateY(-5px); box-shadow: 0 28px 56px -20px rgba(0,28,71,.28); }
+  .proj-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .55s cubic-bezier(.22,1,.36,1); }
+  .proj-card:hover img { transform: scale(1.05); }
+  .proj-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,28,71,.72) 0%, rgba(0,28,71,.06) 56%, transparent 76%);
+    pointer-events: none;
+  }
+  .proj-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 20px 20px; z-index: 1; }
+  .proj-svc { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); margin: 0 0 4px; }
+  .proj-title { font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 800; color: #fff; letter-spacing: -.01em; line-height: 1.2; margin: 0; }
+  .proj-loc { font-family: 'Inter', sans-serif; font-size: 12.5px; color: rgba(255,255,255,.72); margin: 3px 0 0; }
+  @media (max-width: 900px) { .proj-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .proj-grid { grid-template-columns: 1fr; gap: 16px; } }
+</style>

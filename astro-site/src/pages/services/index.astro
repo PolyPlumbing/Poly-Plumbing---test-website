@@ -5,6 +5,7 @@ import CtaBand from '@components/CtaBand.astro';
 import Icon from '@components/Icon.astro';
 import { site } from '@data/site';
 import { publishedServices } from '@data/services';
+import { serviceComboPages } from '@data/localLinks';
 import { graph, businessNode, breadcrumbNode } from '@lib/schema';
 
 const path = '/services/';
@@ -32,6 +33,14 @@ const schema = graph([businessNode(), breadcrumbNode(crumbs)]);
           <span class="card__icon"><Icon name={s.icon} /></span>
           <h3>{s.name}</h3>
           <p>{s.heroSub || s.metaDescription}</p>
+          <span class="card__link">Learn more <Icon name="arrow" size={14} /></span>
+        </a>
+      ))}
+      {serviceComboPages.map((p) => (
+        <a class="card" href={p.href}>
+          <span class="card__icon"><Icon name="heater" /></span>
+          <h3>{p.title}</h3>
+          <p>{p.desc}</p>
           <span class="card__link">Learn more <Icon name="arrow" size={14} /></span>
         </a>
       ))}

@@ -2,6 +2,7 @@
 import { site } from '@data/site';
 import { publishedServices } from '@data/services';
 import { publishedCities } from '@data/cities';
+import { serviceComboPages } from '@data/localLinks';
 import Icon from './Icon.astro';
 ---
 <header class="site-nav" id="site-nav">
@@ -15,6 +16,7 @@ import Icon from './Icon.astro';
         <a href="/services/">Services</a>
         <div class="nav-dd">
           {publishedServices.map((s) => <a href={`/services/${s.slug}/`}>{s.navLabel}</a>)}
+          {serviceComboPages.map((p) => <a href={p.href}>{p.navLabel}</a>)}
           <a class="nav-dd-all" href="/services/">View all services →</a>
         </div>
       </div>
@@ -45,6 +47,7 @@ import Icon from './Icon.astro';
     <a href="/services/">Services</a>
     <div class="nav-mobile-sub">
       {publishedServices.map((s) => <a href={`/services/${s.slug}/`}>{s.navLabel}</a>)}
+      {serviceComboPages.map((p) => <a href={p.href}>{p.navLabel}</a>)}
     </div>
     <a href="/service-areas/">Service Areas</a>
     <div class="nav-mobile-sub">

@@ -8,6 +8,7 @@ import Icon from '@components/Icon.astro';
 import { site } from '@data/site';
 import { publishedServices, getService } from '@data/services';
 import { publishedCities } from '@data/cities';
+import { serviceComboPages } from '@data/localLinks';
 import { graph, serviceNode, businessNode, breadcrumbNode, faqNode } from '@lib/schema';
 
 export function getStaticPaths() {
@@ -24,6 +25,9 @@ const crumbs = [
 const related = service.related
   .map((slug) => getService(slug))
   .filter((s): s is NonNullable<typeof s> => Boolean(s) && s!.published);
+
+// City-specific landing pages for this service (e.g. tankless → Lincoln)
+const localPages = serviceComboPages.filter((p) => p.serviceSlug === service.slug);
 
 const schema = graph([
   businessNode(),
@@ -81,6 +85,16 @@ const schema = graph([
       {publishedCities.map((c) => <li><a href={`/service-areas/${c.slug}/`}>{c.name}, CA</a></li>)}
     </ul>
   </div></section>
+
+  {localPages.length > 0 && (
+    <section class="section section--alt"><div class="container">
+      <p class="eyebrow">Areas we serve</p>
+      <h2 class="section-title">{service.navLabel} by city</h2>
+      <ul class="linklist" style="margin-top:20px">
+        {localPages.map((p) => <li><a href={p.href}>{p.title}</a></li>)}
+      </ul>
+    </div></section>
+  )}
 
   {related.length > 0 && (
     <section class="section section--alt"><div class="container">

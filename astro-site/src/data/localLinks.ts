@@ -59,3 +59,27 @@ export const popularServiceLinks: PopularLink[] = [
   { label: 'Water Line Repair in Folsom', href: '/service-areas/folsom/', futureHref: '/services/water-line-repair-folsom/' },
   { label: 'Commercial Plumbing in Sacramento', href: '/service-areas/sacramento/', futureHref: '/services/commercial-plumbing-sacramento/' },
 ];
+
+// ─────────────────────────────────────────────────────────────
+// Bespoke service-in-city landing pages — one-off premium pages that
+// live OUTSIDE the data-driven services.ts (their own .astro file).
+// Listed here so the nav, the /services index, and the parent service
+// page can all link to them. Add a row when a new combo page is built.
+// ─────────────────────────────────────────────────────────────
+export interface ServiceComboPage {
+  serviceSlug: string; // parent service slug — used to cross-link on that service page
+  navLabel: string;    // short label for nav + cards
+  title: string;       // fuller card/list title
+  desc: string;        // card description
+  href: string;        // live page (must exist)
+}
+
+export const serviceComboPages: ServiceComboPage[] = [
+  {
+    serviceSlug: 'tankless-water-heaters',
+    navLabel: 'Tankless Install — Lincoln',
+    title: 'Tankless Water Heater Installation in Lincoln',
+    desc: 'Licensed Navien tankless installation and tank-to-tankless conversions for Lincoln, CA homeowners.',
+    href: '/services/tankless-water-heater-installation-lincoln/',
+  },
+];

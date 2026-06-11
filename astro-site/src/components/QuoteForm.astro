@@ -4,7 +4,7 @@
 // Locally the POST will not be captured (documented in README/launch notes).
 interface Props { heading?: string; sub?: string; urgentCall?: boolean; }
 const {
-  heading = 'Get a Free Quote in Under 60 Seconds',
+  heading = 'Get a Free Estimate in Under 60 Seconds',
   sub = "Tell us what you need and we'll get back to you as soon as possible.",
   urgentCall = false,
 } = Astro.props;
@@ -26,7 +26,7 @@ const {
             <input class="qf-input" type="text" id="qf-fname" name="first_name" placeholder="John" autocomplete="given-name" required />
           </div>
           <div class="qf-group">
-            <label class="qf-label" for="qf-lname">Last Name</label>
+            <label class="qf-label" for="qf-lname">Last Name <span class="qf-opt">(optional)</span></label>
             <input class="qf-input" type="text" id="qf-lname" name="last_name" placeholder="Smith" autocomplete="family-name" />
           </div>
         </div>
@@ -37,14 +37,14 @@ const {
             <input class="qf-input" type="tel" id="qf-phone" name="phone" placeholder="(916) 555-0000" autocomplete="tel" required />
           </div>
           <div class="qf-group">
-            <label class="qf-label" for="qf-email">Email Address</label>
-            <input class="qf-input" type="email" id="qf-email" name="email" placeholder="you@email.com" autocomplete="email" required />
+            <label class="qf-label" for="qf-email">Email <span class="qf-opt">(optional)</span></label>
+            <input class="qf-input" type="email" id="qf-email" name="email" placeholder="you@email.com" autocomplete="email" />
           </div>
         </div>
 
         <div class="qf-group">
           <label class="qf-label" for="qf-message">Describe the Issue</label>
-          <textarea class="qf-textarea" id="qf-message" name="message" placeholder="Tell us a bit about what's going on..."></textarea>
+          <textarea class="qf-textarea" id="qf-message" name="message" placeholder="Tell us a bit about what's going on..." required></textarea>
         </div>
 
         <div class="qf-guarantee">
@@ -53,10 +53,11 @@ const {
         </div>
 
         <button type="submit" class="qf-submit">
-          <span class="qf-submit-label">Request My Free Estimate</span>
+          <span class="qf-submit-label">Get Free Estimate</span>
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
         </button>
         <p class="qf-status" role="alert" aria-live="assertive" hidden></p>
+        <p class="qf-reassure">Most requests get a call or text back quickly. No spam — just help with your plumbing issue.</p>
 
         <div class="qf-assure">
           <span class="qf-assure-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>No Obligation</span>
@@ -86,6 +87,8 @@ const {
   .qf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .qf-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
   .qf-label { font-size: 11.5px; font-weight: 700; color: rgba(255,255,255,.72); letter-spacing: .06em; text-transform: uppercase; }
+  .qf-opt { font-weight: 500; text-transform: none; letter-spacing: 0; color: rgba(255,255,255,.4); }
+  .qf-reassure { margin-top: 13px; font-size: 12.5px; line-height: 1.55; color: rgba(255,255,255,.6); text-align: center; }
   .qf-input, .qf-textarea { font-family: 'Inter', sans-serif; font-size: 14.5px; color: #fff; background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.17); border-radius: 9px; padding: 13px 15px; outline: none; width: 100%; transition: border-color .2s, box-shadow .2s, background .2s; -webkit-appearance: none; appearance: none; }
   .qf-input::placeholder, .qf-textarea::placeholder { color: rgba(255,255,255,.4); }
   .qf-input:focus, .qf-textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(25,194,204,.18); background: rgba(255,255,255,.08); }

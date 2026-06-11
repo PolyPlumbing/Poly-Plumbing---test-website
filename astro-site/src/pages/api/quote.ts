@@ -69,11 +69,13 @@ export const POST: APIRoute = async ({ request, redirect, clientAddress }) => {
   }
 
   // ── server-side validation ──
+  // Required: first name, phone, message. Email is OPTIONAL (callback-friendly);
+  // only validated when provided.
   const errors: string[] = [];
   if (!first) errors.push('First name is required.');
   if (!phone) errors.push('Phone number is required.');
-  if (!email || !isEmail(email)) errors.push('A valid email is required.');
   if (!message) errors.push('Please describe the issue.');
+  if (email && !isEmail(email)) errors.push('Please enter a valid email, or leave it blank.');
   if (errors.length) {
     return wantsJson ? json(422, { ok: false, error: errors.join(' ') }) : redirect('/contact/?error=1', 303);
   }
@@ -110,7 +112,7 @@ export const POST: APIRoute = async ({ request, redirect, clientAddress }) => {
     const { error } = await resend.emails.send({
       from: `Poly Plumbing Website <${FROM}>`,
       to: [NOTIFY_TO],
-      replyTo: email, // so you can reply straight to the homeowner
+      replyTo: email || undefined, // reply straight to the homeowner when they gave an email
       subject: `New quote request — ${name}`,
       html,
       text,

@@ -319,6 +319,9 @@ const initials = (name: string) =>
       line-height: 1.75;
       font-weight: 400;
     }
+    .hero-reassure { margin-top: 18px; font-size: 13.5px; font-weight: 600; color: rgba(255,255,255,0.74); letter-spacing: -0.01em; }
+    .hero-areas { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.5; max-width: 470px; }
+    .hero-areas svg { width: 15px; height: 15px; color: var(--teal); flex-shrink: 0; margin-top: 1px; }
     .hero-buttons {
       display: flex;
       align-items: center;
@@ -1090,40 +1093,31 @@ const initials = (name: string) =>
     .proc-step h3 { font-size: 15px; font-weight: 700; color: var(--navy); letter-spacing: -0.01em; margin-bottom: 6px; }
     .proc-step p { font-size: 13px; color: var(--muted); line-height: 1.5; }
 
-    /* ── EMERGENCY FLOATING CTA ── */
-    .em-cta {
-      position: fixed; right: 20px; bottom: 20px; z-index: 95;
-      display: flex; align-items: center; gap: 11px;
-      background: linear-gradient(135deg, #002a63 0%, #001C47 100%); color: #fff;
-      border: 1px solid rgba(25,194,204,0.32);
-      border-radius: 14px; padding: 10px 15px; text-decoration: none;
-      box-shadow: 0 14px 38px -12px rgba(0,28,71,0.55), inset 0 1px 0 rgba(255,255,255,0.06);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.35s ease, border-color 0.2s ease;
+    /* ── MOBILE STICKY CTA BAR (mobile & tablet only) ── */
+    .mcta { display: none; }
+    @media (max-width: 980px) {
+      .mcta {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 95;
+        display: flex; gap: 10px;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+        background: #001C47;
+        border-top: 1px solid rgba(25,194,204,0.28);
+        box-shadow: 0 -10px 30px -12px rgba(0,28,71,0.6);
+        transition: transform 0.32s cubic-bezier(0.4,0,0.2,1), opacity 0.32s ease;
+      }
+      .mcta.mcta-hidden { transform: translateY(120%); opacity: 0; pointer-events: none; }
     }
-    .em-cta:hover { transform: translateY(-3px); border-color: rgba(25,194,204,0.6); box-shadow: 0 20px 46px -12px rgba(0,28,71,0.62); }
-    .em-cta:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
-    .em-cta.em-hidden { opacity: 0; pointer-events: none; transform: translateY(20px); }
-    .em-cta-ico { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
-      background: var(--teal); color: #001C47; display: flex; align-items: center; justify-content: center;
-      animation: emPulse 2.6s ease-in-out infinite; }
-    .em-cta-ico svg { width: 18px; height: 18px; }
-    @keyframes emPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(25,194,204,0.4); } 70% { box-shadow: 0 0 0 10px rgba(25,194,204,0); } }
-    .em-cta-body { display: flex; flex-direction: column; }
-    .em-cta-top { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal); line-height: 1.15; }
-    .em-cta-num { font-size: 14.5px; font-weight: 800; line-height: 1.3; }
-    .em-cta-sub { font-size: 10px; opacity: 0.72; line-height: 1.15; }
-    .em-close {
-      position: absolute; top: -8px; right: -8px; width: 22px; height: 22px; border-radius: 50%;
-      background: #fff; color: #001C47; border: none; cursor: pointer;
-      font-size: 14px; line-height: 1; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 2px 8px rgba(0,28,71,0.3);
-      transition: color 0.2s ease, transform 0.2s ease;
+    .mcta-btn {
+      flex: 1; min-height: 52px; border-radius: 12px; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: 'Inter', sans-serif; font-weight: 800; font-size: 15.5px; letter-spacing: -0.01em;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
-    .em-close:hover { color: var(--teal-hover); transform: scale(1.08); }
-    @media (max-width: 600px) {
-      .em-cta { left: 12px; right: 12px; bottom: 12px; justify-content: center; padding: 10px 14px; }
-    }
-    @media (prefers-reduced-motion: reduce) { .em-cta-ico { animation: none; } .em-cta:hover { transform: none; } }
+    .mcta-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .mcta-btn:active { transform: scale(0.98); }
+    .mcta-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .mcta-btn--call { background: rgba(255,255,255,0.09); color: #fff; border: 1.5px solid rgba(25,194,204,0.5); }
+    .mcta-btn--quote { background: var(--teal); color: #001C47; box-shadow: 0 8px 22px -8px rgba(25,194,204,0.7); }
 
     /* Responsive: comparison + process */
     @media (max-width: 760px) {
@@ -2770,8 +2764,13 @@ const initials = (name: string) =>
           Licensed plumbers serving Sacramento, Roseville, and surrounding communities. From water heaters and repiping to sewer repair and emergency plumbing, Poly Plumbing delivers dependable solutions backed by honest pricing and quality workmanship.
         </p>
         <div class="hero-buttons">
-          <a href="#contact" class="btn btn-amber-lg">Schedule Service</a>
+          <a href="#contact" class="btn btn-amber-lg">Get Free Estimate</a>
         </div>
+        <p class="hero-reassure">Free estimates. No obligation. Same-day availability when possible.</p>
+        <p class="hero-areas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+          Serving Sacramento, Roseville, Rocklin, Folsom, Lincoln, Elk Grove &amp; nearby areas.
+        </p>
       </div>
 
       <!-- ── Right: restrained glassmorphism trust card ── -->
@@ -3098,7 +3097,7 @@ const initials = (name: string) =>
     <div class="sv2-cta-bar sv2-fade-up" style="transition-delay:0.1s">
       <h3 class="sv2-cta-title">Need Help Finding the Right Plumbing Service?</h3>
       <p class="sv2-cta-sub">Our licensed plumbers can help identify the issue and recommend the right solution.</p>
-      <a href="#contact" class="sv2-cta-pill">Get a Free Estimate</a>
+      <a href="#contact" class="sv2-cta-pill">Get Free Estimate</a>
     </div>
 
   </div>
@@ -3250,7 +3249,7 @@ const initials = (name: string) =>
         <div class="cs-cta">
           <p class="cs-cta-q">Considering a Whole-Home Repipe?</p>
           <a href="#contact" class="btn btn-amber-lg ct-submit">
-            Get Pricing &amp; Recommendations
+            Get Free Estimate
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
         </div>
@@ -3265,7 +3264,7 @@ const initials = (name: string) =>
     <h2 class="pcta-title" id="pcta-heading">Have a Plumbing Project Like This?</h2>
     <p class="pcta-text">From tankless water heater installs and whole-home repipes to bathroom remodel plumbing and emergency repairs, Poly Plumbing delivers clean, code-compliant work across the Greater Sacramento area.</p>
     <div class="pcta-actions">
-      <a href="/contact/" class="pcta-btn pcta-btn--primary">Get a Free Estimate
+      <a href="/contact/" class="pcta-btn pcta-btn--primary">Get Free Estimate
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <a href="/services/" class="pcta-btn pcta-btn--ghost">View Our Services</a>
@@ -3339,7 +3338,7 @@ const initials = (name: string) =>
       </figure>
 
       <div class="wt-cta-wrap wt-reveal">
-        <a href="#contact" class="btn btn-amber-lg">Get a Free Quote</a>
+        <a href="#contact" class="btn btn-amber-lg">Get Free Estimate</a>
       </div>
     </div>
 
@@ -3444,7 +3443,7 @@ const initials = (name: string) =>
         ))}
       </div>
       <div class="sa-cta-row">
-        <a href="/contact/" class="sa-cta">Request Service in Your Area
+        <a href="/contact/" class="sa-cta">Get Free Estimate
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
@@ -3701,16 +3700,17 @@ const initials = (name: string) =>
 <!-- ═══════════════════════════════════════════ FOOTER ═══ -->
 <Footer />
 
-<!-- ═══════════════════════════════ EMERGENCY FLOATING CTA ═══ -->
-<a href="tel:+19168499181" class="em-cta" id="em-cta" aria-label="Emergency plumbing — call (916) 849-9181, available 24/7">
-  <button class="em-close" id="em-close" type="button" aria-label="Dismiss emergency banner" onclick="event.preventDefault();event.stopPropagation();document.getElementById('em-cta').classList.add('em-hidden');">×</button>
-  <span class="em-cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></span>
-  <span class="em-cta-body">
-    <span class="em-cta-top">Emergency Plumbing?</span>
-    <span class="em-cta-num">(916) 849-9181</span>
-    <span class="em-cta-sub">Available 24/7</span>
-  </span>
-</a>
+<!-- ═══════════════ MOBILE STICKY CTA (mobile & tablet only) ═══ -->
+<div class="mcta" id="mcta">
+  <a href="tel:+19168499181" class="mcta-btn mcta-btn--call" aria-label="Call Poly Plumbing now at (916) 849-9181">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+    Call Now
+  </a>
+  <a href="#contact" class="mcta-btn mcta-btn--quote">
+    Get Free Estimate
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+</div>
 
 <script is:inline>
   // (Nav scroll-shadow + mobile menu handled by the shared Header.astro component)
@@ -3729,18 +3729,14 @@ const initials = (name: string) =>
     });
   });
 
-  // ── Emergency bar: dismiss is permanent; also auto-hide while the
-  //    quote form is on screen so it never covers form fields on mobile.
-  (function initEmergencyBar() {
-    var cta = document.getElementById('em-cta');
+  // ── Mobile sticky CTA: auto-hide while the quote form (#contact) is on
+  //    screen so the bar never covers the form fields or submit button.
+  (function initMobileCta() {
+    var bar = document.getElementById('mcta');
     var contact = document.getElementById('contact');
-    if (!cta || !contact || !('IntersectionObserver' in window)) return;
-    var dismissed = false;
-    var closeBtn = document.getElementById('em-close');
-    if (closeBtn) closeBtn.addEventListener('click', function () { dismissed = true; });
+    if (!bar || !contact || !('IntersectionObserver' in window)) return;
     new IntersectionObserver(function (entries) {
-      if (dismissed) return;
-      cta.classList.toggle('em-hidden', entries[0].isIntersecting);
+      bar.classList.toggle('mcta-hidden', entries[0].isIntersecting);
     }, { threshold: 0 }).observe(contact);
   })();
 

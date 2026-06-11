@@ -5,5 +5,15 @@ temporary screenshots/
 # Build output (regenerated on deploy — should not be committed)
 astro-site/dist/
 
+# Env / secrets — never commit real keys (.env.example is kept)
+.env
+.env.*
+!.env.example
+
+# Vercel / Astro generated
+.vercel/
+astro-site/.vercel/
+astro-site/.astro/
+
 # Local Claude Code settings (machine-specific)
 .claude/settings.local.json

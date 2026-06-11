@@ -1,6 +1,6 @@
 ---
-// Reusable quote form — wired for Netlify Forms.
-// NOTE: Netlify only PROCESSES submissions after deploy to Netlify.
+// Reusable quote form — submits to the /api/quote serverless route (Vercel)
+// via fetch, with a no-JS fallback POST to the same endpoint. See DEPLOYMENT.md.
 // Locally the POST will not be captured (documented in README/launch notes).
 interface Props { heading?: string; sub?: string; urgentCall?: boolean; }
 const {
@@ -16,10 +16,8 @@ const {
       <h3 class="qf-h">{heading}</h3>
       <p class="qf-sub">{sub}</p>
 
-      <form class="qf-form" name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you/">
-        <!-- Netlify: required hidden form name -->
-        <input type="hidden" name="form-name" value="quote" />
-        <!-- Honeypot (hidden from humans; bots that fill it are dropped) -->
+      <form class="qf-form" method="POST" action="/api/quote/">
+        <!-- Honeypot (hidden from humans; bots that fill it are dropped server-side) -->
         <p class="qf-hp" aria-hidden="true"><label>Don’t fill this out if you’re human: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
 
         <div class="qf-row">
@@ -55,9 +53,10 @@ const {
         </div>
 
         <button type="submit" class="qf-submit">
-          Request My Free Estimate
+          <span class="qf-submit-label">Request My Free Estimate</span>
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
         </button>
+        <p class="qf-status" role="alert" aria-live="assertive" hidden></p>
 
         <div class="qf-assure">
           <span class="qf-assure-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>No Obligation</span>
@@ -108,6 +107,8 @@ const {
   .qf-submit svg { transition: transform .2s cubic-bezier(.34,1.56,.64,1); }
   .qf-submit:hover svg { transform: translateX(4px); }
   .qf-submit:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+  .qf-submit:disabled, .qf-submit.is-loading { cursor: not-allowed; filter: none; transform: none; opacity: .72; box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+  .qf-status { margin-top: 14px; font-size: 13px; line-height: 1.5; color: #FFC2BB; background: rgba(229,115,106,.12); border: 1px solid rgba(229,115,106,.32); border-radius: 9px; padding: 11px 14px; }
   .qf-assure { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px 20px; margin-top: 17px; }
   .qf-assure-item { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,.65); }
   .qf-assure-item svg { color: var(--teal); flex-shrink: 0; }
@@ -119,3 +120,48 @@ const {
   .qf-call a:hover { color: var(--teal-hover); }
   @media (max-width: 520px) { .qf-row { grid-template-columns: 1fr; gap: 0; } .qf-card { padding: 28px 22px 26px; } }
 </style>
+
+<script>
+  // Progressive enhancement: submit the quote form to the /api/quote serverless
+  // route via fetch. Native HTML5 validation still runs first; without JS the
+  // form POSTs form-encoded to the same endpoint, which redirects to /thank-you/.
+  document.querySelectorAll<HTMLFormElement>('.qf-form').forEach((form) => {
+    const btn = form.querySelector<HTMLButtonElement>('.qf-submit');
+    const label = form.querySelector<HTMLElement>('.qf-submit-label');
+    const status = form.querySelector<HTMLElement>('.qf-status');
+    let submitting = false;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (submitting) return;
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+
+      submitting = true;
+      const labelText = label?.textContent ?? '';
+      if (btn) { btn.disabled = true; btn.classList.add('is-loading'); }
+      if (label) label.textContent = 'Sending…';
+      if (status) { status.hidden = true; status.textContent = ''; }
+
+      try {
+        const payload = Object.fromEntries(new FormData(form).entries());
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', accept: 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const out = await res.json().catch(() => ({}));
+        if (res.ok && out.ok) {
+          window.location.assign('/thank-you/');
+          return; // keep loading state through navigation
+        }
+        throw new Error(out.error || 'Something went wrong. Please call (916) 849-9181.');
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Something went wrong. Please call (916) 849-9181.';
+        if (status) { status.textContent = msg; status.hidden = false; }
+        if (btn) { btn.disabled = false; btn.classList.remove('is-loading'); }
+        if (label) label.textContent = labelText;
+        submitting = false;
+      }
+    });
+  });
+</script>

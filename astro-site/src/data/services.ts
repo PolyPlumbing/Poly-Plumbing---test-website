@@ -10,7 +10,7 @@ export interface Service {
   name: string;          // full name, used in H1/breadcrumb/title
   navLabel: string;      // short label for nav/footer
   icon: string;          // icon key (see IconMap in components)
-  image?: string;        // /images/services/*.jpg  (TODO: add real images)
+  image?: string;        // served path under /images/services/ — must be a real file in public/
   published: boolean;
   metaTitle: string;
   metaDescription: string;
@@ -28,7 +28,7 @@ export const services: Service[] = [
     name: 'Emergency Plumbing',
     navLabel: 'Emergency Plumbing',
     icon: 'bell',
-    image: '/images/services/emergency-plumbing.jpg',
+    image: '/images/services/emergency.jpeg',
     published: true,
     metaTitle: '24/7 Emergency Plumber in Sacramento & Roseville, CA | Poly Plumbing',
     metaDescription:
@@ -60,7 +60,7 @@ export const services: Service[] = [
     name: 'Water Heater Installation & Repair',
     navLabel: 'Water Heaters',
     icon: 'heater',
-    image: '/images/services/water-heater.jpg',
+    image: '/images/services/tankless.jpeg', // nearest available water-heater photo — swap when a tank install photo is added
     published: true,
     metaTitle: 'Water Heater Installation & Repair in Sacramento, CA | Poly Plumbing',
     metaDescription:
@@ -92,7 +92,7 @@ export const services: Service[] = [
     name: 'Tankless Water Heater Installation',
     navLabel: 'Tankless Water Heaters',
     icon: 'flame',
-    image: '/images/services/tankless.jpg',
+    image: '/images/services/tankless.jpeg',
     published: true,
     metaTitle: 'Tankless Water Heater Installation in Sacramento, CA | Poly Plumbing',
     metaDescription:
@@ -122,7 +122,7 @@ export const services: Service[] = [
     name: 'Drain Cleaning',
     navLabel: 'Drain Cleaning',
     icon: 'drain',
-    image: '/images/services/drain-cleaning.jpg',
+    image: '/images/services/burst-water-pipe.jpg', // nearest available pipe/water photo — swap when a drain-cleaning photo is added
     published: true,
     metaTitle: 'Drain Cleaning in Sacramento & Roseville, CA | Poly Plumbing',
     metaDescription:
@@ -152,7 +152,7 @@ export const services: Service[] = [
     name: 'Whole-Home Repiping (Copper & PEX)',
     navLabel: 'Repiping',
     icon: 'pipe',
-    image: '/images/services/repiping.jpg',
+    image: '/images/services/repipe.jpg',
     published: true,
     metaTitle: 'Whole-Home Repiping (Copper & PEX) in Sacramento, CA | Poly Plumbing',
     metaDescription:

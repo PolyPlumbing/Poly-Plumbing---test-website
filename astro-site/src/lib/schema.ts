@@ -6,8 +6,37 @@
 import { site } from '@data/site';
 import { cities } from '@data/cities';
 import type { Service, Faq } from '@data/services';
+import { reviews, reviewStats } from '@data/reviews';
+import type { Article } from '@data/blog';
 
 const allAreaServed = cities.map((c) => ({ '@type': 'City', name: `${c.name}, CA` }));
+
+/** BlogPosting schema for a blog article, tied to the business as author/publisher. */
+export function articleNode(a: Article) {
+  return {
+    '@type': 'BlogPosting',
+    '@id': `${site.domain}/blog/${a.slug}/#article`,
+    mainEntityOfPage: `${site.domain}/blog/${a.slug}/`,
+    headline: a.title,
+    description: a.excerpt,
+    image: site.domain + a.image,
+    datePublished: a.datePublished,
+    author: { '@id': site.businessId },
+    publisher: { '@id': site.businessId },
+  };
+}
+
+/** Review nodes from real Google reviews. */
+export function reviewNodes() {
+  return reviews.map((r) => ({
+    '@type': 'Review',
+    author: { '@type': 'Person', name: r.author },
+    reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5, worstRating: 1 },
+    datePublished: r.date,
+    reviewBody: r.text,
+    itemReviewed: { '@id': site.businessId },
+  }));
+}
 
 /** Canonical LocalBusiness/Plumber entity. */
 export function businessNode() {
@@ -40,6 +69,15 @@ export function businessNode() {
     })),
   };
   if (site.sameAs.length) node.sameAs = site.sameAs;
+  if (reviews.length) {
+    node.aggregateRating = {
+      '@type': 'AggregateRating',
+      ratingValue: reviewStats.rating,
+      reviewCount: reviewStats.count,
+      bestRating: 5,
+      worstRating: 1,
+    };
+  }
   return node;
 }
 

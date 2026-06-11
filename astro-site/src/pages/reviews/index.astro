@@ -2,23 +2,107 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import CtaBand from '@components/CtaBand.astro';
-import { graph, businessNode, breadcrumbNode } from '@lib/schema';
+import { site } from '@data/site';
+import { reviews, reviewStats } from '@data/reviews';
+import { graph, businessNode, breadcrumbNode, reviewNodes } from '@lib/schema';
+
 const path = '/reviews/';
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Reviews', url: path }];
-const schema = graph([businessNode(), breadcrumbNode(crumbs)]);
-// TODO: add AggregateRating/Review schema ONLY with real Google review data.
+const schema = graph([businessNode(), breadcrumbNode(crumbs), ...reviewNodes()]);
+const stars = [1, 2, 3, 4, 5];
 ---
 <BaseLayout
-  title="Reviews | Poly Plumbing Inc. — Sacramento Area"
-  description="Read what Greater Sacramento homeowners say about Poly Plumbing's licensed plumbing service."
+  title="Reviews | Poly Plumbing Inc. — Sacramento & Roseville"
+  description="Read real 5-star Google reviews for Poly Plumbing — licensed, insured plumbers serving Roseville, Sacramento, and the Greater Sacramento area."
   path={path} schema={schema}>
+
   <section class="page-hero"><div class="container">
     <Breadcrumbs items={crumbs} />
-    <h1>Trusted by Homeowners Across Sacramento</h1>
+    <h1>Reviews from Sacramento-Area Homeowners</h1>
+    <p class="page-hero__sub">Real, verified reviews from our Google Business Profile — licensed, insured, and trusted across Roseville, Sacramento, and the surrounding area.</p>
+    <div class="rv-summary">
+      <span class="rv-summary-stars" aria-hidden="true">
+        {stars.map(() => <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>)}
+      </span>
+      <span class="rv-summary-text"><strong>{reviewStats.rating.toFixed(1)}</strong> rating on Google</span>
+    </div>
+    <div class="rv-actions">
+      <a href={site.googleReviewUrl} target="_blank" rel="noopener" class="btn btn--primary">Read Reviews on Google</a>
+      <a href={site.googleReviewUrl} target="_blank" rel="noopener" class="rv-ghost">Leave a Review</a>
+    </div>
   </div></section>
+
   <section class="section"><div class="container">
-    <!-- TODO: pull in real Google reviews + AggregateRating schema (needs confirmed rating/count). -->
-    <p class="lead">Reviews coming soon. In the meantime, see our work or request a free quote.</p>
+    <div class="rv-grid">
+      {reviews.map((r) => (
+        <article class="rv-card">
+          <div class="rv-card-head">
+            <span class="rv-stars" aria-label={`${r.rating} out of 5 stars`}>
+              {stars.map((s) => <svg viewBox="0 0 24 24" fill={s <= r.rating ? 'currentColor' : 'none'}><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>)}
+            </span>
+            <span class="rv-source">Google</span>
+          </div>
+          <blockquote class="rv-text">{r.text}</blockquote>
+          <figcaption class="rv-author">
+            <span class="rv-avatar" aria-hidden="true">{r.author.charAt(0)}</span>
+            <span class="rv-author-meta">
+              <span class="rv-name">{r.author}</span>
+              {(r.service || r.location) && (
+                <span class="rv-detail">{[r.service, r.location].filter(Boolean).join(' · ')}</span>
+              )}
+            </span>
+          </figcaption>
+        </article>
+      ))}
+    </div>
   </div></section>
+
   <CtaBand />
 </BaseLayout>
+
+<style>
+  .rv-summary { display: flex; align-items: center; gap: 12px; margin: 8px 0 26px; }
+  .rv-summary-stars { display: inline-flex; gap: 2px; color: #F6B53C; }
+  .rv-summary-stars svg { width: 20px; height: 20px; }
+  .rv-summary-text { font-size: 16px; color: rgba(255,255,255,.85); }
+  .rv-summary-text strong { color: #fff; font-weight: 800; }
+
+  .rv-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .rv-ghost {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 14px 28px; border-radius: 8px;
+    border: 1.5px solid rgba(255,255,255,.4); color: #fff;
+    font-weight: 600; font-size: 15px; text-decoration: none;
+    transition: border-color .2s, background .2s, transform .18s;
+  }
+  .rv-ghost:hover { border-color: var(--teal); background: rgba(25,194,204,.12); transform: translateY(-2px); }
+
+  .rv-grid { columns: 3; column-gap: 24px; }
+  .rv-card {
+    break-inside: avoid;
+    margin: 0 0 24px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 26px 22px;
+    box-shadow: 0 1px 3px rgba(0,28,71,.05), 0 16px 34px -20px rgba(0,28,71,.2);
+  }
+  .rv-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .rv-stars { display: inline-flex; gap: 2px; color: #F6B53C; }
+  .rv-stars svg { width: 17px; height: 17px; }
+  .rv-source { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .rv-text { margin: 0 0 20px; font-size: 14.5px; line-height: 1.7; color: var(--text); }
+  .rv-author { display: flex; align-items: center; gap: 12px; padding-top: 18px; border-top: 1px solid var(--border); }
+  .rv-avatar {
+    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+    background: rgba(25,194,204,.12); color: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 17px;
+  }
+  .rv-author-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .rv-name { font-family: 'Montserrat', sans-serif; font-size: 14.5px; font-weight: 800; color: var(--navy); letter-spacing: -.01em; }
+  .rv-detail { font-size: 12.5px; color: var(--muted); }
+
+  @media (max-width: 900px) { .rv-grid { columns: 2; } }
+  @media (max-width: 600px) { .rv-grid { columns: 1; } }
+</style>

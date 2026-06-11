@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { site } from '@data/site';
 import { publishedServices } from '@data/services';
 import { publishedCities } from '@data/cities';
+import { articles } from '@data/blog';
 
 // Auto-includes new pages the moment a service/city is set published:true.
 export const GET: APIRoute = () => {
@@ -19,6 +20,7 @@ export const GET: APIRoute = () => {
     '/terms/',
     ...publishedServices.map((s) => `/services/${s.slug}/`),
     ...publishedCities.map((c) => `/service-areas/${c.slug}/`),
+    ...articles.map((a) => `/blog/${a.slug}/`),
   ];
   const xml =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +

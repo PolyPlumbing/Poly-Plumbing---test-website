@@ -2,6 +2,11 @@
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
 import QuoteForm from '@components/QuoteForm.astro';
+import { reviews, reviewStats } from '@data/reviews';
+
+const homeReviews = reviews.slice(0, 3);
+const initials = (name: string) =>
+  name.split(' ').map((w) => w.charAt(0)).join('').slice(0, 2).toUpperCase();
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -94,12 +99,12 @@ import QuoteForm from '@components/QuoteForm.astro';
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "Are you licensed and insured in California?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Poly Plumbing Inc. is a fully licensed California contractor and carries full general liability and workers' compensation insurance. We can provide proof of license and coverage on request." } },
-      { "@type": "Question", "name": "Do you offer 24/7 emergency plumbing service?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. Plumbing emergencies don't follow a schedule and neither do we. Our emergency line is staffed 24 hours a day, 7 days a week, 365 days a year — including holidays." } },
-      { "@type": "Question", "name": "How quickly can you come out?", "acceptedAnswer": { "@type": "Answer", "text": "For emergencies, we typically arrive within 60–90 minutes. For standard appointments, we offer same-day and next-day scheduling throughout the Sacramento area." } },
-      { "@type": "Question", "name": "Do you offer free estimates?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — we provide free, no-obligation written estimates for all non-emergency work. We give you the price upfront so there are never any surprise charges at the end of the job." } },
-      { "@type": "Question", "name": "Do you warranty your work?", "acceptedAnswer": { "@type": "Answer", "text": "All of our workmanship is backed by a 1-year labor warranty. If anything we installed or repaired fails within 12 months, we'll come back and fix it at no cost to you." } },
-      { "@type": "Question", "name": "What payment methods do you accept?", "acceptedAnswer": { "@type": "Answer", "text": "We accept all major credit cards (Visa, Mastercard, American Express), checks, cash, and Zelle. Financing options are available for larger projects — ask us for details." } }
+      { "@type": "Question", "name": "Are you licensed and insured in California?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Poly Plumbing is a licensed California C-36 plumbing contractor and fully insured for residential and commercial plumbing work throughout the Greater Sacramento area." } },
+      { "@type": "Question", "name": "Do you offer 24/7 emergency plumbing service?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Plumbing emergencies don't wait for business hours, so neither do we — our emergency line is staffed around the clock, every day of the year. A licensed plumber is always on call to respond fast anywhere in the Greater Sacramento area." } },
+      { "@type": "Question", "name": "How quickly can you come out?", "acceptedAnswer": { "@type": "Answer", "text": "For genuine emergencies, we typically arrive within 60–90 minutes across the Greater Sacramento area. For standard repairs and installations, we offer same-day and next-day appointments so you're never left waiting on a problem." } },
+      { "@type": "Question", "name": "Do you offer free estimates?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. We provide free, no-obligation written estimates on all non-emergency work. You'll see the full price upfront and approve it before we begin, so there are never any surprises when the job is done." } },
+      { "@type": "Question", "name": "Do you warranty your work?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. Every job is backed by a one-year warranty on our workmanship. If anything we installed or repaired fails within that period, we'll return and make it right at no cost to you." } },
+      { "@type": "Question", "name": "What payment methods do you accept?", "acceptedAnswer": { "@type": "Answer", "text": "We accept all major credit cards, checks, cash, and Zelle for your convenience. Financing options are also available on larger projects — just ask and we'll walk you through what works best for your budget." } }
     ]
   }
   </script>
@@ -913,63 +918,74 @@ import QuoteForm from '@components/QuoteForm.astro';
       gap: 24px;
     }
     .review-card {
+      display: flex; flex-direction: column;
       background: white;
-      border-radius: 12px;
-      padding: 32px;
+      border-radius: 16px;
+      padding: 28px 28px 26px;
       border: 1px solid var(--border);
-      box-shadow: 0 1px 6px rgba(0,28,71,0.06);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 1px 3px rgba(0,28,71,0.04), 0 18px 40px -24px rgba(0,28,71,0.2);
+      transition: transform 0.28s cubic-bezier(0.22,1,0.36,1), box-shadow 0.28s ease, border-color 0.24s;
     }
     .review-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 40px rgba(0,28,71,0.1);
+      transform: translateY(-5px);
+      border-color: rgba(25,194,204,0.22);
+      box-shadow: 0 28px 56px -26px rgba(0,28,71,0.28);
     }
-    .review-stars { color: var(--copper); font-size: 16px; margin-bottom: 14px; letter-spacing: 1px; }
+    .review-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .review-stars { color: #F6B53C; font-size: 15px; letter-spacing: 2px; line-height: 1; }
+    .review-source { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .review-text {
+      font-size: 15px; color: var(--text); line-height: 1.7;
+      margin: 0 0 22px; font-style: italic;
+    }
+    /* Photo strip — renders only when real, matched review photos are provided */
+    .review-photos { display: flex; gap: 8px; margin: 0 0 22px; }
+    .review-photos img { flex: 1 1 0; min-width: 0; height: 78px; object-fit: cover; border-radius: 8px; transition: transform 0.45s cubic-bezier(0.22,1,0.36,1); }
+    .review-card:hover .review-photos img { transform: scale(1.05); }
+    /* Foot pinned to bottom → consistent card height */
+    .review-foot { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--border); }
+    .review-readfull {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12.5px; font-weight: 700; color: var(--teal);
+      text-decoration: none; margin-bottom: 16px;
+      transition: gap 0.18s ease, color 0.18s ease;
+    }
+    .review-readfull:hover { gap: 9px; color: var(--teal-hover); }
+    .review-readfull svg { flex-shrink: 0; }
+    .review-author { display: flex; align-items: center; gap: 12px; }
+    .review-avatar {
+      width: 44px; height: 44px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #0a3a6b, #002A5C);
+      color: white; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 15px;
+    }
+    .review-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .review-author-meta { min-width: 0; }
+    .review-name { font-family: 'Montserrat', sans-serif; font-size: 14.5px; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; }
+    .review-tag { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+
+    .reviews-all { text-align: center; margin-top: 36px; }
+    .reviews-all-link {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 14.5px; font-weight: 700; color: var(--teal);
+      text-decoration: none; transition: gap 0.18s ease, color 0.18s ease;
+    }
+    .reviews-all-link:hover { gap: 11px; color: var(--teal-hover); }
+    .reviews-all-link svg { flex-shrink: 0; }
     /* Google rating badge in header */
     .reviews-badge {
-      display: inline-flex; align-items: center; gap: 12px;
+      display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 7px 12px;
       background: white; border: 1px solid var(--border);
-      border-radius: 100px; padding: 9px 18px 9px 14px;
+      border-radius: 100px; padding: 9px 20px 9px 16px;
       box-shadow: 0 4px 18px rgba(0,28,71,0.07);
       margin-top: 18px;
     }
-    .reviews-badge-g {
-      font-family: 'Montserrat', sans-serif; font-weight: 800;
-      font-size: 17px; line-height: 1;
-    }
+    .reviews-badge-g { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 17px; line-height: 1; }
     .reviews-badge-g .gb { color: #4285F4; } .reviews-badge-g .gr { color: #EA4335; }
     .reviews-badge-g .gy { color: #FBBC05; } .reviews-badge-g .gg { color: #34A853; }
-    .reviews-badge-stars { color: var(--copper); font-size: 14px; letter-spacing: 1px; }
+    .reviews-badge-stars { color: #F6B53C; font-size: 14px; letter-spacing: 1px; }
     .reviews-badge-rating { font-weight: 800; color: var(--navy); font-size: 15px; }
     .reviews-badge-count { font-size: 12.5px; color: var(--muted); border-left: 1px solid var(--border); padding-left: 12px; }
-    .reviews-badge-count strong { color: var(--navy); }
-    .review-text {
-      font-size: 15px;
-      color: var(--text);
-      line-height: 1.75;
-      margin-bottom: 22px;
-      font-style: italic;
-    }
-    .review-author {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .review-avatar {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      overflow: hidden;
-      flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(135deg, #0a3a6b, #002A5C);
-      color: white; font-family: 'Montserrat', sans-serif;
-      font-weight: 800; font-size: 15px; letter-spacing: 0.02em;
-    }
-    .review-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .review-name { font-size: 15px; font-weight: 700; color: var(--navy); }
-    .review-meta { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 4px; margin-top: 2px; }
-    .g-blue { color: #4285F4; font-weight: 800; }
 
     /* ── TRUST BADGE STRIP ── */
     .tb-strip { background: #fff; border-bottom: 1px solid var(--border); padding: 17px 24px; }
@@ -1076,8 +1092,21 @@ import QuoteForm from '@components/QuoteForm.astro';
     @media (max-width: 440px) { .proc-steps { grid-template-columns: 1fr; } }
 
     /* ── FEATURED CASE STUDY ── */
-    .cs-section { background: var(--surface-alt); padding: 100px 24px; }
-    .cs-inner { max-width: 1160px; margin: 0 auto; }
+    .cs-section { position: relative; overflow: hidden; background: var(--surface-alt); padding: 100px 24px; }
+    /* Subtle blueprint depth accent (~5%), faded at the edges */
+    .cs-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,28,71,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,28,71,0.05) 1px, transparent 1px);
+      background-size: 46px 46px;
+      -webkit-mask: radial-gradient(ellipse 92% 82% at 50% 32%, #000 0%, transparent 80%);
+      mask: radial-gradient(ellipse 92% 82% at 50% 32%, #000 0%, transparent 80%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .cs-inner { position: relative; z-index: 1; max-width: 1160px; margin: 0 auto; }
     .cs-head { text-align: center; margin-bottom: 44px; }
     .cs-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--copper); margin-bottom: 10px; }
     .cs-card {
@@ -1088,7 +1117,13 @@ import QuoteForm from '@components/QuoteForm.astro';
     .cs-media { position: relative; min-height: 440px; overflow: hidden; }
     .cs-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.2,0.6,0.2,1); }
     .cs-card:hover .cs-media img { transform: scale(1.05); }
-    .cs-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,16,44,0.55), transparent 50%); }
+    .cs-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,16,44,0.82) 0%, rgba(0,16,44,0.18) 30%, transparent 56%); }
+    /* Featured label (top) */
+    .cs-spot { position: absolute; top: 16px; left: 16px; z-index: 2; display: inline-flex; align-items: center; gap: 7px; background: rgba(10,28,58,0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.2); border-radius: 100px; padding: 6px 13px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; }
+    /* Elegant project highlights (bottom overlay) */
+    .cs-highlights { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 9px 20px; padding: 24px 22px 18px; }
+    .cs-hl { display: inline-flex; align-items: center; gap: 7px; font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,0.92); }
+    .cs-hl svg { width: 14px; height: 14px; color: var(--teal); flex-shrink: 0; }
     .cs-media-badges { position: absolute; bottom: 16px; left: 16px; display: flex; gap: 8px; flex-wrap: wrap; z-index: 1; }
     .cs-chip {
       display: inline-flex; align-items: center; gap: 6px;
@@ -1097,18 +1132,49 @@ import QuoteForm from '@components/QuoteForm.astro';
       padding: 6px 13px; font-size: 12px; font-weight: 600; color: white;
     }
     .cs-chip svg { color: var(--teal); }
-    .cs-body { padding: 42px 42px; }
-    .cs-body h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; color: var(--navy); letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 22px; }
-    .cs-rows { display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
-    .cs-row { display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: start; }
+    .cs-chip-spot { letter-spacing: 0.08em; text-transform: uppercase; font-size: 11px; font-weight: 700; }
+    .cs-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+    .cs-body { padding: 40px 40px; }
+    .cs-body h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; color: var(--navy); letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 20px; }
+    /* Project metrics — connected premium stat strip */
+    .cs-metrics { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 26px; background: var(--surface-alt); border-radius: 12px; overflow: hidden; }
+    .cs-metric { display: flex; flex-direction: column; gap: 5px; padding: 14px 16px; border-right: 1px solid var(--border); }
+    .cs-metric:last-child { border-right: none; }
+    .cs-metric-v { font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; line-height: 1.05; }
+    .cs-metric-k { font-family: 'Inter', sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+    .cs-rows { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+    .cs-row { display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: start; }
     .cs-row-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); padding-top: 2px; }
     .cs-row-label.copper { color: var(--copper); }
     .cs-row-text { font-size: 14.5px; color: var(--text); line-height: 1.6; }
     .cs-row-text strong { color: var(--navy); font-weight: 700; }
+    /* Homeowner benefits */
+    .cs-benefits { margin-bottom: 22px; padding-top: 22px; border-top: 1px solid var(--border); }
+    .cs-benefits-title { font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--navy); margin-bottom: 13px; }
+    .cs-benefits ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 11px 18px; }
+    .cs-benefits li { display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 500; color: var(--text); }
+    .cs-benefits li svg { width: 16px; height: 16px; color: var(--teal); flex-shrink: 0; }
+    /* Customer proof */
+    .cs-quote { margin: 0 0 24px; padding: 2px 0 2px 18px; border-left: 3px solid rgba(25,194,204,0.4); }
+    .cs-quote p { font-size: 14.5px; font-style: italic; color: var(--navy); line-height: 1.55; margin: 0 0 7px; }
+    .cs-quote cite { font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    /* Conversion CTA */
+    .cs-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 13px; }
+    .cs-cta-q { font-family: 'Montserrat', sans-serif; font-size: 17px; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; }
     @media (max-width: 860px) {
       .cs-card { grid-template-columns: 1fr; }
-      .cs-media { min-height: 280px; }
+      .cs-media { min-height: 300px; }
       .cs-body { padding: 32px 26px; }
+      /* Avoid duplicating the metric strip when the image stacks above it */
+      .cs-highlights { display: none; }
+    }
+    @media (max-width: 520px) {
+      .cs-metrics { grid-template-columns: 1fr 1fr; }
+      .cs-metric { border-right: none; }
+      .cs-metric:nth-child(odd) { border-right: 1px solid var(--border); }
+      .cs-metric:nth-child(1), .cs-metric:nth-child(2) { border-bottom: 1px solid var(--border); }
+      .cs-highlights { gap: 7px 14px; padding: 20px 16px 14px; }
+      .cs-hl { font-size: 11.5px; }
     }
 
     /* ── GUARANTEE ── */
@@ -1154,7 +1220,7 @@ import QuoteForm from '@components/QuoteForm.astro';
     .wt-media { position: relative; }
     .wt-photo {
       border-radius: 20px; overflow: hidden;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 4 / 4.7;
       box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(25,194,204,0.18);
     }
     .wt-photo::after {
@@ -1212,14 +1278,14 @@ import QuoteForm from '@components/QuoteForm.astro';
       margin-bottom: 16px;
     }
     .wt-desc {
-      font-size: 15.5px; color: rgba(255,255,255,0.62);
-      line-height: 1.72; margin-bottom: 30px; max-width: 520px;
+      font-size: 15.5px; color: rgba(255,255,255,0.66);
+      line-height: 1.72; margin-bottom: 28px; max-width: 520px;
     }
 
     /* Metrics grid */
     .wt-metrics {
       display: grid; grid-template-columns: repeat(2, 1fr);
-      gap: 14px; margin-bottom: 28px;
+      gap: 14px; margin-bottom: 24px;
     }
     .wt-metric {
       background: rgba(255,255,255,0.035);
@@ -1239,15 +1305,16 @@ import QuoteForm from '@components/QuoteForm.astro';
       font-size: 30px; font-weight: 800; color: var(--teal);
       letter-spacing: -0.035em; line-height: 1; margin-bottom: 7px;
     }
+    .wt-metric-word { font-size: 23px; letter-spacing: -0.02em; }
     .wt-metric-label {
-      font-size: 12.5px; font-weight: 500;
-      color: rgba(255,255,255,0.6); line-height: 1.35;
+      font-size: 12.5px; font-weight: 600;
+      color: rgba(255,255,255,0.66); line-height: 1.35; letter-spacing: 0.01em;
     }
 
     /* Trust badges */
     .wt-badges {
       display: grid; grid-template-columns: repeat(2, 1fr);
-      gap: 12px 20px; margin-bottom: 32px;
+      gap: 13px 20px; margin-bottom: 26px;
     }
     .wt-badge {
       display: flex; align-items: center; gap: 10px;
@@ -1263,6 +1330,25 @@ import QuoteForm from '@components/QuoteForm.astro';
     }
     .wt-badge:hover .wt-badge-check { transform: scale(1.18); }
 
+    /* Compact review snippet (subtle, not a second reviews section) */
+    .wt-review {
+      margin-bottom: 26px; padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .wt-review-head { display: flex; align-items: center; gap: 11px; margin-bottom: 11px; }
+    .wt-review-stars { display: inline-flex; gap: 2px; color: #F6B53C; line-height: 0; }
+    .wt-review-tag { font-size: 10.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+    .wt-review-text { font-size: 15px; font-style: italic; color: rgba(255,255,255,0.9); line-height: 1.55; margin: 0 0 9px; }
+    .wt-review-cite { font-size: 12px; font-weight: 600; letter-spacing: 0.03em; color: rgba(255,255,255,0.52); }
+    .wt-review-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 12px; font-size: 12.5px; font-weight: 700;
+      color: var(--teal); text-decoration: none;
+      transition: gap 0.18s ease, color 0.18s ease;
+    }
+    .wt-review-link:hover { gap: 9px; color: var(--teal-hover); }
+    .wt-review-link svg { flex-shrink: 0; }
+
     /* Reveal animation */
     .wt-reveal { opacity: 0; transform: translateY(24px);
       transition: opacity 0.6s ease, transform 0.6s ease; }
@@ -1276,10 +1362,13 @@ import QuoteForm from '@components/QuoteForm.astro';
     .wt-section.wt-active .wt-metric:nth-child(3) { transition-delay: 0.38s; }
     .wt-section.wt-active .wt-metric:nth-child(4) { transition-delay: 0.44s; }
     .wt-section.wt-active .wt-badge:nth-child(1)  { transition-delay: 0.48s; }
-    .wt-section.wt-active .wt-badge:nth-child(2)  { transition-delay: 0.53s; }
-    .wt-section.wt-active .wt-badge:nth-child(3)  { transition-delay: 0.58s; }
-    .wt-section.wt-active .wt-badge:nth-child(4)  { transition-delay: 0.63s; }
-    .wt-section.wt-active .wt-cta-wrap     { transition-delay: 0.68s; }
+    .wt-section.wt-active .wt-badge:nth-child(2)  { transition-delay: 0.52s; }
+    .wt-section.wt-active .wt-badge:nth-child(3)  { transition-delay: 0.56s; }
+    .wt-section.wt-active .wt-badge:nth-child(4)  { transition-delay: 0.60s; }
+    .wt-section.wt-active .wt-badge:nth-child(5)  { transition-delay: 0.64s; }
+    .wt-section.wt-active .wt-badge:nth-child(6)  { transition-delay: 0.68s; }
+    .wt-section.wt-active .wt-review       { transition-delay: 0.72s; }
+    .wt-section.wt-active .wt-cta-wrap     { transition-delay: 0.78s; }
 
     /* Responsive */
     @media (max-width: 900px) {
@@ -1359,27 +1448,92 @@ import QuoteForm from '@components/QuoteForm.astro';
     .ct-map-btn-outline:hover { border-color: var(--teal); color: var(--teal); }
 
     /* ── COMBINED: service area list (left column, under map) ── */
-    .ct-area { margin-top: 4px; }
+    /* Service area + trust panel — layered, not one big box */
+    .ct-area { display: flex; flex-direction: column; }
     .ct-area-title {
       font-family: 'Montserrat', sans-serif;
-      font-size: 15px; font-weight: 800; color: white;
-      letter-spacing: -0.02em; margin-bottom: 14px;
+      font-size: 14.5px; font-weight: 800; color: rgba(255,255,255,0.92);
+      letter-spacing: -0.01em; margin-bottom: 12px;
     }
-    .ct-area-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; }
+    .ct-area-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
     .ct-area-city {
-      display: flex; align-items: center; gap: 9px;
-      padding: 7px 0; font-size: 13.5px; font-weight: 500;
-      color: rgba(255,255,255,0.72);
-      border-bottom: 1px solid rgba(255,255,255,0.07);
+      display: flex; align-items: center; gap: 8px;
+      padding: 5px 0; font-size: 12.5px; font-weight: 400;
+      color: rgba(255,255,255,0.6);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
       transition: color 0.18s;
     }
-    .ct-area-city:hover { color: white; }
+    .ct-area-city a { color: inherit; text-decoration: none; transition: color 0.18s; }
+    .ct-area-city a:hover { color: var(--teal); }
     .ct-area-check {
-      width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0;
+      width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0;
+      background: rgba(25,194,204,0.13); color: var(--teal);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8px; font-weight: 800;
+    }
+    /* Credential chip (leads the panel) */
+    .ct-credential {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(25,194,204,0.1);
+      border: 1px solid rgba(25,194,204,0.28);
+      border-radius: 100px; padding: 8px 15px;
+      font-size: 12.5px; font-weight: 700; color: var(--teal);
+      letter-spacing: 0.02em; margin-bottom: 20px;
+    }
+    .ct-credential svg { width: 15px; height: 15px; flex-shrink: 0; }
+    /* Premium 2×2 trust cards */
+    .ct-trust-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .ct-tcard {
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px; padding: 16px 15px;
+      box-shadow: 0 8px 24px -16px rgba(0,0,0,0.55);
+      transition: border-color 0.22s, background 0.22s, transform 0.22s cubic-bezier(.34,1.56,.64,1), box-shadow 0.22s;
+    }
+    .ct-tcard:hover { border-color: rgba(25,194,204,0.34); background: rgba(25,194,204,0.06); transform: translateY(-2px); box-shadow: 0 14px 30px -16px rgba(25,194,204,0.28); }
+    .ct-tcard-ico {
+      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
       background: rgba(25,194,204,0.16); color: var(--teal);
       display: flex; align-items: center; justify-content: center;
-      font-size: 9px; font-weight: 800;
     }
+    .ct-tcard-ico svg { width: 19px; height: 19px; }
+    .ct-tcard-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .ct-tcard-v { font-family: 'Montserrat', sans-serif; font-size: 15.5px; font-weight: 800; color: #fff; letter-spacing: -0.02em; line-height: 1.1; }
+    .ct-tcard-k { font-size: 10.5px; font-weight: 500; color: rgba(255,255,255,0.56); letter-spacing: 0.02em; line-height: 1.25; }
+    /* Premium testimonial card */
+    .ct-review {
+      position: relative; margin: 0; padding: 18px 18px 18px 20px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-left: 3px solid var(--teal);
+      border-radius: 0 12px 12px 0;
+    }
+    .ct-review-stars { display: inline-flex; gap: 3px; color: #F6B53C; line-height: 0; margin-bottom: 11px; }
+    .ct-review-stars svg { width: 14px; height: 14px; }
+    .ct-review-text { font-size: 14px; font-style: italic; color: rgba(255,255,255,0.9); line-height: 1.55; margin: 0 0 11px; }
+    .ct-review-cite { display: flex; flex-direction: column; gap: 1px; }
+    .ct-review-name { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
+    .ct-review-loc { font-size: 11.5px; color: rgba(255,255,255,0.5); }
+    /* Simplified service-area block */
+    .ct-area-block {
+      margin-top: 24px; padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.09);
+    }
+    .ct-area-more {
+      font-size: 12.5px; color: rgba(255,255,255,0.5);
+      margin-top: 12px; line-height: 1.5;
+    }
+    .ct-trust-item {
+      display: flex; align-items: center; gap: 11px;
+      font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.87);
+    }
+    .ct-trust-check {
+      width: 21px; height: 21px; border-radius: 50%; flex-shrink: 0;
+      background: rgba(25,194,204,0.16); color: var(--teal);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ct-trust-check svg { width: 12px; height: 12px; }
 
     /* ── CONTACT ── */
     /* ── CONTACT / REQUEST ESTIMATE ── */
@@ -1387,8 +1541,9 @@ import QuoteForm from '@components/QuoteForm.astro';
       position: relative;
       padding: 108px 24px;
       background:
+        radial-gradient(ellipse 48% 56% at 74% 48%, rgba(25,194,204,0.08) 0%, transparent 62%),
         radial-gradient(ellipse 55% 45% at 86% 10%, rgba(25,194,204,0.06) 0%, transparent 60%),
-        var(--navy);
+        linear-gradient(165deg, #001331 0%, var(--navy) 55%, #001026 100%);
       overflow: hidden;
     }
     /* Blueprint grid texture (masked) */
@@ -1435,13 +1590,10 @@ import QuoteForm from '@components/QuoteForm.astro';
       position: relative; z-index: 1;
       max-width: 1180px; margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr 1.12fr;
-      grid-template-areas:
-        "map  form"
-        "area form";
-      gap: 24px 48px; align-items: start;
+      grid-template-columns: 0.92fr 1.08fr;
+      grid-template-areas: "area form";
+      gap: 48px; align-items: start;
     }
-    .ct-map-card { grid-area: map; }
     .ct-area     { grid-area: area; }
     .ct-form-col { grid-area: form; }
 
@@ -1523,25 +1675,17 @@ import QuoteForm from '@components/QuoteForm.astro';
     .contact-section.ct-active .ct-area          { transition-delay: 0.16s; }
     .contact-section.ct-active .ct-form-col      { transition-delay: 0.12s; }
 
-    /* Responsive */
-    /* Tablet — stack: map, then service areas, then form */
+    /* Responsive — stack: service-area panel, then form */
     @media (max-width: 900px) {
       .contact-inner {
         grid-template-columns: 1fr;
-        grid-template-areas: "map" "area" "form";
-        gap: 32px; max-width: 600px;
+        grid-template-areas: "area" "form";
+        gap: 32px; max-width: 560px;
       }
-      .ct-map { height: 320px; }
     }
-    /* Mobile — form first, then map, then service area */
     @media (max-width: 600px) {
       .contact-section { padding: 72px 18px; }
-      .contact-inner { grid-template-areas: "form" "map" "area"; }
-      .ct-map { height: 300px; }
-      .form-row { grid-template-columns: 1fr; gap: 0; }
-      .ct-form { padding: 26px 22px 24px; }
-      .ct-area-grid { grid-template-columns: 1fr; }
-      .ct-map-foot { flex-direction: column; align-items: flex-start; }
+      .ct-area { padding: 26px 22px 24px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .ct-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
@@ -1554,84 +1698,97 @@ import QuoteForm from '@components/QuoteForm.astro';
       background: var(--surface-alt);
     }
     .blog-inner { max-width: 1200px; margin: 0 auto; }
-    .blog-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      margin-bottom: 52px;
-      gap: 24px;
-    }
+    .blog-header { margin-bottom: 44px; }
+    .blog-head-text { max-width: 620px; }
+    .blog-sub { font-size: 15px; color: var(--muted); line-height: 1.7; margin-top: 12px; max-width: 560px; }
+    .blog-head-btn { margin-top: 22px; }
     .blog-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: stretch;
     }
     .blog-card {
-      border-radius: 12px;
+      border-radius: 18px;
       overflow: hidden;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(0,28,71,0.05);
       background: white;
-      box-shadow: 0 1px 4px rgba(0,28,71,0.05);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 1px 2px rgba(0,28,71,0.03), 0 14px 36px -22px rgba(0,28,71,0.16);
+      transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s ease, border-color 0.24s;
       text-decoration: none;
-      display: block;
+      display: flex;
+      flex-direction: column;
       color: inherit;
     }
     .blog-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 48px rgba(0,28,71,0.11);
+      transform: translateY(-5px);
+      border-color: rgba(25,194,204,0.18);
+      box-shadow: 0 26px 52px -28px rgba(0,28,71,0.22);
     }
     .blog-img-wrap {
       position: relative;
       overflow: hidden;
-      aspect-ratio: 16/9;
+      aspect-ratio: 4/3;
+      flex-shrink: 0;
     }
     .blog-img-wrap img {
       width: 100%; height: 100%;
       object-fit: cover; display: block;
-      transition: transform 0.4s ease;
+      transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
     }
-    .blog-card:hover .blog-img-wrap img { transform: scale(1.06); }
+    .blog-card:hover .blog-img-wrap img { transform: scale(1.03); }
     .blog-img-wrap::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(0,28,71,0.45) 0%, transparent 55%);
+      background: linear-gradient(to top, rgba(0,28,71,0.4) 0%, transparent 50%);
     }
-    .blog-body { padding: 22px 22px 20px; }
-    /* Category badge pill floating over image */
+    /* Featured image: subtle top+bottom gradient so the tag integrates */
+    .blog-card-featured .blog-img-wrap::after {
+      background:
+        linear-gradient(to bottom, rgba(0,16,44,0.4) 0%, transparent 24%),
+        linear-gradient(to top, rgba(0,28,71,0.42) 0%, transparent 52%);
+    }
+    .blog-body { display: flex; flex-direction: column; flex: 1 1 auto; padding: 28px 28px 24px; }
+    /* Editorial category tag */
     .blog-tag {
-      position: absolute; top: 14px; left: 14px; z-index: 2;
-      font-size: 10.5px;
+      position: absolute; top: 16px; left: 16px; z-index: 2;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: white;
-      background: rgba(25,194,204,0.92);
-      padding: 5px 11px; border-radius: 100px;
-      box-shadow: 0 4px 14px rgba(0,28,71,0.25);
-      backdrop-filter: blur(4px);
+      color: var(--teal);
+      background: rgba(7,22,48,0.62);
+      border: 1px solid rgba(25,194,204,0.32);
+      padding: 5px 11px; border-radius: 7px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
     .blog-foot {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; margin-top: 4px;
+      gap: 12px; margin-top: auto; padding-top: 4px;
     }
     .blog-card .blog-read-more svg { transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1); }
     .blog-card:hover .blog-read-more { color: var(--teal-hover); }
     .blog-card:hover .blog-read-more svg { transform: translateX(4px); }
     .blog-card h3 {
-      font-size: 17px;
-      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
       color: var(--navy);
-      line-height: 1.35;
-      letter-spacing: -0.015em;
-      margin-bottom: 10px;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      transition: color 0.2s ease;
     }
+    /* Featured title ~1.25× the secondary */
+    .blog-card-featured h3 { font-size: 23px; line-height: 1.25; margin-bottom: 14px; }
+    .blog-card:hover h3 { color: var(--teal-hover); }
     .blog-card p {
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--muted);
-      line-height: 1.65;
-      margin-bottom: 16px;
+      line-height: 1.7;
+      margin-bottom: 20px;
     }
     .blog-meta {
       font-size: 12.5px;
@@ -1651,73 +1808,117 @@ import QuoteForm from '@components/QuoteForm.astro';
       text-decoration: none;
     }
     .blog-read-more:hover { color: var(--teal-hover); gap: 9px; }
+    @media (max-width: 760px) {
+      .blog-grid { grid-template-columns: 1fr; }
+      .blog-header { flex-direction: column; align-items: flex-start; margin-bottom: 36px; }
+    }
 
     /* ── FAQ ── */
     .faq-section {
       padding: 100px 24px;
       background: white;
     }
-    .faq-inner { max-width: 820px; margin: 0 auto; }
-    .faq-header { text-align: center; margin-bottom: 56px; }
-    .faq-header .section-sub { margin: 0 auto; }
-    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-inner { max-width: 1180px; margin: 0 auto; }
+    .faq-header { text-align: center; margin-bottom: 30px; }
+    .faq-header .section-title { margin-bottom: 16px; }
+    .faq-header .section-sub { max-width: 600px; margin: 0 auto; }
+    .faq-phone { margin-top: 16px; font-size: 14px; color: var(--muted); }
+    .faq-phone a { color: var(--teal); font-weight: 700; text-decoration: none; transition: color 0.2s; }
+    .faq-phone a:hover { color: var(--teal-hover); }
+    /* Trust pills */
+    .faq-trust {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 10px 12px; margin-bottom: 14px;
+    }
+    .faq-trust-note {
+      text-align: center; font-size: 12.5px; line-height: 1.6;
+      color: var(--muted); opacity: 0.82;
+      max-width: 560px; margin: 0 auto 48px;
+    }
+    .faq-trust-item {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 13px; font-weight: 600; color: var(--navy);
+      padding: 8px 15px; border-radius: 999px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(0,28,71,0.04);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .faq-trust-item svg { width: 14px; height: 14px; color: var(--teal); flex-shrink: 0; }
+    /* Two-column FAQ */
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; align-items: start; }
+    .faq-col { display: flex; flex-direction: column; gap: 16px; }
     .faq-item {
       background: white;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      border: 1px solid rgba(0,28,71,0.07);
       overflow: hidden;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 1px 2px rgba(0,28,71,0.03);
+      transition: border-color 0.22s ease, box-shadow 0.25s ease, transform 0.22s ease, background 0.25s ease;
     }
+    .faq-item:hover { border-color: rgba(25,194,204,0.4); box-shadow: 0 12px 32px -16px rgba(0,28,71,0.22); transform: translateY(-1px); }
     .faq-item.open {
-      border-color: rgba(25,194,204,0.4);
-      box-shadow: 0 4px 20px rgba(25,194,204,0.08);
+      background: #fbfdfe;
+      border-color: rgba(25,194,204,0.42);
+      box-shadow: 0 14px 36px -16px rgba(25,194,204,0.24);
+      transform: none;
     }
     .faq-q {
       width: 100%;
       background: none;
       border: none;
-      padding: 22px 24px;
+      padding: 28px 26px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       cursor: pointer;
       font-family: 'Inter', sans-serif;
-      font-size: 16px;
-      font-weight: 600;
+      font-size: 16.5px;
+      font-weight: 700;
       color: var(--navy);
       text-align: left;
-      transition: color 0.2s;
+      letter-spacing: -0.005em;
+      transition: color 0.2s, padding 0.35s cubic-bezier(0.4,0,0.2,1);
     }
+    .faq-item.open .faq-q { padding-bottom: 18px; }
+    .faq-q-text { line-height: 1.4; }
     .faq-q:hover { color: var(--teal); }
-    .faq-q:focus-visible { outline: 2px solid var(--teal); outline-offset: -3px; border-radius: 8px; }
+    .faq-q:focus-visible { outline: 2px solid var(--teal); outline-offset: -3px; border-radius: 16px; }
     .faq-icon {
-      width: 28px; height: 28px;
+      width: 30px; height: 30px;
       border-radius: 50%;
       background: var(--surface);
       display: flex; align-items: center; justify-content: center;
-      font-size: 18px;
       color: var(--navy);
       flex-shrink: 0;
-      line-height: 1;
-      transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), background 0.2s, color 0.2s;
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1), background 0.2s, color 0.2s;
     }
+    .faq-icon svg { width: 16px; height: 16px; }
+    .faq-item:not(.open) .faq-q:hover .faq-icon { transform: translateY(2px); background: rgba(25,194,204,0.1); color: var(--teal); }
     .faq-item.open .faq-icon {
-      transform: rotate(45deg);
+      transform: rotate(180deg);
       background: rgba(25,194,204,0.12);
       color: var(--teal);
     }
     .faq-answer {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1);
+      transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1);
     }
-    .faq-item.open .faq-answer { max-height: 220px; }
+    .faq-item.open .faq-answer { max-height: 360px; }
     .faq-answer-inner {
-      padding: 0 24px 22px;
-      font-size: 15px;
+      margin: 0 26px;
+      padding: 16px 0 26px;
+      border-top: 1px solid rgba(0,28,71,0.07);
+      font-size: 14.5px;
       color: var(--muted);
       line-height: 1.75;
+      max-width: 60ch;
+    }
+    @media (max-width: 760px) {
+      .faq-grid { grid-template-columns: 1fr; }
+      .faq-col { gap: 12px; }
     }
 
     /* ── FOOTER styles now live in the shared Footer.astro component ── */
@@ -1737,27 +1938,32 @@ import QuoteForm from '@components/QuoteForm.astro';
       align-items: center;
     }
     .ow-content { min-width: 0; }
-    /* Proof points — part of the content block, beneath the CTA */
+    /* Proof points — refined mini-cards beneath the CTA */
     .ow-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 22px 40px;
-      margin-top: 36px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 34px;
     }
-    .ow-stat { display: flex; flex-direction: column; gap: 3px; }
+    .ow-stat {
+      display: flex; flex-direction: column; gap: 4px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 15px 13px;
+      box-shadow: 0 1px 3px rgba(0,28,71,0.04), 0 10px 22px -16px rgba(0,28,71,0.16);
+    }
     .ow-stat-num {
       font-family: 'Montserrat', sans-serif;
-      font-size: 23px; font-weight: 800;
+      font-size: 21px; font-weight: 800;
       color: var(--navy);
-      letter-spacing: -0.02em; line-height: 1.05;
+      letter-spacing: -0.02em; line-height: 1;
     }
     .ow-stat-num em { font-style: normal; color: var(--teal); }
     .ow-stat-label {
       font-family: 'Inter', sans-serif;
-      font-size: 12.5px; font-weight: 500;
-      color: var(--muted); letter-spacing: 0.01em;
+      font-size: 12px; font-weight: 500;
+      color: var(--muted); letter-spacing: 0.01em; line-height: 1.3;
     }
 
     /* Interactive project gallery — active viewer + thumbnail browser */
@@ -1882,7 +2088,6 @@ import QuoteForm from '@components/QuoteForm.astro';
 
     @media (max-width: 1023px) {
       .ow-grid { grid-template-columns: 1fr; gap: 40px; }
-      .ow-stats { gap: 22px 48px; }
     }
     @media (max-width: 560px) {
       .ow-featured { aspect-ratio: 3 / 2; }
@@ -2719,9 +2924,9 @@ import QuoteForm from '@components/QuoteForm.astro';
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <div class="ow-stats">
-          <div class="ow-stat"><span class="ow-stat-num"><em>500+</em></span><span class="ow-stat-label">Projects Completed</span></div>
-          <div class="ow-stat"><span class="ow-stat-num">Licensed</span><span class="ow-stat-label">&amp; Insured</span></div>
-          <div class="ow-stat"><span class="ow-stat-num">Serving</span><span class="ow-stat-label">Greater Sacramento</span></div>
+          <div class="ow-stat"><span class="ow-stat-num"><em>500+</em></span><span class="ow-stat-label">Completed Projects</span></div>
+          <div class="ow-stat"><span class="ow-stat-num">CSLB</span><span class="ow-stat-label">Licensed Contractor</span></div>
+          <div class="ow-stat"><span class="ow-stat-num"><em>24/7</em></span><span class="ow-stat-label">Emergency Service</span></div>
         </div>
       </div>
 
@@ -2786,13 +2991,24 @@ import QuoteForm from '@components/QuoteForm.astro';
     <div class="cs-card js-fade">
       <div class="cs-media">
         <img src="/images/services/repipe.jpg" alt="Whole-home repipe in Roseville, CA — copper and PEX" loading="lazy" />
-        <div class="cs-media-badges">
-          <span class="cs-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h12M3 5v6M15 8v7M15 15h6M18 12v6"/></svg>Whole-Home Repipe</span>
-          <span class="cs-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg>Roseville, CA</span>
+        <span class="cs-spot"><span class="cs-dot" aria-hidden="true"></span>Featured Project</span>
+        <div class="cs-highlights">
+          <span class="cs-hl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3-Day Timeline</span>
+          <span class="cs-hl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h12M3 5v6M15 8v7M15 15h6M18 12v6"/></svg>Whole-Home Repipe</span>
+          <span class="cs-hl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg>Roseville, CA</span>
+          <span class="cs-hl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c0 5.5-7 7.5-6 12.5a6 6 0 0 0 12 0C19 9.5 12 7.5 12 2z"/></svg>Copper + PEX</span>
         </div>
       </div>
       <div class="cs-body">
         <h2>Whole-Home Repipe — Roseville, CA</h2>
+
+        <div class="cs-metrics">
+          <div class="cs-metric"><span class="cs-metric-v">3 Days</span><span class="cs-metric-k">Timeline</span></div>
+          <div class="cs-metric"><span class="cs-metric-v">Copper + PEX</span><span class="cs-metric-k">Materials</span></div>
+          <div class="cs-metric"><span class="cs-metric-v">Whole Home</span><span class="cs-metric-k">Scope</span></div>
+          <div class="cs-metric"><span class="cs-metric-v">Roseville, CA</span><span class="cs-metric-k">Location</span></div>
+        </div>
+
         <div class="cs-rows">
           <div class="cs-row">
             <span class="cs-row-label">Problem</span>
@@ -2803,79 +3019,29 @@ import QuoteForm from '@components/QuoteForm.astro';
             <span class="cs-row-text">Old galvanized lines were replaced with clean, reliable copper and PEX piping for better water pressure and long-term performance.</span>
           </div>
           <div class="cs-row">
-            <span class="cs-row-label">Timeline</span>
-            <span class="cs-row-text"><strong>3 days</strong> — minimal disruption, water restored each evening.</span>
-          </div>
-          <div class="cs-row">
             <span class="cs-row-label copper">Result</span>
             <span class="cs-row-text"><strong>Strong, consistent pressure</strong> at every fixture and decades of dependable, leak-free plumbing.</span>
           </div>
         </div>
-        <a href="#contact" class="btn btn-amber-lg ct-submit">
-          Start Your Project
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- ═══════════════════════════════════════════ PROCESS ═══ -->
-<section class="proc-section">
-  <div class="proc-inner">
-    <div class="proc-header">
-      <div class="section-label js-fade">How It Works</div>
-      <h2 class="section-title js-fade">A simple, transparent process</h2>
-      <p class="section-sub js-fade">From first call to final walkthrough, we keep it clear and on-schedule — no surprises.</p>
-    </div>
-    <div class="proc-steps">
-      <div class="proc-step js-fade">
-        <div class="proc-num"><span class="proc-step-no">1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></div>
-        <h3>Request a Quote</h3>
-        <p>Tell us about your project in under a minute.</p>
-      </div>
-      <div class="proc-step js-fade">
-        <div class="proc-num"><span class="proc-step-no">2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></div>
-        <h3>On-Site Assessment</h3>
-        <p>We inspect the job and confirm the scope.</p>
-      </div>
-      <div class="proc-step js-fade">
-        <div class="proc-num"><span class="proc-step-no">3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-        <h3>Upfront Pricing</h3>
-        <p>Clear, written pricing before we start.</p>
-      </div>
-      <div class="proc-step js-fade">
-        <div class="proc-num"><span class="proc-step-no">4</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-6 6a2 2 0 0 0 2.8 2.8l6-6a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.1-.4-.4-2.1 2.5-2.5z"/></svg></div>
-        <h3>Professional Installation</h3>
-        <p>Clean, code-compliant work done right.</p>
-      </div>
-      <div class="proc-step js-fade">
-        <div class="proc-num"><span class="proc-step-no">5</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-        <h3>Final Walkthrough</h3>
-        <p>We review every detail and back it up.</p>
-      </div>
-    </div>
-  </div>
-</section>
+        <div class="cs-benefits">
+          <p class="cs-benefits-title">What the Homeowner Gained</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Better Water Pressure</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Cleaner Water</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Reduced Leak Risk</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Long-Term Reliability</li>
+          </ul>
+        </div>
 
-<!-- ═══════════════════════════════════════════ STATS ═══ -->
-<section class="stats-section" id="about">
-  <div class="stats-inner">
-    <div class="stat-card">
-      <div class="stat-num"><span class="stat-count" data-count="500">0</span><span class="accent">+</span></div>
-      <div class="stat-label">5-Star Google Reviews</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num"><span class="stat-count" data-count="15">0</span><span class="accent">+</span></div>
-      <div class="stat-label">Years Serving Sacramento</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num"><span class="stat-count" data-count="24">0</span><span class="accent">/7</span></div>
-      <div class="stat-label">Emergency Service Available</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num"><span class="stat-count" data-count="100">0</span><span class="accent">%</span></div>
-      <div class="stat-label">Satisfaction Guaranteed</div>
+        <div class="cs-cta">
+          <p class="cs-cta-q">Considering a Whole-Home Repipe?</p>
+          <a href="#contact" class="btn btn-amber-lg ct-submit">
+            Get Pricing &amp; Recommendations
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -2892,17 +3058,13 @@ import QuoteForm from '@components/QuoteForm.astro';
       <div class="wt-photo">
         <img src="/images/owner-truck.jpeg" alt="Poly Plumbing owner with company service truck in the Sacramento area" loading="lazy" />
       </div>
-      <div class="wt-float-chip">
-        <span class="wt-float-num" data-count="15" data-suffix="+">15+</span>
-        <span class="wt-float-label">Years Serving<br>Sacramento</span>
-      </div>
     </div>
 
     <!-- RIGHT: glass content card -->
     <div class="wt-card">
       <p class="wt-eyebrow wt-reveal">Why Choose Poly Plumbing</p>
       <h2 class="wt-reveal">Why Homeowners Trust Poly Plumbing</h2>
-      <p class="wt-desc wt-reveal">From custom homes and ADUs to repipes, water heaters, and remodels, we deliver quality workmanship backed by honest communication and dependable service.</p>
+      <p class="wt-desc wt-reveal">A locally owned Sacramento plumbing company built on honest, upfront communication and clean, code-compliant workmanship. From everyday repairs to whole-home projects, we deliver reliable, long-term solutions homeowners can count on for years to come.</p>
 
       <!-- Metrics -->
       <div class="wt-metrics">
@@ -2911,26 +3073,43 @@ import QuoteForm from '@components/QuoteForm.astro';
           <div class="wt-metric-label">Projects Completed</div>
         </div>
         <div class="wt-metric wt-reveal">
-          <div class="wt-metric-num" data-count="5" data-suffix="-Star">0-Star</div>
-          <div class="wt-metric-label">Customer Service</div>
+          <div class="wt-metric-num" data-count="5" data-suffix="+">0+</div>
+          <div class="wt-metric-label">Years Experience</div>
+        </div>
+        <div class="wt-metric wt-reveal">
+          <div class="wt-metric-num wt-metric-word">Licensed</div>
+          <div class="wt-metric-label">&amp; Insured</div>
         </div>
         <div class="wt-metric wt-reveal">
           <div class="wt-metric-num" data-count="24" data-suffix="/7">0/7</div>
-          <div class="wt-metric-label">Emergency Availability</div>
-        </div>
-        <div class="wt-metric wt-reveal">
-          <div class="wt-metric-num" data-count="100" data-suffix="%">0%</div>
-          <div class="wt-metric-label">Satisfaction Guarantee</div>
+          <div class="wt-metric-label">Emergency Service</div>
         </div>
       </div>
 
       <!-- Badges -->
       <div class="wt-badges">
-        <div class="wt-badge wt-reveal"><span class="wt-badge-check" aria-hidden="true">✓</span>Licensed &amp; Insured</div>
+        <div class="wt-badge wt-reveal"><span class="wt-badge-check" aria-hidden="true">✓</span>Licensed California C-36 Contractor</div>
+        <div class="wt-badge wt-reveal"><span class="wt-badge-check" aria-hidden="true">✓</span>Fully Insured</div>
+        <div class="wt-badge wt-reveal"><span class="wt-badge-check" aria-hidden="true">✓</span>Tankless Water Heater Experts</div>
+        <div class="wt-badge wt-reveal"><span class="wt-badge-check" aria-hidden="true">✓</span>Whole-Home Repipe Specialists</div>
         <div class="wt-badge wt-reveal"><span class="wt-badge-check" aria-hidden="true">✓</span>New Construction Specialists</div>
-        <div class="wt-badge wt-reveal"><span class="wt-badge-check" aria-hidden="true">✓</span>Remodel Experts</div>
         <div class="wt-badge wt-reveal"><span class="wt-badge-check" aria-hidden="true">✓</span>Locally Owned &amp; Operated</div>
       </div>
+
+      <!-- Compact review snippet -->
+      <figure class="wt-review wt-reveal">
+        <div class="wt-review-head">
+          <span class="wt-review-stars" aria-label="Rated five stars">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </span>
+          <span class="wt-review-tag">Google Review</span>
+        </div>
+        <blockquote class="wt-review-text">“Reasonably priced and everything was done professionally. I would recommend him to everyone!”</blockquote>
+        <figcaption class="wt-review-cite">— Eli D., via Google</figcaption>
+        <a class="wt-review-link" href="https://www.google.com/maps?cid=8478472646546790731" target="_blank" rel="noopener">Read our Google reviews
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </figure>
 
       <div class="wt-cta-wrap wt-reveal">
         <a href="#contact" class="btn btn-amber-lg">Get a Free Quote</a>
@@ -2945,53 +3124,52 @@ import QuoteForm from '@components/QuoteForm.astro';
   <div class="reviews-inner">
     <div class="reviews-header">
       <div class="section-label">Testimonials</div>
-      <h2 class="section-title">Trusted by Homeowners Across Sacramento</h2>
-      <p class="section-sub">Don't just take our word for it. Here's what Sacramento homeowners say about Poly Plumbing.</p>
-      <div class="reviews-badge" role="img" aria-label="Rated 5.0 stars from over 500 Google reviews">
+      <h2 class="section-title">Real Plumbing Reviews From Sacramento-Area Homeowners</h2>
+      <p class="section-sub">Verified Google reviews from homeowners across the Greater Sacramento area — real projects, real results.</p>
+      <div class="reviews-badge" role="img" aria-label={`Rated ${reviewStats.rating.toFixed(1)} stars on Google`}>
         <span class="reviews-badge-g" aria-hidden="true"><span class="gb">G</span><span class="gr">o</span><span class="gy">o</span><span class="gb">g</span><span class="gg">l</span><span class="gr">e</span></span>
         <span class="reviews-badge-stars" aria-hidden="true">★★★★★</span>
-        <span class="reviews-badge-rating">5.0</span>
-        <span class="reviews-badge-count"><strong>500+</strong> reviews</span>
+        <span class="reviews-badge-rating">{reviewStats.rating.toFixed(1)} Rating</span>
       </div>
     </div>
     <div class="reviews-grid">
 
-      <div class="review-card">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">"Had a major slab leak and Poly Plumbing came out the same day. Max and his crew were professional, fast, and their price was very fair. My floors are intact and the leak is gone. Highly recommend!"</p>
-        <div class="review-author">
-          <div class="review-avatar" aria-hidden="true">JR</div>
-          <div>
-            <div class="review-name">Jennifer R.</div>
-            <div class="review-meta"><span class="g-blue">G</span> Google Review · Elk Grove</div>
+      {homeReviews.map((r) => (
+        <div class="review-card">
+          <div class="review-card-top">
+            <span class="review-stars" aria-label={`${r.rating} out of 5 stars`}>★★★★★</span>
+            <span class="review-source">Google</span>
+          </div>
+          <p class="review-text">“{r.excerpt ?? r.text}”</p>
+          {/* Photo strip renders only when this reviewer's REAL job photos are added
+              to reviews.ts `photos`. No generic/stock images — keep matched to the review. */}
+          {r.photos && r.photos.length > 0 && (
+            <div class="review-photos">
+              {r.photos.map((src) => <img src={src} alt={`${r.service} by Poly Plumbing`} loading="lazy" />)}
+            </div>
+          )}
+          <div class="review-foot">
+            <a class="review-readfull" href="/reviews/">Read Full Review
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <div class="review-author">
+              <div class="review-avatar" aria-hidden="true">{initials(r.author)}</div>
+              <div class="review-author-meta">
+                <div class="review-name">{r.author}</div>
+                {(r.service || r.location) && (
+                  <div class="review-tag">{[r.service, r.location].filter(Boolean).join(' • ')}</div>
+                )}
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      ))}
 
-      <div class="review-card">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">"Called at 11pm for a burst pipe emergency. Poly Plumbing was at my door in under an hour. They shut off the water, fixed the pipe, and cleaned up everything. Absolutely saved us."</p>
-        <div class="review-author">
-          <div class="review-avatar" aria-hidden="true">DM</div>
-          <div>
-            <div class="review-name">David M.</div>
-            <div class="review-meta"><span class="g-blue">G</span> Google Review · Folsom</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="review-card">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">"Replaced our old water heater with a tankless unit. The team explained everything clearly, finished ahead of schedule, and the price matched the quote exactly. Will use again."</p>
-        <div class="review-author">
-          <div class="review-avatar" aria-hidden="true">ST</div>
-          <div>
-            <div class="review-name">Sara T.</div>
-            <div class="review-meta"><span class="g-blue">G</span> Google Review · Roseville</div>
-          </div>
-        </div>
-      </div>
-
+    </div>
+    <div class="reviews-all">
+      <a href="/reviews/" class="reviews-all-link">Read all reviews
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
     </div>
   </div>
 </section>
@@ -3004,78 +3182,56 @@ import QuoteForm from '@components/QuoteForm.astro';
   <!-- Section header -->
   <div class="ct-head">
     <p class="ct-eyebrow ct-reveal">Get In Touch</p>
-    <h2 class="ct-reveal">Let's Talk About Your Plumbing Project</h2>
-    <p class="ct-reveal">Whether you need help with a remodel, ADU, repipe, water heater, new construction project, or emergency repair, we're here to help.</p>
+    <h2 class="ct-reveal">Request a Free Plumbing Estimate</h2>
+    <p class="ct-reveal">Tell us about your project and we'll get back to you fast — licensed, insured, and serving the Greater Sacramento area.</p>
   </div>
 
   <div class="contact-inner">
 
-    <!-- LEFT BOTTOM: service area list -->
+    <!-- LEFT: trust-first service panel -->
     <div class="ct-area ct-reveal" id="service-area">
-      <p class="ct-area-title">Serving the Greater Sacramento Area</p>
-      <div class="ct-area-grid">
-        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span><a href="/service-areas/sacramento/" style="color:inherit;text-decoration:none">Sacramento</a></div>
-        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span><a href="/service-areas/roseville/" style="color:inherit;text-decoration:none">Roseville</a></div>
-        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Elk Grove</div>
-        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span><a href="/service-areas/rocklin/" style="color:inherit;text-decoration:none">Rocklin</a></div>
-        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span><a href="/service-areas/folsom/" style="color:inherit;text-decoration:none">Folsom</a></div>
-        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Lincoln</div>
-        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Rancho Cordova</div>
-        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Auburn</div>
-        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Citrus Heights</div>
-        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Granite Bay</div>
-        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Carmichael</div>
-        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Fair Oaks</div>
-        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Davis</div>
-        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Woodland</div>
-        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>West Sacramento</div>
-        <div class="ct-area-city ct-reveal"><span class="ct-area-check" aria-hidden="true">✓</span>Loomis</div>
+      <div class="ct-credential">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+        Licensed California C-36 Contractor
+      </div>
+      <div class="ct-trust-cards">
+        <div class="ct-tcard">
+          <span class="ct-tcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span class="ct-tcard-txt"><span class="ct-tcard-v">Licensed</span><span class="ct-tcard-k">California C-36</span></span>
+        </div>
+        <div class="ct-tcard">
+          <span class="ct-tcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.2 12.3 7 21l5-2.8L17 21l-1.2-8.7"/></svg></span>
+          <span class="ct-tcard-txt"><span class="ct-tcard-v">5+ Years</span><span class="ct-tcard-k">Experience</span></span>
+        </div>
+        <div class="ct-tcard">
+          <span class="ct-tcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <span class="ct-tcard-txt"><span class="ct-tcard-v">Same-Day</span><span class="ct-tcard-k">Service Available</span></span>
+        </div>
+        <div class="ct-tcard">
+          <span class="ct-tcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+          <span class="ct-tcard-txt"><span class="ct-tcard-v">24/7</span><span class="ct-tcard-k">Emergency Response</span></span>
+        </div>
+      </div>
+
+      <div class="ct-area-block">
+        <p class="ct-area-title">Serving the Greater Sacramento Area</p>
+        <div class="ct-area-grid">
+          <div class="ct-area-city"><span class="ct-area-check" aria-hidden="true">✓</span><a href="/service-areas/sacramento/">Sacramento</a></div>
+          <div class="ct-area-city"><span class="ct-area-check" aria-hidden="true">✓</span><a href="/service-areas/roseville/">Roseville</a></div>
+          <div class="ct-area-city"><span class="ct-area-check" aria-hidden="true">✓</span><a href="/service-areas/rocklin/">Rocklin</a></div>
+          <div class="ct-area-city"><span class="ct-area-check" aria-hidden="true">✓</span>Lincoln</div>
+          <div class="ct-area-city"><span class="ct-area-check" aria-hidden="true">✓</span><a href="/service-areas/folsom/">Folsom</a></div>
+          <div class="ct-area-city"><span class="ct-area-check" aria-hidden="true">✓</span>Elk Grove</div>
+          <div class="ct-area-city"><span class="ct-area-check" aria-hidden="true">✓</span>Granite Bay</div>
+          <div class="ct-area-city"><span class="ct-area-check" aria-hidden="true">✓</span>Auburn</div>
+        </div>
+        <p class="ct-area-more">Serving surrounding Greater Sacramento communities</p>
       </div>
     </div>
 
-    <!-- LEFT TOP: map card -->
-    <div class="ct-map-card ct-reveal">
-      <div class="ct-map-head">
-        <div class="ct-map-head-label">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          Same-Day Service Coverage
-        </div>
-        <div class="ct-cov-chips">
-          <span class="ct-cov-chip"><span class="ct-cov-dot" aria-hidden="true"></span>Sacramento</span>
-          <span class="ct-cov-chip"><span class="ct-cov-dot" aria-hidden="true"></span>Roseville</span>
-          <span class="ct-cov-chip"><span class="ct-cov-dot" aria-hidden="true"></span>Rocklin</span>
-          <span class="ct-cov-chip"><span class="ct-cov-dot" aria-hidden="true"></span>Folsom</span>
-          <span class="ct-cov-chip"><span class="ct-cov-dot" aria-hidden="true"></span>Elk Grove</span>
-        </div>
-      </div>
-      <div class="ct-map">
-        <div class="ct-map-pill">
-          <svg width="13" height="16" viewBox="0 0 11 14" fill="none" aria-hidden="true"><path d="M5.5 0C2.46 0 0 2.46 0 5.5c0 4.12 5.5 8.5 5.5 8.5S11 9.62 11 5.5C11 2.46 8.54 0 5.5 0zm0 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z" fill="currentColor"/></svg>
-          <span class="ct-map-pill-txt">1100 Melody Lane Suite 1030<br>Roseville, CA 95678</span>
-        </div>
-        <iframe
-          src="https://maps.google.com/maps?q=1100+Melody+Lane+Suite+1030+Roseville+CA+95678&output=embed&z=15&hl=en"
-          loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
-          title="Poly Plumbing location — 1100 Melody Lane Suite 1030, Roseville CA"></iframe>
-      </div>
-      <div class="ct-map-foot">
-        <div class="ct-map-foot-addr">Roseville, CA · Open in Google Maps</div>
-        <div class="ct-map-actions">
-          <a class="ct-map-btn ct-map-btn-primary" href="https://www.google.com/maps/dir//1100+Melody+Lane+Suite+1030,+Roseville,+CA+95678" target="_blank" rel="noopener noreferrer">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.71 11.29l-9-9a1 1 0 0 0-1.42 0l-9 9a1 1 0 0 0 0 1.42l9 9a1 1 0 0 0 1.42 0l9-9a1 1 0 0 0 0-1.42zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg>
-            Directions
-          </a>
-          <a class="ct-map-btn ct-map-btn-outline" href="https://www.google.com/maps/search/1100+Melody+Lane+Suite+1030,+Roseville,+CA+95678" target="_blank" rel="noopener noreferrer">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
-            View Map
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- RIGHT: glass form -->
+    <!-- RIGHT: glass quote form (the focus) -->
     <div class="ct-form-col ct-reveal">
-      <QuoteForm />
+      <QuoteForm urgentCall />
     </div>
 
   </div>
@@ -3085,16 +3241,16 @@ import QuoteForm from '@components/QuoteForm.astro';
 <section class="blog-section" id="blog">
   <div class="blog-inner">
     <div class="blog-header">
-      <div>
+      <div class="blog-head-text">
         <div class="section-label">Tips &amp; News</div>
-        <h2 class="section-title">Check out our latest articles</h2>
+        <h2 class="section-title">Expert Plumbing Advice for Sacramento Homeowners</h2>
+        <p class="blog-sub">Learn how to protect your home, avoid costly plumbing emergencies, and make informed decisions — from licensed Sacramento plumbing professionals.</p>
       </div>
-      <!-- TODO: point to a real /blog/ index page once it exists -->
-      <a href="#blog" class="btn btn-navy">View All Articles</a>
+      <a href="/blog/" class="btn btn-navy blog-head-btn">View All Articles</a>
     </div>
     <div class="blog-grid">
 
-      <a href="#" class="blog-card">
+      <a href="/blog/tank-vs-tankless-water-heaters/" class="blog-card blog-card-featured">
         <div class="blog-img-wrap">
           <div class="blog-tag">Water Heaters</div>
           <img src="/images/services/tankless.jpeg" alt="Tankless water heater installation" loading="lazy" />
@@ -3109,7 +3265,7 @@ import QuoteForm from '@components/QuoteForm.astro';
         </div>
       </a>
 
-      <a href="#" class="blog-card">
+      <a href="/blog/warning-signs-you-need-a-repipe/" class="blog-card">
         <div class="blog-img-wrap">
           <div class="blog-tag">Repiping</div>
           <img src="/images/services/repipe.jpg" alt="Whole-home repipe with copper and PEX" loading="lazy" />
@@ -3124,21 +3280,6 @@ import QuoteForm from '@components/QuoteForm.astro';
         </div>
       </a>
 
-      <a href="#" class="blog-card">
-        <div class="blog-img-wrap">
-          <div class="blog-tag">Emergency Tips</div>
-          <img src="/images/services/burst-water-pipe.jpg" alt="Burst water pipe" loading="lazy" />
-        </div>
-        <div class="blog-body">
-          <h3>What to Do When a Pipe Bursts: A Step-by-Step Homeowner Guide</h3>
-          <p>Stay calm. Here's exactly what to do in the first 15 minutes to minimize damage before your plumber arrives.</p>
-          <div class="blog-foot">
-            <div class="blog-meta">May 10, 2026 · 5 min read</div>
-            <span class="blog-read-more">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-          </div>
-        </div>
-      </a>
-
     </div>
   </div>
 </section>
@@ -3148,71 +3289,78 @@ import QuoteForm from '@components/QuoteForm.astro';
   <div class="faq-inner">
     <div class="faq-header">
       <div class="section-label">Common Questions</div>
-      <h2 class="section-title">Frequently asked questions</h2>
-      <p class="section-sub">Still have questions? Call us at <a href="tel:+19168499181" style="color:var(--teal);font-weight:700;text-decoration:none;">(916) 849-9181</a> — we're happy to help.</p>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-sub">We believe plumbing should be straightforward. Here are answers to the questions homeowners ask us most often.</p>
+      <p class="faq-phone">Still have questions? <a href="tel:+19168499181">Call (916) 849-9181</a></p>
     </div>
-    <div class="faq-list">
 
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">
-          Are you licensed and insured in California?
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-inner">Yes. Poly Plumbing Inc. is a fully licensed California contractor (CSLB Lic. #1145700) and carries full general liability and workers' compensation insurance. We can provide proof of license and coverage on request.</div>
+    <div class="faq-trust">
+      <span class="faq-trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Licensed California C-36 Contractor</span>
+      <span class="faq-trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Fully Insured</span>
+      <span class="faq-trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>5+ Years Experience</span>
+      <span class="faq-trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Serving Greater Sacramento Area</span>
+    </div>
+    <p class="faq-trust-note">Trusted by homeowners throughout Sacramento, Roseville, Rocklin, Folsom, Lincoln, Elk Grove and surrounding communities.</p>
+
+    <div class="faq-grid">
+      <div class="faq-col">
+        <div class="faq-item open">
+          <button class="faq-q" aria-expanded="true">
+            <span class="faq-q-text">Are you licensed and insured in California?</span>
+            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes. Poly Plumbing is a licensed California C-36 plumbing contractor and fully insured for residential and commercial plumbing work throughout the Greater Sacramento area.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="faq-q-text">Do you offer 24/7 emergency plumbing service?</span>
+            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes. Plumbing emergencies don't wait for business hours, so neither do we — our emergency line is staffed around the clock, every day of the year. A licensed plumber is always on call to respond fast anywhere in the Greater Sacramento area.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="faq-q-text">How quickly can you come out?</span>
+            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">For genuine emergencies, we typically arrive within 60–90 minutes across the Greater Sacramento area. For standard repairs and installations, we offer same-day and next-day appointments so you're never left waiting on a problem.</div>
+          </div>
         </div>
       </div>
-
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">
-          Do you offer 24/7 emergency plumbing service?
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-inner">Absolutely. Plumbing emergencies don't follow a schedule and neither do we. Our emergency line is staffed 24 hours a day, 7 days a week, 365 days a year — including holidays.</div>
+      <div class="faq-col">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="faq-q-text">Do you offer free estimates?</span>
+            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes. We provide free, no-obligation written estimates on all non-emergency work. You'll see the full price upfront and approve it before we begin, so there are never any surprises when the job is done.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="faq-q-text">Do you warranty your work?</span>
+            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Absolutely. Every job is backed by a one-year warranty on our workmanship. If anything we installed or repaired fails within that period, we'll return and make it right at no cost to you.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="faq-q-text">What payment methods do you accept?</span>
+            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">We accept all major credit cards, checks, cash, and Zelle for your convenience. Financing options are also available on larger projects — just ask and we'll walk you through what works best for your budget.</div>
+          </div>
         </div>
       </div>
-
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">
-          How quickly can you come out?
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-inner">For emergencies, we typically arrive within 60–90 minutes. For standard appointments, we offer same-day and next-day scheduling throughout the Sacramento area.</div>
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">
-          Do you offer free estimates?
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-inner">Yes — we provide free, no-obligation written estimates for all non-emergency work. We give you the price upfront so there are never any surprise charges at the end of the job.</div>
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">
-          Do you warranty your work?
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-inner">All of our workmanship is backed by a 1-year labor warranty. If anything we installed or repaired fails within 12 months, we'll come back and fix it at no cost to you.</div>
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">
-          What payment methods do you accept?
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-inner">We accept all major credit cards (Visa, Mastercard, American Express), checks, cash, and Zelle. Financing options are available for larger projects — ask us for details.</div>
-        </div>
-      </div>
-
     </div>
   </div>
 </section>

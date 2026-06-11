@@ -29,8 +29,11 @@ export const site = {
   foundingDate: '2025',
   metro: 'Greater Sacramento Area',
 
-  // TODO (pending real data): aggregateRating/reviewCount, sameAs (GBP/Yelp/Facebook), geo coords.
-  sameAs: [] as string[],
+  // Google Business Profile (CID-based canonical link — stable)
+  googleReviewUrl: 'https://www.google.com/maps?cid=8478472646546790731',
+
+  // TODO (pending real data): aggregateRating/reviewCount, geo coords.
+  sameAs: ['https://www.google.com/maps?cid=8478472646546790731'] as string[],
 
   ogImage: '/images/og-default.jpg', // TODO: add a 1200x630 OG image to public/images/
 } as const;

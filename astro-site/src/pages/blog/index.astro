@@ -2,23 +2,77 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import CtaBand from '@components/CtaBand.astro';
+import { articles } from '@data/blog';
 import { graph, businessNode, breadcrumbNode } from '@lib/schema';
 const path = '/blog/';
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Blog', url: path }];
 const schema = graph([businessNode(), breadcrumbNode(crumbs)]);
-// TODO: convert to an Astro content collection (src/content/blog) with Article schema.
 ---
 <BaseLayout
   title="Plumbing Tips & Resources | Poly Plumbing Inc."
-  description="Plumbing tips and guides for Greater Sacramento homeowners from the licensed pros at Poly Plumbing."
+  description="Expert plumbing tips and guides for Greater Sacramento homeowners — water heaters, repiping, emergencies, and more from the licensed pros at Poly Plumbing."
   path={path} schema={schema}>
+
   <section class="page-hero"><div class="container">
     <Breadcrumbs items={crumbs} />
     <h1>Plumbing Tips &amp; Resources</h1>
+    <p class="page-hero__sub">Expert advice for Sacramento-area homeowners — straight from our licensed plumbers.</p>
   </div></section>
+
   <section class="section"><div class="container">
-    <!-- TODO: blog posts (Tank vs Tankless, Signs You Need a Repipe, What to Do When a Pipe Bursts). -->
-    <p class="lead">Articles coming soon.</p>
+    <div class="bl-grid">
+      {articles.map((a) => (
+        <a href={`/blog/${a.slug}/`} class="bl-card">
+          <div class="bl-img">
+            <span class="bl-tag">{a.category}</span>
+            <img src={a.image} alt={a.imageAlt} loading="lazy" />
+          </div>
+          <div class="bl-body">
+            <h2>{a.title}</h2>
+            <p>{a.excerpt}</p>
+            <div class="bl-foot">
+              <span class="bl-meta">{a.date} · {a.readTime}</span>
+              <span class="bl-read">Read Article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
   </div></section>
-  <CtaBand />
+
+  <CtaBand heading="Need help with your plumbing?" text="Talk to a licensed Poly Plumbing pro — free estimates and 24/7 emergency service across the Greater Sacramento area." />
 </BaseLayout>
+
+<style>
+  .bl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+  .bl-card {
+    display: flex; flex-direction: column;
+    border-radius: 18px; overflow: hidden;
+    border: 1px solid var(--border); background: #fff;
+    box-shadow: 0 1px 3px rgba(0,28,71,.04), 0 18px 40px -24px rgba(0,28,71,.2);
+    text-decoration: none; color: inherit;
+    transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s ease, border-color .24s;
+  }
+  .bl-card:hover { transform: translateY(-6px); border-color: rgba(25,194,204,.22); box-shadow: 0 32px 60px -26px rgba(0,28,71,.28); }
+  .bl-img { position: relative; overflow: hidden; aspect-ratio: 3 / 2; }
+  .bl-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.22,1,.36,1); }
+  .bl-card:hover .bl-img img { transform: scale(1.03); }
+  .bl-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,28,71,.42) 0%, transparent 52%); }
+  .bl-tag {
+    position: absolute; top: 16px; left: 16px; z-index: 2;
+    font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--teal); background: rgba(7,22,48,.62);
+    border: 1px solid rgba(25,194,204,.32); padding: 5px 11px; border-radius: 7px;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .bl-body { display: flex; flex-direction: column; flex: 1 1 auto; padding: 26px 26px 24px; }
+  .bl-body h2 { font-family: 'Montserrat', sans-serif; font-size: 19px; font-weight: 800; color: var(--navy); line-height: 1.32; letter-spacing: -.02em; margin-bottom: 12px; transition: color .2s ease; }
+  .bl-card:hover .bl-body h2 { color: var(--teal-hover); }
+  .bl-body p { font-size: 14.5px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+  .bl-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; }
+  .bl-meta { font-size: 12.5px; color: var(--muted); }
+  .bl-read { display: inline-flex; align-items: center; gap: 5px; color: var(--teal); font-weight: 700; font-size: 14px; transition: color .2s, gap .18s; }
+  .bl-card:hover .bl-read { color: var(--teal-hover); gap: 9px; }
+  @media (max-width: 920px) { .bl-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .bl-grid { grid-template-columns: 1fr; } }
+</style>

@@ -3,6 +3,8 @@ import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
 import QuoteForm from '@components/QuoteForm.astro';
 import { reviews, reviewStats } from '@data/reviews';
+import { areaCities, popularServiceLinks } from '@data/localLinks';
+import { site } from '@data/site';
 
 const homeReviews = reviews.slice(0, 3);
 const initials = (name: string) =>
@@ -35,9 +37,9 @@ const initials = (name: string) =>
   <meta name="twitter:image" content="https://polyplumbing.com/images/og-default.jpg" />
 
   <!-- ═══ Local Business / Plumber structured data (confirmed data only) ═══ -->
-  <!-- TODO (still unconfirmed — omitted on purpose): aggregateRating/reviewCount
-       (need real Google review data), sameAs (GBP/Yelp/Facebook URLs), geo coordinates,
-       priceRange. -->
+  <!-- aggregateRating + sameAs reflect REAL Google reviews (see reviews.ts /
+       site.googleReviewUrl). Update aggregateRating if the review set changes.
+       Still TODO: geo coordinates, priceRange, more sameAs (Yelp/Facebook). -->
   <script type="application/ld+json" is:inline>
   {
     "@context": "https://schema.org",
@@ -89,7 +91,15 @@ const initials = (name: string) =>
         "opens": "07:00",
         "closes": "19:00"
       }
-    ]
+    ],
+    "sameAs": ["https://www.google.com/maps?cid=8478472646546790731"],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5.0",
+      "reviewCount": "3",
+      "bestRating": "5",
+      "worstRating": "1"
+    }
   }
   </script>
 
@@ -104,7 +114,12 @@ const initials = (name: string) =>
       { "@type": "Question", "name": "How quickly can you come out?", "acceptedAnswer": { "@type": "Answer", "text": "For genuine emergencies, we typically arrive within 60–90 minutes across the Greater Sacramento area. For standard repairs and installations, we offer same-day and next-day appointments so you're never left waiting on a problem." } },
       { "@type": "Question", "name": "Do you offer free estimates?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. We provide free, no-obligation written estimates on all non-emergency work. You'll see the full price upfront and approve it before we begin, so there are never any surprises when the job is done." } },
       { "@type": "Question", "name": "Do you warranty your work?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. Every job is backed by a one-year warranty on our workmanship. If anything we installed or repaired fails within that period, we'll return and make it right at no cost to you." } },
-      { "@type": "Question", "name": "What payment methods do you accept?", "acceptedAnswer": { "@type": "Answer", "text": "We accept all major credit cards, checks, cash, and Zelle for your convenience. Financing options are also available on larger projects — just ask and we'll walk you through what works best for your budget." } }
+      { "@type": "Question", "name": "What payment methods do you accept?", "acceptedAnswer": { "@type": "Answer", "text": "We accept all major credit cards, checks, cash, and Zelle for your convenience. Financing options are also available on larger projects — just ask and we'll walk you through what works best for your budget." } },
+      { "@type": "Question", "name": "Do you service both Sacramento and Roseville?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Poly Plumbing is based in Roseville and serves the entire Greater Sacramento area — including Sacramento, Roseville, Rocklin, Folsom, and the surrounding communities. You get the same licensed, insured service and fast response in every city we cover." } },
+      { "@type": "Question", "name": "Do you install tankless water heaters?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely — tankless installations and tank-to-tankless conversions are one of our specialties. We properly size and install efficient on-demand systems from leading brands for homes throughout the Greater Sacramento area." } },
+      { "@type": "Question", "name": "Do you handle whole-home repipes?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. We perform complete whole-home repipes in durable copper or PEX, replacing aging or failing pipes with minimal disruption to your home. It's one of the projects Sacramento-area homeowners call us for most." } },
+      { "@type": "Question", "name": "Can you help with plumbing for remodels and new construction?", "acceptedAnswer": { "@type": "Answer", "text": "Definitely. We handle rough-in and finish plumbing for kitchen and bathroom remodels, room additions, ADUs, and ground-up new construction across the Greater Sacramento area — all code-compliant and inspection-ready." } },
+      { "@type": "Question", "name": "What should I do if I have a plumbing emergency?", "acceptedAnswer": { "@type": "Answer", "text": "First, shut off your main water valve if water is actively flowing, then call us at (916) 849-9181. Our emergency line is staffed 24/7, and we typically reach homes across the Greater Sacramento area within 60–90 minutes." } }
     ]
   }
   </script>
@@ -134,7 +149,7 @@ const initials = (name: string) =>
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
 
     body {
       font-family: 'Inter', sans-serif;
@@ -143,6 +158,9 @@ const initials = (name: string) =>
       color: var(--text);
       background: #fff;
       -webkit-font-smoothing: antialiased;
+      /* Clip decorative glow/schematic bleed (e.g. at ~1024px) without
+         creating a scroll container — keeps the sticky header working. */
+      overflow-x: clip;
     }
 
     h1, h2, h3, h4, h5, h6 {
@@ -985,6 +1003,26 @@ const initials = (name: string) =>
     .reviews-badge-g .gy { color: #FBBC05; } .reviews-badge-g .gg { color: #34A853; }
     .reviews-badge-stars { color: #F6B53C; font-size: 14px; letter-spacing: 1px; }
     .reviews-badge-rating { font-weight: 800; color: var(--navy); font-size: 15px; }
+    .reviews-verified {
+      display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 6px;
+      margin-top: 16px; font-size: 13px; font-weight: 600; color: var(--muted);
+    }
+    .reviews-verified svg { width: 15px; height: 15px; color: var(--teal); flex-shrink: 0; }
+    .reviews-dot { opacity: 0.5; }
+    .reviews-growing { color: var(--teal); font-weight: 700; }
+    .reviews-cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+    .reviews-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-weight: 700; font-size: 14px; padding: 12px 22px; border-radius: 11px;
+      text-decoration: none; transition: transform 0.2s, box-shadow 0.2s, background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .reviews-cta svg { width: 16px; height: 16px; }
+    .reviews-cta--primary { background: var(--navy); color: #fff; box-shadow: 0 10px 24px -10px rgba(0,28,71,0.45); }
+    .reviews-cta--primary:hover { background: #002a63; transform: translateY(-2px); box-shadow: 0 16px 32px -10px rgba(0,28,71,0.5); }
+    .reviews-cta--ghost { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+    .reviews-cta--ghost:hover { border-color: rgba(25,194,204,0.5); color: var(--teal-hover); transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(0,28,71,0.22); }
+    .reviews-cta:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+    @media (max-width: 480px) { .reviews-cta { width: 100%; justify-content: center; } }
     .reviews-badge-count { font-size: 12.5px; color: var(--muted); border-left: 1px solid var(--border); padding-left: 12px; }
 
     /* ── TRUST BADGE STRIP ── */
@@ -1055,33 +1093,37 @@ const initials = (name: string) =>
     /* ── EMERGENCY FLOATING CTA ── */
     .em-cta {
       position: fixed; right: 20px; bottom: 20px; z-index: 95;
-      display: flex; align-items: center; gap: 12px;
-      background: linear-gradient(135deg, #C8341B, #A81F12); color: #fff;
-      border-radius: 14px; padding: 12px 16px; text-decoration: none;
-      box-shadow: 0 14px 40px rgba(168,31,18,0.45);
-      transition: transform 0.2s, box-shadow 0.2s, opacity 0.3s;
+      display: flex; align-items: center; gap: 11px;
+      background: linear-gradient(135deg, #002a63 0%, #001C47 100%); color: #fff;
+      border: 1px solid rgba(25,194,204,0.32);
+      border-radius: 14px; padding: 10px 15px; text-decoration: none;
+      box-shadow: 0 14px 38px -12px rgba(0,28,71,0.55), inset 0 1px 0 rgba(255,255,255,0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.35s ease, border-color 0.2s ease;
     }
-    .em-cta:hover { transform: translateY(-3px); box-shadow: 0 18px 52px rgba(168,31,18,0.55); }
+    .em-cta:hover { transform: translateY(-3px); border-color: rgba(25,194,204,0.6); box-shadow: 0 20px 46px -12px rgba(0,28,71,0.62); }
+    .em-cta:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
     .em-cta.em-hidden { opacity: 0; pointer-events: none; transform: translateY(20px); }
-    .em-cta-ico { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
-      background: rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center;
-      animation: emPulse 2.2s ease-in-out infinite; }
-    .em-cta-ico svg { width: 20px; height: 20px; }
-    @keyframes emPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.45); } 70% { box-shadow: 0 0 0 12px rgba(255,255,255,0); } }
-    .em-cta-top { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.9; line-height: 1.1; }
-    .em-cta-num { font-size: 15px; font-weight: 800; line-height: 1.25; }
-    .em-cta-sub { font-size: 10.5px; opacity: 0.8; line-height: 1.1; }
+    .em-cta-ico { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+      background: var(--teal); color: #001C47; display: flex; align-items: center; justify-content: center;
+      animation: emPulse 2.6s ease-in-out infinite; }
+    .em-cta-ico svg { width: 18px; height: 18px; }
+    @keyframes emPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(25,194,204,0.4); } 70% { box-shadow: 0 0 0 10px rgba(25,194,204,0); } }
+    .em-cta-body { display: flex; flex-direction: column; }
+    .em-cta-top { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal); line-height: 1.15; }
+    .em-cta-num { font-size: 14.5px; font-weight: 800; line-height: 1.3; }
+    .em-cta-sub { font-size: 10px; opacity: 0.72; line-height: 1.15; }
     .em-close {
       position: absolute; top: -8px; right: -8px; width: 22px; height: 22px; border-radius: 50%;
-      background: #fff; color: #A81F12; border: none; cursor: pointer;
+      background: #fff; color: #001C47; border: none; cursor: pointer;
       font-size: 14px; line-height: 1; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+      box-shadow: 0 2px 8px rgba(0,28,71,0.3);
+      transition: color 0.2s ease, transform 0.2s ease;
     }
+    .em-close:hover { color: var(--teal-hover); transform: scale(1.08); }
     @media (max-width: 600px) {
-      .em-cta { left: 12px; right: 12px; bottom: 12px; justify-content: center; padding: 11px 14px; }
-      .em-cta-sub { display: none; }
+      .em-cta { left: 12px; right: 12px; bottom: 12px; justify-content: center; padding: 10px 14px; }
     }
-    @media (prefers-reduced-motion: reduce) { .em-cta-ico { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .em-cta-ico { animation: none; } .em-cta:hover { transform: none; } }
 
     /* Responsive: comparison + process */
     @media (max-width: 760px) {
@@ -1921,6 +1963,144 @@ const initials = (name: string) =>
       .faq-col { gap: 12px; }
     }
 
+    /* ── PROJECT CONVERSION CTA ── */
+    .pcta-section { padding: 34px 24px; }
+    .pcta-inner {
+      position: relative; overflow: hidden;
+      max-width: 1000px; margin: 0 auto;
+      background: linear-gradient(135deg, #002a63 0%, #001C47 70%);
+      border: 1px solid rgba(25,194,204,0.2); border-radius: 22px;
+      padding: 46px 40px; text-align: center;
+      box-shadow: 0 30px 60px -30px rgba(0,28,71,0.5);
+    }
+    .pcta-inner::before {
+      content: ''; position: absolute; top: -32%; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 320px; background: radial-gradient(ellipse, rgba(25,194,204,0.16), transparent 70%);
+      pointer-events: none;
+    }
+    .pcta-title { position: relative; font-family: 'Montserrat', sans-serif; font-size: clamp(22px, 3.2vw, 30px); font-weight: 800; color: #fff; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 14px; }
+    .pcta-text { position: relative; max-width: 620px; margin: 0 auto 26px; font-size: 15px; color: rgba(255,255,255,0.74); line-height: 1.7; }
+    .pcta-actions { position: relative; display: flex; flex-wrap: wrap; gap: 13px; justify-content: center; }
+    .pcta-btn { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; padding: 14px 26px; border-radius: 12px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s, background 0.2s, border-color 0.2s; }
+    .pcta-btn svg { width: 18px; height: 18px; transition: transform 0.2s; }
+    .pcta-btn--primary { background: var(--teal); color: #001C47; box-shadow: 0 12px 28px -10px rgba(25,194,204,0.5); }
+    .pcta-btn--primary:hover { transform: translateY(-2px); box-shadow: 0 18px 36px -10px rgba(25,194,204,0.6); }
+    .pcta-btn--primary:hover svg { transform: translateX(3px); }
+    .pcta-btn--ghost { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+    .pcta-btn--ghost:hover { background: rgba(255,255,255,0.12); border-color: rgba(25,194,204,0.5); transform: translateY(-2px); }
+    .pcta-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+    @media (max-width: 560px) { .pcta-inner { padding: 34px 22px; } .pcta-btn { width: 100%; justify-content: center; } }
+
+    /* ── SERVICE AREA ── */
+    .sa-section { padding: 100px 24px; background: linear-gradient(180deg, #fff 0%, var(--surface) 100%); }
+    .sa-inner { max-width: 1180px; margin: 0 auto; }
+    .sa-head { text-align: center; max-width: 720px; margin: 0 auto 44px; }
+    .sa-head .section-title { margin: 14px 0 16px; }
+    .sa-sub { font-size: 15.5px; color: var(--muted); line-height: 1.7; }
+    .sa-panel {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(circle at 1px 1px, rgba(0,28,71,0.05) 1px, transparent 0) 0 0 / 26px 26px,
+        #fff;
+      border: 1px solid var(--border); border-radius: 24px; padding: 34px;
+      box-shadow: 0 1px 2px rgba(0,28,71,0.04), 0 30px 60px -34px rgba(0,28,71,0.22);
+    }
+    .sa-panel::before {
+      content: ''; position: absolute; top: -22%; right: -8%; width: 460px; height: 460px;
+      background: radial-gradient(circle, rgba(25,194,204,0.12), transparent 65%); pointer-events: none;
+    }
+    .sa-grid {
+      position: relative; display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px; margin-bottom: 30px;
+    }
+    .sa-city {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 16px; border-radius: 13px;
+      background: #fff; border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(0,28,71,0.03);
+      text-decoration: none; color: var(--navy);
+    }
+    .sa-pin {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(25,194,204,0.1); color: var(--teal);
+      transition: background 0.2s, color 0.2s;
+    }
+    .sa-pin svg { width: 18px; height: 18px; }
+    .sa-city-name { flex: 1; font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+    .sa-city-go { color: var(--teal); opacity: 0; transform: translateX(-4px); transition: opacity 0.2s, transform 0.2s; }
+    .sa-city-go svg { width: 17px; height: 17px; display: block; }
+    .sa-city--link { transition: border-color 0.2s, box-shadow 0.22s, transform 0.2s; }
+    .sa-city--link:hover { border-color: rgba(25,194,204,0.45); box-shadow: 0 12px 28px -14px rgba(0,28,71,0.22); transform: translateY(-2px); }
+    .sa-city--link:hover .sa-city-go { opacity: 1; transform: translateX(0); }
+    .sa-city--link:hover .sa-pin { background: var(--teal); color: #fff; }
+    .sa-city--link:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+    .sa-badge {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--teal); background: rgba(25,194,204,0.1);
+      padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .sa-cta-row { display: flex; justify-content: center; }
+    .sa-cta {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: var(--navy); color: #fff; font-weight: 700; font-size: 15px;
+      padding: 14px 26px; border-radius: 12px; text-decoration: none;
+      box-shadow: 0 12px 28px -12px rgba(0,28,71,0.5);
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .sa-cta svg { width: 18px; height: 18px; transition: transform 0.2s; }
+    .sa-cta:hover { background: #002a63; transform: translateY(-2px); box-shadow: 0 18px 36px -12px rgba(0,28,71,0.55); }
+    .sa-cta:hover svg { transform: translateX(3px); }
+    .sa-cta:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+    @media (max-width: 560px) {
+      .sa-section { padding: 72px 18px; }
+      .sa-panel { padding: 22px 16px; border-radius: 20px; }
+      .sa-grid { gap: 10px; }
+      .sa-cta { width: 100%; justify-content: center; }
+    }
+
+    /* ── POPULAR SERVICES BY AREA ── */
+    .psa-section { padding: 96px 24px; background: linear-gradient(180deg, var(--surface) 0%, #fff 100%); }
+    .psa-inner { max-width: 1180px; margin: 0 auto; }
+    .psa-head { text-align: center; max-width: 720px; margin: 0 auto 40px; }
+    .psa-head .section-title { margin: 14px 0 16px; }
+    .psa-sub { font-size: 15.5px; color: var(--muted); line-height: 1.7; }
+    .psa-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .psa-card {
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; gap: 13px;
+      padding: 16px 18px; border-radius: 14px;
+      background: #fff; border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(0,28,71,0.03);
+      text-decoration: none; color: var(--navy);
+      transition: border-color 0.2s, box-shadow 0.22s, transform 0.2s;
+    }
+    .psa-card::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: var(--teal); transform: scaleY(0); transform-origin: top; transition: transform 0.26s ease;
+    }
+    .psa-card:hover { border-color: rgba(25,194,204,0.4); box-shadow: 0 14px 30px -16px rgba(0,28,71,0.24); transform: translateY(-2px); }
+    .psa-card:hover::before { transform: scaleY(1); }
+    .psa-ico {
+      width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(25,194,204,0.1); color: var(--teal);
+      transition: background 0.2s, color 0.2s;
+    }
+    .psa-ico svg { width: 17px; height: 17px; }
+    .psa-card:hover .psa-ico { background: var(--teal); color: #fff; }
+    .psa-label { flex: 1; font-size: 14px; font-weight: 600; line-height: 1.35; letter-spacing: -0.005em; }
+    .psa-go { color: var(--muted); flex-shrink: 0; transition: color 0.2s, transform 0.2s; }
+    .psa-go svg { width: 16px; height: 16px; display: block; }
+    .psa-card:hover .psa-go { color: var(--teal); transform: translateX(3px); }
+    .psa-card:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+    @media (max-width: 880px) { .psa-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) {
+      .psa-section { padding: 72px 18px; }
+      .psa-grid { grid-template-columns: 1fr; gap: 11px; }
+    }
+
     /* ── FOOTER styles now live in the shared Footer.astro component ── */
 
     /* ── OUR WORK ── */
@@ -2084,6 +2264,24 @@ const initials = (name: string) =>
     .ow-card-desc {
       font-family: 'Inter', sans-serif;
       font-size: 12.5px; color: rgba(255,255,255,0.68); line-height: 1.4;
+    }
+    .ow-caption {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 17px; border-radius: 12px;
+      background: #fff; border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(0,28,71,0.03);
+    }
+    .ow-cap-summary { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+    .ow-cap-cta {
+      flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px;
+      color: var(--teal); font-weight: 700; font-size: 13.5px; text-decoration: none;
+      white-space: nowrap; transition: color 0.2s, gap 0.2s;
+    }
+    .ow-cap-cta svg { width: 15px; height: 15px; }
+    .ow-cap-cta:hover { color: var(--teal-hover); gap: 9px; }
+    .ow-cap-cta:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
+    @media (max-width: 560px) {
+      .ow-caption { flex-direction: column; align-items: flex-start; gap: 9px; }
     }
 
     @media (max-width: 1023px) {
@@ -2935,7 +3133,7 @@ const initials = (name: string) =>
 
         <!-- Active project viewer -->
         <div class="ow-featured">
-          <img id="ow-feat-img" src="/images/work/IMG_2275.jpeg" alt="Dual Tankless Install — Water Heater Installation" loading="lazy" draggable="false">
+          <img id="ow-feat-img" src="/images/work/IMG_2275.jpeg" alt="Dual tankless water heater installation in Folsom, CA" loading="lazy" draggable="false">
           <div class="ow-card-base" aria-hidden="true"></div>
           <div class="ow-featured-info">
             <p class="ow-card-service" id="ow-feat-service">Water Heater Installation</p>
@@ -2944,34 +3142,49 @@ const initials = (name: string) =>
           </div>
         </div>
 
+        <!-- Project summary + CTA (updates with the selected project) -->
+        <div class="ow-caption">
+          <p class="ow-cap-summary" id="ow-feat-summary">Removed an aging tank water heater and installed dual tankless units for endless hot water and better efficiency.</p>
+          <a class="ow-cap-cta" href="/projects/">See Similar Work
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+
         <!-- Browse all projects -->
         <div class="ow-thumbs" aria-label="Browse projects">
           <button type="button" class="ow-thumb is-active" aria-pressed="true" aria-label="Dual Tankless Install — Folsom, CA"
-            data-src="/images/work/IMG_2275.jpeg" data-alt="Dual Tankless Install — Water Heater Installation" data-service="Water Heater Installation" data-title="Dual Tankless Install" data-loc="Folsom, CA">
+            data-src="/images/work/IMG_2275.jpeg" data-alt="Dual tankless water heater installation in Folsom, CA" data-service="Water Heater Installation" data-title="Dual Tankless Install" data-loc="Folsom, CA"
+            data-summary="Removed an aging tank water heater and installed dual tankless units for endless hot water and better efficiency.">
             <img src="/images/work/IMG_2275.jpeg" alt="" loading="lazy" draggable="false">
           </button>
           <button type="button" class="ow-thumb" aria-pressed="false" aria-label="Bathroom Remodel — Sacramento, CA"
-            data-src="/images/work/IMG_0016.jpeg" data-alt="Bathroom Remodel — Fixture Installation" data-service="Fixture Installation" data-title="Bathroom Remodel" data-loc="Sacramento, CA">
+            data-src="/images/work/IMG_0016.jpeg" data-alt="Bathroom remodel plumbing and fixture installation in Sacramento, CA" data-service="Fixture Installation" data-title="Bathroom Remodel" data-loc="Sacramento, CA"
+            data-summary="Rough-in and finish plumbing for a full bathroom remodel, with clean, code-compliant supply and drain work.">
             <img src="/images/work/IMG_0016.jpeg" alt="" loading="lazy" draggable="false">
           </button>
           <button type="button" class="ow-thumb" aria-pressed="false" aria-label="Whole Home Repipe — Elk Grove, CA"
-            data-src="/images/work/IMG_2241.jpeg" data-alt="Whole Home Repipe — PEX Repiping" data-service="PEX Repiping" data-title="Whole Home Repipe" data-loc="Elk Grove, CA">
+            data-src="/images/work/IMG_2241.jpeg" data-alt="Whole-home PEX repipe in Elk Grove, CA" data-service="PEX Repiping" data-title="Whole Home Repipe" data-loc="Elk Grove, CA"
+            data-summary="Replaced failing supply lines throughout the home with a durable PEX repipe and minimal wall disruption.">
             <img src="/images/work/IMG_2241.jpeg" alt="" loading="lazy" draggable="false">
           </button>
           <button type="button" class="ow-thumb" aria-pressed="false" aria-label="New Construction — Rocklin, CA"
-            data-src="/images/work/IMG_4520.jpeg" data-alt="New Construction — Rough-In Plumbing" data-service="Rough-In Plumbing" data-title="New Construction" data-loc="Rocklin, CA">
+            data-src="/images/work/IMG_4520.jpeg" data-alt="New construction rough-in plumbing in Rocklin, CA" data-service="Rough-In Plumbing" data-title="New Construction" data-loc="Rocklin, CA"
+            data-summary="Complete ground-up rough-in plumbing for a new build, inspected and ready for the next phase of construction.">
             <img src="/images/work/IMG_4520.jpeg" alt="" loading="lazy" draggable="false">
           </button>
           <button type="button" class="ow-thumb" aria-pressed="false" aria-label="Shower Valve Install — Elk Grove, CA"
-            data-src="/images/work/IMG_4605.jpeg" data-alt="Shower Valve Install — Valve Installation" data-service="Valve Installation" data-title="Shower Valve Install" data-loc="Elk Grove, CA">
+            data-src="/images/work/IMG_4605.jpeg" data-alt="Shower valve installation in Elk Grove, CA" data-service="Valve Installation" data-title="Shower Valve Install" data-loc="Elk Grove, CA"
+            data-summary="Installed a pressure-balanced shower valve with a clean, leak-free connection and a tidy finish.">
             <img src="/images/work/IMG_4605.jpeg" alt="" loading="lazy" draggable="false">
           </button>
           <button type="button" class="ow-thumb" aria-pressed="false" aria-label="Sewer Line Replacement — Sacramento, CA"
-            data-src="/images/work/IMG_4645.jpeg" data-alt="Underground Sewer Line — Underground Plumbing" data-service="Underground Plumbing" data-title="Sewer Line Replacement" data-loc="Sacramento, CA">
+            data-src="/images/work/IMG_4645.jpeg" data-alt="Sewer line replacement in Sacramento, CA" data-service="Underground Plumbing" data-title="Sewer Line Replacement" data-loc="Sacramento, CA"
+            data-summary="Excavated and replaced a failed sewer line, restoring reliable drainage and protecting the property.">
             <img src="/images/work/IMG_4645.jpeg" alt="" loading="lazy" draggable="false">
           </button>
           <button type="button" class="ow-thumb" aria-pressed="false" aria-label="Water Service Install — Rancho Cordova, CA"
-            data-src="/images/work/IMG_4883.jpeg" data-alt="Water Service Install — Copper Pipe Installation" data-service="Water Service" data-title="Water Service Install" data-loc="Rancho Cordova, CA">
+            data-src="/images/work/IMG_4883.jpeg" data-alt="Copper water service line installation in Rancho Cordova, CA" data-service="Water Service" data-title="Water Service Install" data-loc="Rancho Cordova, CA"
+            data-summary="Installed a new copper water service line from the meter to the home for steady, reliable water pressure.">
             <img src="/images/work/IMG_4883.jpeg" alt="" loading="lazy" draggable="false">
           </button>
         </div>
@@ -3042,6 +3255,20 @@ const initials = (name: string) =>
           </a>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ PROJECT CONVERSION CTA ═══ -->
+<section class="pcta-section sv2-fade-up" aria-labelledby="pcta-heading">
+  <div class="pcta-inner">
+    <h2 class="pcta-title" id="pcta-heading">Have a Plumbing Project Like This?</h2>
+    <p class="pcta-text">From tankless water heater installs and whole-home repipes to bathroom remodel plumbing and emergency repairs, Poly Plumbing delivers clean, code-compliant work across the Greater Sacramento area.</p>
+    <div class="pcta-actions">
+      <a href="/contact/" class="pcta-btn pcta-btn--primary">Get a Free Estimate
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="/services/" class="pcta-btn pcta-btn--ghost">View Our Services</a>
     </div>
   </div>
 </section>
@@ -3131,6 +3358,22 @@ const initials = (name: string) =>
         <span class="reviews-badge-stars" aria-hidden="true">★★★★★</span>
         <span class="reviews-badge-rating">{reviewStats.rating.toFixed(1)} Rating</span>
       </div>
+      <p class="reviews-verified">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+        Based on verified customer reviews
+        <span class="reviews-dot" aria-hidden="true">•</span>
+        <span class="reviews-growing">Growing review count</span>
+      </p>
+      <div class="reviews-cta-row">
+        <a href={site.googleReviewUrl} class="reviews-cta reviews-cta--primary" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17.3l-5.4 3 1-6-4.4-4.2 6-.9L12 3l2.8 6.2 6 .9-4.4 4.2 1 6z"/></svg>
+          Read Our Google Reviews
+        </a>
+        <a href={site.googleReviewUrl} class="reviews-cta reviews-cta--ghost" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+          Leave a Review
+        </a>
+      </div>
     </div>
     <div class="reviews-grid">
 
@@ -3174,7 +3417,42 @@ const initials = (name: string) =>
   </div>
 </section>
 
-<!-- ═══════════════════════════ CONTACT + SERVICE AREA ═══ -->
+<!-- ═══════════════════════════════════ SERVICE AREA ═══ -->
+<section class="sa-section sv2-fade-up" id="service-area" aria-labelledby="sa-heading">
+  <div class="sa-inner">
+    <div class="sa-head">
+      <p class="section-label">Service Area</p>
+      <h2 class="section-title" id="sa-heading">Serving the Greater Sacramento Area</h2>
+      <p class="sa-sub">Poly Plumbing provides licensed residential and commercial plumbing services across Sacramento, Roseville, Rocklin, Lincoln, Folsom, Granite Bay, Elk Grove, Auburn, and nearby communities.</p>
+    </div>
+    <div class="sa-panel">
+      <div class="sa-grid">
+        {areaCities.map((c) => (
+          c.href ? (
+            <a href={c.href} class="sa-city sa-city--link">
+              <span class="sa-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span>
+              <span class="sa-city-name">{c.name}</span>
+              <span class="sa-city-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          ) : (
+            <div class="sa-city sa-city--static">
+              <span class="sa-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span>
+              <span class="sa-city-name">{c.name}</span>
+              <span class="sa-badge">Serving Area</span>
+            </div>
+          )
+        ))}
+      </div>
+      <div class="sa-cta-row">
+        <a href="/contact/" class="sa-cta">Request Service in Your Area
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ CONTACT ═══ -->
 <section class="contact-section" id="contact">
   <div class="ct-bg-glow ct-bg-glow-1" aria-hidden="true"></div>
   <div class="ct-bg-glow ct-bg-glow-2" aria-hidden="true"></div>
@@ -3189,7 +3467,7 @@ const initials = (name: string) =>
   <div class="contact-inner">
 
     <!-- LEFT: trust-first service panel -->
-    <div class="ct-area ct-reveal" id="service-area">
+    <div class="ct-area ct-reveal">
       <div class="ct-credential">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
         Licensed California C-36 Contractor
@@ -3214,18 +3492,8 @@ const initials = (name: string) =>
       </div>
 
       <div class="ct-area-block">
-        <p class="ct-area-title">Serving the Greater Sacramento Area</p>
-        <div class="ct-area-grid">
-          <div class="ct-area-city"><span class="ct-area-check" aria-hidden="true">✓</span><a href="/service-areas/sacramento/">Sacramento</a></div>
-          <div class="ct-area-city"><span class="ct-area-check" aria-hidden="true">✓</span><a href="/service-areas/roseville/">Roseville</a></div>
-          <div class="ct-area-city"><span class="ct-area-check" aria-hidden="true">✓</span><a href="/service-areas/rocklin/">Rocklin</a></div>
-          <div class="ct-area-city"><span class="ct-area-check" aria-hidden="true">✓</span>Lincoln</div>
-          <div class="ct-area-city"><span class="ct-area-check" aria-hidden="true">✓</span><a href="/service-areas/folsom/">Folsom</a></div>
-          <div class="ct-area-city"><span class="ct-area-check" aria-hidden="true">✓</span>Elk Grove</div>
-          <div class="ct-area-city"><span class="ct-area-check" aria-hidden="true">✓</span>Granite Bay</div>
-          <div class="ct-area-city"><span class="ct-area-check" aria-hidden="true">✓</span>Auburn</div>
-        </div>
-        <p class="ct-area-more">Serving surrounding Greater Sacramento communities</p>
+        <p class="ct-area-title">Fast, local response</p>
+        <p class="ct-area-more">Same-day &amp; 24/7 emergency service across the Greater Sacramento area — explore your city in the service-area map above.</p>
       </div>
     </div>
 
@@ -3331,6 +3599,33 @@ const initials = (name: string) =>
             <div class="faq-answer-inner">For genuine emergencies, we typically arrive within 60–90 minutes across the Greater Sacramento area. For standard repairs and installations, we offer same-day and next-day appointments so you're never left waiting on a problem.</div>
           </div>
         </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="faq-q-text">Do you service both Sacramento and Roseville?</span>
+            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes. Poly Plumbing is based in Roseville and serves the entire Greater Sacramento area — including Sacramento, Roseville, Rocklin, Folsom, and the surrounding communities. You get the same licensed, insured service and fast response in every city we cover.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="faq-q-text">Do you install tankless water heaters?</span>
+            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Absolutely — tankless installations and tank-to-tankless conversions are one of our specialties. We properly size and install efficient on-demand systems from leading brands for homes throughout the Greater Sacramento area.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="faq-q-text">Do you handle whole-home repipes?</span>
+            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes. We perform complete whole-home repipes in durable copper or PEX, replacing aging or failing pipes with minimal disruption to your home. It's one of the projects Sacramento-area homeowners call us for most.</div>
+          </div>
+        </div>
       </div>
       <div class="faq-col">
         <div class="faq-item">
@@ -3360,7 +3655,45 @@ const initials = (name: string) =>
             <div class="faq-answer-inner">We accept all major credit cards, checks, cash, and Zelle for your convenience. Financing options are also available on larger projects — just ask and we'll walk you through what works best for your budget.</div>
           </div>
         </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="faq-q-text">Can you help with plumbing for remodels and new construction?</span>
+            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Definitely. We handle rough-in and finish plumbing for kitchen and bathroom remodels, room additions, ADUs, and ground-up new construction across the Greater Sacramento area — all code-compliant and inspection-ready.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="faq-q-text">What should I do if I have a plumbing emergency?</span>
+            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">First, shut off your main water valve if water is actively flowing, then call us at (916) 849-9181. Our emergency line is staffed 24/7, and we typically reach homes across the Greater Sacramento area within 60–90 minutes.</div>
+          </div>
+        </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ POPULAR SERVICES BY AREA ═══ -->
+<section class="psa-section sv2-fade-up" aria-labelledby="psa-heading">
+  <div class="psa-inner">
+    <div class="psa-head">
+      <p class="section-label">Helpful Resources</p>
+      <h2 class="section-title" id="psa-heading">Popular Plumbing Services by Area</h2>
+      <p class="psa-sub">Looking for a licensed plumber near you? Explore common plumbing services Poly Plumbing provides throughout the Greater Sacramento area.</p>
+    </div>
+    <div class="psa-grid">
+      {popularServiceLinks.map((l) => (
+        <a href={l.href} class="psa-card">
+          <span class="psa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span>
+          <span class="psa-label">{l.label}</span>
+          <span class="psa-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      ))}
     </div>
   </div>
 </section>
@@ -3396,6 +3729,21 @@ const initials = (name: string) =>
     });
   });
 
+  // ── Emergency bar: dismiss is permanent; also auto-hide while the
+  //    quote form is on screen so it never covers form fields on mobile.
+  (function initEmergencyBar() {
+    var cta = document.getElementById('em-cta');
+    var contact = document.getElementById('contact');
+    if (!cta || !contact || !('IntersectionObserver' in window)) return;
+    var dismissed = false;
+    var closeBtn = document.getElementById('em-close');
+    if (closeBtn) closeBtn.addEventListener('click', function () { dismissed = true; });
+    new IntersectionObserver(function (entries) {
+      if (dismissed) return;
+      cta.classList.toggle('em-hidden', entries[0].isIntersecting);
+    }, { threshold: 0 }).observe(contact);
+  })();
+
   // ── Our Work — interactive project gallery
   (function initOwGallery() {
     var featImg = document.getElementById('ow-feat-img');
@@ -3405,6 +3753,7 @@ const initials = (name: string) =>
     var elService = document.getElementById('ow-feat-service');
     var elTitle   = document.getElementById('ow-feat-title');
     var elLoc     = document.getElementById('ow-feat-loc');
+    var elSummary = document.getElementById('ow-feat-summary');
 
     function select(btn) {
       if (btn.classList.contains('is-active')) return;
@@ -3420,6 +3769,7 @@ const initials = (name: string) =>
         if (elService) elService.textContent = btn.getAttribute('data-service');
         if (elTitle)   elTitle.textContent   = btn.getAttribute('data-title');
         if (elLoc)     elLoc.textContent     = btn.getAttribute('data-loc');
+        if (elSummary) elSummary.textContent = btn.getAttribute('data-summary');
         featImg.style.opacity = '1';
       }, 180);
     }

@@ -19,6 +19,8 @@ export const GET: APIRoute = () => {
     '/privacy/',
     '/terms/',
     ...publishedServices.map((s) => `/services/${s.slug}/`),
+    '/services/tankless-water-heater-installation-lincoln/', // bespoke service-in-city landing page
+
     ...publishedCities.map((c) => `/service-areas/${c.slug}/`),
     ...articles.map((a) => `/blog/${a.slug}/`),
   ];

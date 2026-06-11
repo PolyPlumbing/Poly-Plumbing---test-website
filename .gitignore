@@ -1,3 +1,9 @@
 node_modules/
 .DS_Store
 temporary screenshots/
+
+# Build output (regenerated on deploy — should not be committed)
+astro-site/dist/
+
+# Local Claude Code settings (machine-specific)
+.claude/settings.local.json

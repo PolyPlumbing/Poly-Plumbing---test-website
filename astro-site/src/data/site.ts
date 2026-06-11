@@ -5,7 +5,7 @@
 export const site = {
   name: 'Poly Plumbing Inc.',
   shortName: 'Poly Plumbing',
-  domain: 'https://polyplumbing.com', // TODO: confirm www vs non-www
+  domain: 'https://polyplumbing.com', // canonical production host (non-www) — single source of truth
   businessId: 'https://polyplumbing.com/#business',
 
   phoneDisplay: '(916) 849-9181',

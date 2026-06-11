@@ -2,7 +2,8 @@
 import { defineConfig } from 'astro/config';
 import vercel from '@astrojs/vercel/serverless';
 
-// TODO: confirm final host (www vs non-www). Used for canonical URLs + sitemap.
+// Canonical production host: https://polyplumbing.com (non-www).
+// Drives canonical URLs, sitemap, Open Graph, and schema. Redirect www → apex at the host (Vercel).
 export default defineConfig({
   site: 'https://polyplumbing.com',
   trailingSlash: 'always',

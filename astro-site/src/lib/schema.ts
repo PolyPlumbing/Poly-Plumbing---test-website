@@ -60,6 +60,11 @@ export function businessNode() {
       postalCode: site.address.postalCode,
       addressCountry: site.address.country,
     },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: site.geo.latitude,
+      longitude: site.geo.longitude,
+    },
     areaServed: allAreaServed,
     openingHoursSpecification: site.openingHours.map((h) => ({
       '@type': 'OpeningHoursSpecification',

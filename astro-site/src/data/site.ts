@@ -20,6 +20,14 @@ export const site = {
     country: 'US',
   },
 
+  // Business location for LocalBusiness `geo`. ⚠️ APPROXIMATE for Roseville 95678 —
+  // VERIFY and replace with the EXACT pin from your Google Business Profile so the
+  // schema coordinates match GBP (right-click your pin in Google Maps → coordinates).
+  geo: {
+    latitude: 38.7521,
+    longitude: -121.288,
+  },
+
   hours: 'Mon–Sat 7am–7pm · Emergency service 24/7',
   openingHours: [
     { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '07:00', closes: '19:00' },
@@ -32,7 +40,6 @@ export const site = {
   // Google Business Profile (CID-based canonical link — stable)
   googleReviewUrl: 'https://www.google.com/maps?cid=8478472646546790731',
 
-  // TODO (pending real data): aggregateRating/reviewCount, geo coords.
   sameAs: ['https://www.google.com/maps?cid=8478472646546790731'] as string[],
 
   ogImage: '/images/og-default.jpg', // TODO: add a 1200x630 OG image to public/images/

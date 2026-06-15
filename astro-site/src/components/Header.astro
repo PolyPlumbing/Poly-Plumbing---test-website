@@ -24,6 +24,7 @@ import Icon from './Icon.astro';
         <a href="/service-areas/">Service Areas</a>
         <div class="nav-dd nav-dd--1col">
           {publishedCities.map((c) => <a href={`/service-areas/${c.slug}/`}>{c.name}, CA</a>)}
+          <a href="/service-areas/lincoln/">Lincoln, CA</a>
           <a class="nav-dd-all" href="/service-areas/">View all areas →</a>
         </div>
       </div>
@@ -52,6 +53,7 @@ import Icon from './Icon.astro';
     <a href="/service-areas/">Service Areas</a>
     <div class="nav-mobile-sub">
       {publishedCities.map((c) => <a href={`/service-areas/${c.slug}/`}>{c.name}, CA</a>)}
+      <a href="/service-areas/lincoln/">Lincoln, CA</a>
     </div>
     <a href="/projects/">Projects</a>
     <a href="/about/">About Us</a>

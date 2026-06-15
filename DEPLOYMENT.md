@@ -22,26 +22,43 @@ No `vercel.json` is required — the adapter generates the routing (including th
 
 Set these in **Project → Settings → Environment Variables** (Production + Preview):
 
+**Required for email delivery:**
+
 | Variable | Example | Purpose |
 |---|---|---|
-| `RESEND_API_KEY` | `re_xxxxx` | Resend API key (create at resend.com → API Keys). **Secret.** |
-| `LEAD_NOTIFY_EMAIL` | `max@polyplumbing.com` | Where new leads are emailed. Optional (defaults to this). |
-| `LEAD_FROM_EMAIL` | `website@polyplumbing.com` | Verified Resend sender. Optional (defaults to this). |
+| `RESEND_API_KEY` | `re_xxxxx` | Resend API key (create at resend.com → API Keys). **Secret. Required.** |
+| `LEAD_NOTIFY_EMAIL` | `max@polyplumbing.com` | Where new leads are emailed. Optional (defaults to `max@polyplumbing.com`). |
+| `LEAD_FROM_EMAIL` | `onboarding@resend.dev` | Verified Resend sender. **Required** — the form returns a clear server error if it's missing. |
+
+**Optional — SMS alerts (Twilio).** SMS is sent only when **all four** are set; otherwise SMS is skipped silently and the form still works on email alone.
+
+| Variable | Example | Purpose |
+|---|---|---|
+| `TWILIO_ACCOUNT_SID` | `ACxxxxx` | Twilio account SID. **Secret.** |
+| `TWILIO_AUTH_TOKEN` | `xxxxx` | Twilio auth token. **Secret.** |
+| `TWILIO_FROM_NUMBER` | `+1916...` | A Twilio-owned sending number. |
+| `LEAD_SMS_TO` | `+19168499181` | Where lead-alert texts are sent. |
 
 See `astro-site/.env.example`. For **local** dev, copy it to `astro-site/.env`.
 
+> **Env vars are read at runtime** from `process.env`, so after adding/changing any
+> variable you must **redeploy** for it to take effect.
+
 > **Sender domain:** Resend requires the sending domain (`polyplumbing.com`) to be
 > verified before it will send from `website@polyplumbing.com`. Until that's done,
-> set `LEAD_FROM_EMAIL=onboarding@resend.dev` to test delivery.
+> set `LEAD_FROM_EMAIL=onboarding@resend.dev` (Resend's shared test sender) to test
+> delivery immediately — no domain verification needed.
 
 ## 3. Where quote leads are sent
 
-The form (homepage + `/contact/`) POSTs to `/api/quote`. The function validates
-the fields, drops honeypot/bot submissions, and **emails the lead to
-`LEAD_NOTIFY_EMAIL` (max@polyplumbing.com)** via Resend, with `reply-to` set to the
-homeowner's email so you can reply directly. On success the visitor is sent to
-`/thank-you/`. Nothing is stored in a database — the email *is* the record. (You can
-also see every send in the Resend dashboard → Logs.)
+The form (homepage + `/contact/`) POSTs JSON to `/api/quote/`. The function validates
+the fields server-side, drops honeypot/bot submissions, and **emails the lead to
+`LEAD_NOTIFY_EMAIL` (max@polyplumbing.com)** via Resend — subject *"New Poly Plumbing
+Estimate Request"*, including every submitted field, the source page URL, and a Pacific
+timestamp, with `reply-to` set to the homeowner's email when provided. If Twilio is
+configured it also fires an SMS alert (failures there are logged but never block the
+email). On success the visitor is sent to `/thank-you/`. Nothing is stored in a
+database — the email *is* the record. (You can also see every send in Resend → Logs.)
 
 ## 4. How to test the form after launch
 

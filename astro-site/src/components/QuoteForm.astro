@@ -147,6 +147,7 @@ const {
 
       try {
         const payload = Object.fromEntries(new FormData(form).entries());
+        payload.page_url = window.location.href; // source page for the lead email/SMS
         const res = await fetch(form.action, {
           method: 'POST',
           headers: { 'content-type': 'application/json', accept: 'application/json' },

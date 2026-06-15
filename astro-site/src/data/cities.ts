@@ -38,6 +38,10 @@ export const cities: City[] = [
     faqs: [
       { q: 'Are you local to Roseville?', a: 'Yes — our office is in Roseville at 1100 Melody Lane, Suite 1030, so we’re often the fastest licensed plumber to your door.' },
       { q: 'Do you offer emergency plumbing in Roseville?', a: 'Yes, 24/7. We typically reach Roseville homes within 60 minutes for emergencies.' },
+      { q: 'Do you install tankless water heaters in Roseville?', a: 'Yes — tankless installation and tank-to-tankless conversions are one of our specialties for Roseville homes, including the newer developments in West Roseville and Sun City. We size and install high-efficiency systems to code.' },
+      { q: 'Can you help with whole-house repiping in Roseville?', a: 'Absolutely. We repipe Roseville homes in copper or PEX, replacing aging or failing pipes with minimal disruption — common in older Downtown Roseville and Diamond Oaks homes.' },
+      { q: 'Do you work on remodel and new construction plumbing in Roseville?', a: 'Yes. We handle rough-in and finish plumbing for kitchen and bathroom remodels, additions, ADUs, and new construction throughout Roseville — all code-compliant and inspection-ready.' },
+      { q: 'What areas near Roseville do you serve?', a: 'Beyond Roseville, we serve nearby communities like Rocklin, Lincoln, Granite Bay, Citrus Heights, and the wider Greater Sacramento area.' },
     ],
   },
   {
@@ -55,6 +59,10 @@ export const cities: City[] = [
     faqs: [
       { q: 'Do you cover all of Sacramento?', a: 'Yes — we serve the city of Sacramento and surrounding communities, including Midtown, East Sac, Land Park, Natomas, and the Pocket.' },
       { q: 'How fast can you get to Sacramento?', a: 'We offer same-day appointments and 24/7 emergency service across Sacramento.' },
+      { q: 'Do you install tankless water heaters in Sacramento?', a: 'Yes — tankless installation and tank-to-tankless conversions are one of our specialties for Sacramento homes. We size and install high-efficiency systems to code for endless hot water and lower operating costs.' },
+      { q: 'Can you help with whole-house repiping in Sacramento?', a: 'Absolutely. We repipe Sacramento homes in copper or PEX, replacing corroded or failing pipes — common in older East Sacramento and Land Park homes — with minimal disruption.' },
+      { q: 'Do you work on remodel and new construction plumbing in Sacramento?', a: 'Yes. We provide rough-in and finish plumbing for kitchen and bathroom remodels, additions, ADUs, and new construction across Sacramento, all to California code.' },
+      { q: 'What areas near Sacramento do you serve?', a: 'Beyond the city of Sacramento, we serve Elk Grove, Rancho Cordova, Citrus Heights, West Sacramento, and the surrounding Greater Sacramento area.' },
     ],
   },
   {
@@ -72,6 +80,10 @@ export const cities: City[] = [
     faqs: [
       { q: 'How quickly can you reach Rocklin?', a: 'Rocklin borders Roseville, where our office is located, so we’re usually one of the fastest licensed plumbers to arrive.' },
       { q: 'Do you offer 24/7 emergency service in Rocklin?', a: 'Yes — our emergency line is staffed 24/7, including holidays.' },
+      { q: 'Do you install tankless water heaters in Rocklin?', a: 'Yes — tankless installation and tank-to-tankless conversions are one of our specialties for Rocklin homes, including Whitney Ranch and Stanford Ranch. We size and install high-efficiency systems to code.' },
+      { q: 'Can you help with whole-house repiping in Rocklin?', a: 'Absolutely. We repipe Rocklin homes in copper or PEX, replacing aging or failing pipes with minimal disruption to your home.' },
+      { q: 'Do you work on remodel and new construction plumbing in Rocklin?', a: 'Yes. We handle rough-in and finish plumbing for kitchen and bathroom remodels, additions, ADUs, and new construction throughout Rocklin — code-compliant and inspection-ready.' },
+      { q: 'What areas near Rocklin do you serve?', a: 'Beyond Rocklin, we serve Roseville, Lincoln, Loomis, Granite Bay, and the wider Greater Sacramento area.' },
     ],
   },
   {
@@ -89,6 +101,10 @@ export const cities: City[] = [
     faqs: [
       { q: 'Do you serve all of Folsom?', a: 'Yes — we cover Folsom and the surrounding Greater Sacramento area with same-day and emergency service.' },
       { q: 'Can you install a tankless water heater in Folsom?', a: 'Absolutely — tankless installs and tank-to-tankless conversions are one of our specialties.' },
+      { q: 'Do you offer emergency plumbing in Folsom?', a: 'Yes — our emergency line is staffed 24/7, and we provide fast response for burst pipes, no hot water, and backups across Folsom.' },
+      { q: 'Can you help with whole-house repiping in Folsom?', a: 'Yes. We repipe Folsom homes in copper or PEX, replacing aging or failing pipes with minimal disruption — common in Historic Folsom and Briggs Ranch homes.' },
+      { q: 'Do you work on remodel and new construction plumbing in Folsom?', a: 'Yes. We provide rough-in and finish plumbing for kitchen and bathroom remodels, additions, ADUs, and new construction throughout Folsom, all to California code.' },
+      { q: 'What areas near Folsom do you serve?', a: 'Beyond Folsom, we serve Rancho Cordova, Roseville, Granite Bay, El Dorado Hills, and the surrounding Greater Sacramento area.' },
     ],
   },
 

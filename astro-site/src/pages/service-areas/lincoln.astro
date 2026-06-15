@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
+import FastFacts from '@components/FastFacts.astro';
 import { site } from '@data/site';
 import { reviews } from '@data/reviews';
 import { graph, businessNode, breadcrumbNode, faqNode } from '@lib/schema';
@@ -224,6 +225,8 @@ const schema = graph([
       </div>
     </div>
   </section>
+
+  <FastFacts />
 
   <!-- ═══ FINAL CTA ═══ -->
   <section class="lc-final">

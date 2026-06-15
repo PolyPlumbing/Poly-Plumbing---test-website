@@ -5,11 +5,19 @@
 // ─────────────────────────────────────────────────────────────
 import { site } from '@data/site';
 import { cities } from '@data/cities';
+import { services } from '@data/services';
 import type { Service, Faq } from '@data/services';
 import { reviews, reviewStats } from '@data/reviews';
 import type { Article } from '@data/blog';
 
 const allAreaServed = cities.map((c) => ({ '@type': 'City', name: `${c.name}, CA` }));
+
+// Every plumbing service the business offers (published pages + not-yet-built),
+// expressed as schema.org Offers — the machine-readable "what we do".
+const serviceOffers = services.map((s) => ({
+  '@type': 'Offer',
+  itemOffered: { '@type': 'Service', name: s.name },
+}));
 
 /** BlogPosting schema for a blog article, tied to the business as author/publisher. */
 export function articleNode(a: Article) {
@@ -51,7 +59,21 @@ export function businessNode() {
     email: site.email,
     foundingDate: site.foundingDate,
     identifier: { '@type': 'PropertyValue', propertyID: 'CSLB License', value: site.cslb },
+    priceRange: site.priceRange,
     description: `Licensed, insured plumbing company serving the ${site.metro}, including water heaters, repiping, remodels, new construction, and 24/7 emergency plumbing repairs.`,
+    knowsAbout: [
+      ...services.map((s) => s.name),
+      'Licensed C-36 plumbing',
+      'Residential plumbing',
+      'Commercial plumbing',
+      `Plumbing in the ${site.metro}`,
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Plumbing Services',
+      itemListElement: serviceOffers,
+    },
+    makesOffer: serviceOffers,
     address: {
       '@type': 'PostalAddress',
       streetAddress: site.address.street,
@@ -74,6 +96,9 @@ export function businessNode() {
     })),
   };
   if (site.sameAs.length) node.sameAs = site.sameAs;
+  if (site.founder?.name) {
+    node.founder = { '@type': 'Person', name: site.founder.name, jobTitle: site.founder.jobTitle };
+  }
   if (reviews.length) {
     node.aggregateRating = {
       '@type': 'AggregateRating',

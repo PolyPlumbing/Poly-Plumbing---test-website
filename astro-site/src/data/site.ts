@@ -36,10 +36,23 @@ export const site = {
   cslb: '1145700',
   foundingDate: '2025',
   metro: 'Greater Sacramento Area',
+  priceRange: '$$', // general affordability band (schema.org convention; not a quoted price)
+
+  // Owner/founder entity (real first name from reviews + max@). Emitted in schema.
+  // TODO: add full last name and a LinkedIn URL (push the URL into `sameAs` below).
+  founder: { name: 'Max', jobTitle: 'Owner' },
 
   // Google Business Profile (CID-based canonical link — stable)
   googleReviewUrl: 'https://www.google.com/maps?cid=8478472646546790731',
 
+  // sameAs = authoritative profiles that confirm this is the same business entity.
+  // Only REAL, verified URLs belong here (never invent). Add each as it goes live:
+  //   TODO: Yelp business page URL
+  //   TODO: Facebook page URL
+  //   TODO: Instagram profile URL
+  //   TODO: Nextdoor business page URL
+  //   TODO: BBB profile URL
+  //   TODO: CSLB license-lookup URL (https://www.cslb.ca.gov/ ... license #1145700)
   sameAs: ['https://www.google.com/maps?cid=8478472646546790731'] as string[],
 
   ogImage: '/images/og-default.jpg', // TODO: add a 1200x630 OG image to public/images/

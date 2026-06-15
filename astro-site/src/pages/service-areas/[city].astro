@@ -4,6 +4,7 @@ import Breadcrumbs from '@components/Breadcrumbs.astro';
 import TrustStrip from '@components/TrustStrip.astro';
 import CtaBand from '@components/CtaBand.astro';
 import Faq from '@components/Faq.astro';
+import FastFacts from '@components/FastFacts.astro';
 import Icon from '@components/Icon.astro';
 import { site } from '@data/site';
 import { publishedServices } from '@data/services';
@@ -94,5 +95,6 @@ const schema = graph([
   )}
 
   <Faq faqs={city.faqs} heading={`Plumbing in ${city.name} — FAQ`} />
+  <FastFacts />
   <CtaBand heading={`Need a plumber in ${city.name}?`} />
 </BaseLayout>

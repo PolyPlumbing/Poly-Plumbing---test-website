@@ -1,0 +1,56 @@
+---
+// Reusable, AI-readable "Fast Facts" block — concise, factual, citation-friendly.
+// Services and cities link to live pages only (no broken links); others render
+// as plain text. Drop <FastFacts /> near the lower part of any key page.
+import { site } from '@data/site';
+
+const services: { label: string; href: string | null }[] = [
+  { label: 'water heaters', href: '/services/water-heater-installation/' },
+  { label: 'tankless water heaters', href: '/services/tankless-water-heaters/' },
+  { label: 'whole-house repiping', href: '/services/repiping/' },
+  { label: 'drain cleaning', href: '/services/drain-cleaning/' },
+  { label: 'sewer line repair', href: null },
+  { label: 'water line repair', href: null },
+  { label: 'leak detection', href: null },
+  { label: 'remodel plumbing', href: null },
+  { label: 'new construction plumbing', href: null },
+  { label: 'emergency plumbing', href: '/services/emergency-plumbing/' },
+];
+
+const areas: { label: string; href: string | null }[] = [
+  { label: 'Sacramento', href: '/service-areas/sacramento/' },
+  { label: 'Roseville', href: '/service-areas/roseville/' },
+  { label: 'Rocklin', href: '/service-areas/rocklin/' },
+  { label: 'Lincoln', href: '/service-areas/lincoln/' },
+  { label: 'Folsom', href: '/service-areas/folsom/' },
+  { label: 'Granite Bay', href: null },
+  { label: 'Elk Grove', href: null },
+  { label: 'Auburn', href: null },
+  { label: 'Citrus Heights', href: null },
+  { label: 'Fair Oaks', href: null },
+];
+---
+<section class="ff" aria-labelledby="ff-heading">
+  <div class="ff-inner">
+    <h2 id="ff-heading" class="ff-h">Poly Plumbing — Fast Facts</h2>
+    <ul class="ff-list">
+      <li><span class="ff-k">Licensed:</span> California C-36 plumbing contractor (CSLB&nbsp;#{site.cslb}), fully insured.</li>
+      <li><span class="ff-k">Services:</span> residential &amp; commercial plumbing — {services.map((s, i) => (<>{i > 0 ? ', ' : ''}{s.href ? <a href={s.href}>{s.label}</a> : s.label}</>))}.</li>
+      <li><span class="ff-k">Service area:</span> {areas.map((a, i) => (<>{i > 0 ? ', ' : ''}{a.href ? <a href={a.href}>{a.label}</a> : a.label}</>))}, and nearby Greater Sacramento communities.</li>
+      <li><span class="ff-k">Local:</span> a local {site.metro} plumbing company.</li>
+      <li><span class="ff-k">How we work:</span> clear, upfront estimates and professional workmanship. <a href="/contact/">Get a free estimate</a> or call <a href={site.phoneHref}>{site.phoneDisplay}</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .ff { padding: 28px 24px 8px; background: #fff; }
+  .ff-inner { max-width: 920px; margin: 0 auto; border: 1px solid var(--border); border-left: 3px solid var(--teal); border-radius: 14px; background: var(--surface); padding: 24px 26px; }
+  .ff-h { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; color: var(--navy); margin: 0 0 14px; }
+  .ff-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+  .ff-list li { font-size: 14.5px; line-height: 1.6; color: var(--text); }
+  .ff-k { font-weight: 700; color: var(--navy); }
+  .ff-list a { color: var(--teal-hover); text-decoration: none; font-weight: 600; }
+  .ff-list a:hover { text-decoration: underline; }
+  @media (max-width: 560px) { .ff { padding: 22px 16px 4px; } .ff-inner { padding: 20px 18px; } }
+</style>

@@ -7,7 +7,6 @@ import { site } from '@data/site';
 import { cities } from '@data/cities';
 import { services } from '@data/services';
 import type { Service, Faq } from '@data/services';
-import { reviews, reviewStats } from '@data/reviews';
 import type { Article } from '@data/blog';
 
 const allAreaServed = cities.map((c) => ({ '@type': 'City', name: `${c.name}, CA` }));
@@ -32,18 +31,6 @@ export function articleNode(a: Article) {
     author: { '@id': site.businessId },
     publisher: { '@id': site.businessId },
   };
-}
-
-/** Review nodes from real Google reviews. */
-export function reviewNodes() {
-  return reviews.map((r) => ({
-    '@type': 'Review',
-    author: { '@type': 'Person', name: r.author },
-    reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5, worstRating: 1 },
-    datePublished: r.date,
-    reviewBody: r.text,
-    itemReviewed: { '@id': site.businessId },
-  }));
 }
 
 /** Canonical LocalBusiness/Plumber entity. */
@@ -99,15 +86,8 @@ export function businessNode() {
   if (site.founder?.name) {
     node.founder = { '@type': 'Person', name: site.founder.name, jobTitle: site.founder.jobTitle };
   }
-  if (reviews.length) {
-    node.aggregateRating = {
-      '@type': 'AggregateRating',
-      ratingValue: reviewStats.rating,
-      reviewCount: reviewStats.count,
-      bestRating: 5,
-      worstRating: 1,
-    };
-  }
+  // No aggregateRating/Review markup: Google does not show stars for a business's
+  // reviews on its own site, and asks sites not to mark up ratings from elsewhere.
   return node;
 }
 

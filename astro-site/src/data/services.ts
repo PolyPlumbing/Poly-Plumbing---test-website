@@ -32,23 +32,22 @@ export const services: Service[] = [
     published: true,
     metaTitle: '24/7 Emergency Plumber in Sacramento & Roseville, CA | Poly Plumbing',
     metaDescription:
-      'Burst pipe, no hot water, or sewage backup? Poly Plumbing offers 24/7 emergency plumbing across the Greater Sacramento area. Fast response — call (916) 849-9181.',
-    heroSub: 'Burst pipes, leaks, and backups don’t wait — neither do we. Licensed emergency plumbers available 24/7 across the Sacramento region.',
+      'Burst pipe, no hot water, or a leak you can’t stop? Poly Plumbing offers 24/7 emergency plumbing across the Greater Sacramento area. Fast response — call (916) 849-9181.',
+    heroSub: 'Burst pipes, leaks, and failed water heaters don’t wait — neither do we. Licensed emergency plumbers available 24/7 across the Sacramento region.',
     intro:
       'When a plumbing emergency hits, every minute counts. Poly Plumbing’s licensed, insured technicians are on call 24 hours a day, 7 days a week throughout the Greater Sacramento area — from Roseville and Rocklin to Sacramento and Folsom. We arrive fast, stop the damage, and fix the problem right the first time.',
     included: [
       { title: 'Burst & leaking pipes', text: 'Rapid shutoff, leak isolation, and permanent copper or PEX repair to stop water damage.' },
-      { title: 'Sewer & drain backups', text: 'Emergency drain clearing and sewer diagnostics to get your home flowing again.' },
+      { title: 'Water line breaks', text: 'Repair or replacement of a broken water service line to get your home’s water back on.' },
       { title: 'Water heater failures', text: 'No hot water or a leaking tank? Same-day repair or replacement, all major brands.' },
-      { title: 'Overflows & flooding', text: 'Fast containment and repair for overflowing fixtures, supply lines, and valves.' },
+      { title: 'Flooding from failed parts', text: 'Fast shutoff and repair for failed supply lines, fixtures, and valves.' },
     ],
     signs: [
       'Water pooling or actively leaking you can’t stop',
       'No water or a sudden loss of water pressure',
-      'Sewage smell or backups in tubs and drains',
       'A water heater that’s leaking or has failed',
     ],
-    related: ['water-heater-installation', 'drain-cleaning', 'repiping'],
+    related: ['water-heater-installation', 'tankless-water-heaters', 'repiping'],
     faqs: [
       { q: 'Are you really available 24/7?', a: 'Yes. Our emergency line is staffed 24 hours a day, 7 days a week, 365 days a year — including holidays.' },
       { q: 'How fast can you get here?', a: 'For emergencies we typically arrive within 60–90 minutes anywhere in the Greater Sacramento area.' },
@@ -118,36 +117,6 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: 'drain-cleaning',
-    name: 'Drain Cleaning',
-    navLabel: 'Drain Cleaning',
-    icon: 'drain',
-    image: '/images/services/burst-water-pipe.jpg', // nearest available pipe/water photo — swap when a drain-cleaning photo is added
-    published: true,
-    metaTitle: 'Drain Cleaning in Sacramento & Roseville, CA | Poly Plumbing',
-    metaDescription:
-      'Slow or clogged drains? Professional drain cleaning and hydro jetting across the Greater Sacramento area. Fast, clean, guaranteed. Call (916) 849-9181.',
-    heroSub: 'Slow, clogged, or smelly drains cleared fast — from kitchen sinks to main sewer lines.',
-    intro:
-      'Clogged drains are more than an annoyance — they’re a warning sign. Poly Plumbing clears slow and blocked drains throughout the Greater Sacramento area using the right tool for the job, then helps you keep them clear for good.',
-    included: [
-      { title: 'Sink, tub & shower drains', text: 'Fast clearing of kitchen, bathroom, and laundry drain clogs.' },
-      { title: 'Main line & sewer clearing', text: 'Cabling and hydro jetting for stubborn main-line and sewer blockages.' },
-      { title: 'Camera inspection', text: 'Video diagnostics to find the real cause — roots, grease, or pipe damage.' },
-    ],
-    signs: [
-      'Water draining slowly or backing up',
-      'Gurgling sounds from drains or toilets',
-      'Bad smells coming from the drain',
-      'Multiple fixtures clogging at once (a main-line sign)',
-    ],
-    related: ['sewer-line-repair', 'emergency-plumbing', 'leak-detection-repair'],
-    faqs: [
-      { q: 'Do you use hydro jetting?', a: 'Yes — for grease, scale, and root-clogged lines, hydro jetting clears the pipe far more thoroughly than a basic snake.' },
-      { q: 'Can a clog signal a bigger problem?', a: 'It can. Repeated or multi-fixture clogs often point to a main-line or sewer issue, which we confirm with a camera inspection.' },
-    ],
-  },
-  {
     slug: 'repiping',
     name: 'Whole-Home Repiping (Copper & PEX)',
     navLabel: 'Repiping',
@@ -187,7 +156,7 @@ export const services: Service[] = [
   { slug: 'sewer-line-repair', name: 'Sewer Line Repair & Replacement', navLabel: 'Sewer Line', icon: 'pipe', published: false,
     metaTitle: 'Sewer Line Repair & Replacement in Sacramento, CA | Poly Plumbing',
     metaDescription: 'TODO: sewer line repair & replacement across the Greater Sacramento area. Call (916) 849-9181.',
-    heroSub: '', intro: '', included: [], related: ['drain-cleaning', 'emergency-plumbing'], faqs: [] },
+    heroSub: '', intro: '', included: [], related: ['repiping', 'emergency-plumbing'], faqs: [] },
   { slug: 'gas-line-services', name: 'Gas Line Installation & Repair', navLabel: 'Gas Lines', icon: 'flame', published: false,
     metaTitle: 'Gas Line Installation & Repair in Sacramento, CA | Poly Plumbing',
     metaDescription: 'TODO: gas line services across the Greater Sacramento area. Call (916) 849-9181.',

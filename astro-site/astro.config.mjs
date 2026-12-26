@@ -14,4 +14,9 @@ export default defineConfig({
   // endpoint) run as a Vercel serverless function.
   output: 'hybrid',
   adapter: vercel(),
+
+  // Retired pages. Drain cleaning is no longer offered.
+  redirects: {
+    '/services/drain-cleaning/': { status: 301, destination: '/services/' },
+  },
 });

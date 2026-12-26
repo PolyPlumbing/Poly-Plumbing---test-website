@@ -1,5 +1,6 @@
 ---
 import { site } from '@data/site';
+import Tracking from './Tracking.astro';
 interface Props { title: string; description: string; path: string; noindex?: boolean; }
 const { title, description, path, noindex = false } = Astro.props;
 const canonical = new URL(path, site.domain).href;
@@ -31,3 +32,5 @@ const ogImage = new URL(site.ogImage, site.domain).href;
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<Tracking />

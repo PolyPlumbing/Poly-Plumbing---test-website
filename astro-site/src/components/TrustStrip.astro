@@ -1,9 +1,10 @@
 ---
 import Icon from './Icon.astro';
+import { googleRatingText } from '@data/reviews';
 const badges = [
   { icon: 'shield', label: 'Licensed & Insured', copper: false },
   { icon: 'doc', label: 'CSLB Licensed', copper: false },
-  { icon: 'star', label: '5-Star Rated', copper: true },
+  { icon: 'star', label: googleRatingText, copper: true },
   { icon: 'clock', label: 'Same-Day Service', copper: false },
   { icon: 'doc', label: 'Free Estimates', copper: true },
 ];

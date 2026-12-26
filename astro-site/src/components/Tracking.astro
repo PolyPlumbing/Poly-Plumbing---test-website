@@ -1,0 +1,41 @@
+---
+// Google tag, plus two events:
+//   phone_click    a visitor taps any phone link (a tap, not an answered call)
+//   generate_lead  the quote form was accepted; counted once, on /thank-you/
+// Runs only on the live domain. No names, numbers or messages are sent.
+import { site } from '@data/site';
+import { tracking, trackingOn } from '@data/tracking';
+const config = { ...tracking, host: new URL(site.domain).hostname };
+---
+{trackingOn && (
+  <script is:inline define:vars={{ config }}>
+    if (location.hostname === config.host) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date());
+      const ids = [config.ga4Id, config.googleAdsId].filter(Boolean);
+      ids.forEach((id) => gtag('config', id));
+
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + ids[0];
+      document.head.appendChild(tag);
+
+      const track = (event, conversion) => {
+        if (config.ga4Id) gtag('event', event, { send_to: config.ga4Id });
+        if (conversion) gtag('event', 'conversion', { send_to: conversion });
+      };
+
+      document.addEventListener('click', (e) => {
+        if (e.target.closest && e.target.closest('a[href^="tel:"]')) track('phone_click', config.adsCallConversion);
+      });
+
+      try {
+        if (location.pathname === '/thank-you/' && sessionStorage.getItem('pp_lead')) {
+          sessionStorage.removeItem('pp_lead');
+          track('generate_lead', config.adsFormConversion);
+        }
+      } catch { /* storage blocked: the lead email still arrives, only the count is missed */ }
+    }
+  </script>
+)}

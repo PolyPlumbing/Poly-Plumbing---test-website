@@ -3,7 +3,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import FastFacts from '@components/FastFacts.astro';
 import { site } from '@data/site';
-import { reviews } from '@data/reviews';
+import { reviews, googleRatingText } from '@data/reviews';
 import { graph, businessNode, breadcrumbNode, faqNode } from '@lib/schema';
 
 // ─────────────────────────────────────────────────────────────
@@ -25,6 +25,7 @@ const crumbs = [
 ];
 
 const heroPills = [
+  googleRatingText,
   'Licensed California C-36 Contractor',
   'Serving Lincoln & Nearby Areas',
   'Free Estimates',
@@ -37,12 +38,11 @@ const services = [
   { name: 'Tankless Water Heater Installation', href: '/services/tankless-water-heater-installation-lincoln/', text: 'Tankless upgrades are one of the most common requests we get from Lincoln homeowners, especially in the newer developments. We install high-efficiency Navien systems and handle tank-to-tankless conversions from start to finish.' },
   { name: 'Leak Repair', href: null, text: 'From slab leaks and pinhole pipe leaks to dripping supply lines, we track down the source and make clean, lasting repairs before water damages your Lincoln home.' },
   { name: 'Whole-Home Repiping', href: '/services/repiping/', text: 'Older Lincoln homes with corroded or failing pipes benefit from a full copper or PEX repipe. We replace aging plumbing with minimal disruption and leave your water running clean and clear.' },
-  { name: 'Drain Cleaning', href: '/services/drain-cleaning/', text: 'Slow drains and stubborn clogs are no match for our drain-clearing equipment. We clear kitchen, bath, and main-line backups for Lincoln homeowners and check for any underlying issues.' },
   { name: 'Bathroom Remodel Plumbing', href: null, text: 'Planning a bathroom remodel? We handle the rough-in and finish plumbing — supply lines, drains, and fixtures — so your Lincoln project passes inspection and lasts for years.' },
   { name: 'Kitchen Remodel Plumbing', href: null, text: 'From sink and faucet relocations to dishwasher, disposal, and pot-filler lines, we provide clean, code-compliant kitchen remodel plumbing for Lincoln homes.' },
   { name: 'Water Line Repair', href: null, text: 'A failing main water line means low pressure or leaks underground. We locate, repair, and replace water service lines for Lincoln properties with as little digging as possible.' },
   { name: 'Fixture Installation', href: null, text: 'Faucets, toilets, sinks, garbage disposals, and shower valves — we install fixtures cleanly and correctly the first time, throughout Lincoln.' },
-  { name: 'Emergency Plumbing', href: '/services/emergency-plumbing/', text: "Plumbing emergencies don't wait, and neither do we. Our line is staffed 24/7 and we reach most Lincoln homes within 60–90 minutes for burst pipes, no hot water, and backups." },
+  { name: 'Emergency Plumbing', href: '/services/emergency-plumbing/', text: "Plumbing emergencies don't wait, and neither do we. Our line is staffed 24/7 and we reach most Lincoln homes within 60–90 minutes for burst pipes, no hot water, and leaks." },
 ];
 
 const neighborhoods = ['Twelve Bridges', 'Lincoln Crossing', 'Sun City Lincoln Hills', 'Downtown Lincoln', 'Verdera', 'Foskett Ranch', 'Lakeside'];
@@ -57,10 +57,10 @@ const why = [
 ];
 
 const faqs = [
-  { q: 'Do you provide plumbing service in Lincoln, CA?', a: 'Yes. Poly Plumbing regularly serves homeowners throughout Lincoln and nearby Placer County communities. We are a licensed, insured plumbing company offering everything from water heaters and repipes to drain cleaning and 24/7 emergency repairs.' },
+  { q: 'Do you provide plumbing service in Lincoln, CA?', a: 'Yes. Poly Plumbing regularly serves homeowners throughout Lincoln and nearby Placer County communities. We are a licensed, insured plumbing company offering everything from water heaters and repipes to remodel plumbing and 24/7 emergency repairs.' },
   { q: 'Do you install tankless water heaters in Lincoln?', a: 'Yes — tankless installation is one of our specialties in Lincoln. We install high-efficiency Navien and other leading brands, sized correctly for your home, and handle the gas, water, and venting work to code.' },
   { q: 'Can you replace my old water heater with a tankless system?', a: 'Absolutely. Tank-to-tankless conversions are one of our most common Lincoln projects. We remove and dispose of the old tank, reroute or upgrade the gas and water lines as needed, and leave you with a cleaner, more efficient setup that reclaims floor space.' },
-  { q: 'Do you handle emergency plumbing in Lincoln?', a: 'Yes. Our emergency line is staffed 24/7, and we typically reach Lincoln homes within 60–90 minutes for burst pipes, no hot water, leaks, and backups. Shut off your main water valve if water is flowing, then call (916) 849-9181.' },
+  { q: 'Do you handle emergency plumbing in Lincoln?', a: 'Yes. Our emergency line is staffed 24/7, and we typically reach Lincoln homes within 60–90 minutes for burst pipes, no hot water, and leaks. Shut off your main water valve if water is flowing, then call (916) 849-9181.' },
   { q: 'Do you work on remodel plumbing in Lincoln homes?', a: 'Yes. We provide rough-in and finish plumbing for kitchen and bathroom remodels — supply lines, drains, and fixtures — all code-compliant and inspection-ready, so your Lincoln remodel goes smoothly.' },
   { q: 'Do you offer free plumbing estimates in Lincoln?', a: 'Yes. We provide free, no-obligation written estimates for non-emergency work in Lincoln. You will know the full price upfront and approve it before we begin.' },
   { q: 'Are you licensed and insured in California?', a: `Yes. Poly Plumbing is a licensed California C-36 plumbing contractor (CSLB license #${site.cslb}) and fully insured for residential and commercial plumbing work.` },

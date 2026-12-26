@@ -2,6 +2,7 @@
 // Reusable quote form — submits to the /api/quote serverless route (Vercel)
 // via fetch, with a no-JS fallback POST to the same endpoint. See DEPLOYMENT.md.
 // Locally the POST will not be captured (documented in README/launch notes).
+import { googleRatingText } from '@data/reviews';
 interface Props { heading?: string; sub?: string; urgentCall?: boolean; }
 const {
   heading = 'Get a Free Estimate in Under 60 Seconds',
@@ -64,7 +65,7 @@ const {
           <span class="qf-assure-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Fast Response</span>
         </div>
         <div class="qf-cred">
-          <span class="qf-cred-item"><span class="qf-cred-stars" aria-hidden="true">★★★★★</span>Google Rated</span>
+          <span class="qf-cred-item"><span class="qf-cred-stars" aria-hidden="true">★★★★★</span>{googleRatingText}</span>
           <span class="qf-cred-item">Licensed California C-36</span>
           <span class="qf-cred-item">Serving Greater Sacramento</span>
         </div>
@@ -154,6 +155,8 @@ const {
         });
         const out = await res.json().catch(() => ({}));
         if (res.ok && out.ok) {
+          // Tells /thank-you/ to count this lead once (a page refresh won't recount it).
+          try { sessionStorage.setItem('pp_lead', '1'); } catch { /* storage blocked */ }
           window.location.assign('/thank-you/');
           return; // keep loading state through navigation
         }

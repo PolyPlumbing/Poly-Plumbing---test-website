@@ -6,6 +6,7 @@ import CtaBand from '@components/CtaBand.astro';
 import Faq from '@components/Faq.astro';
 import FastFacts from '@components/FastFacts.astro';
 import Icon from '@components/Icon.astro';
+import GoogleRating from '@components/GoogleRating.astro';
 import { site } from '@data/site';
 import { publishedServices, getService } from '@data/services';
 import { publishedCities } from '@data/cities';
@@ -47,6 +48,7 @@ const schema = graph([
         <a href={site.phoneHref} class="btn btn--primary"><Icon name="phone" size={16} /> Call {site.phoneDisplay}</a>
         <a href="/contact/" class="btn btn--ghost">Get Free Estimate <Icon name="arrow" size={16} /></a>
       </div>
+      <GoogleRating />
     </div>
   </section>
 

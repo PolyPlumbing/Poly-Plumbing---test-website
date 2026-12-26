@@ -2,11 +2,12 @@
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
 import QuoteForm from '@components/QuoteForm.astro';
-import { reviews, reviewStats } from '@data/reviews';
+import { reviews, googleRating, googleRatingText } from '@data/reviews';
 import { areaCities, popularServiceLinks } from '@data/localLinks';
 import { site } from '@data/site';
 import FastFacts from '@components/FastFacts.astro';
 import { businessNode } from '@lib/schema';
+import Tracking from '@components/Tracking.astro';
 
 const homeBusinessLd = JSON.stringify({ '@context': 'https://schema.org', ...businessNode() });
 const homeReviews = reviews.slice(0, 3);
@@ -397,6 +398,9 @@ const initials = (name: string) =>
         0 0 38px -14px rgba(25,194,204,0.22);
     }
     .hero-card-stars { display: inline-flex; gap: 3px; color: #F6B53C; line-height: 0; margin-bottom: 13px; }
+    .hero-card-rating { display: block; width: fit-content; margin: -4px 0 12px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.86); text-decoration: none; }
+    .hero-card-rating:hover { color: #fff; text-decoration: underline; }
+    .hero-card-rating:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
     .hero-card h2 {
       font-family: 'Montserrat', sans-serif;
       font-size: 15.5px;
@@ -2323,6 +2327,7 @@ const initials = (name: string) =>
     }
 
   </style>
+  <Tracking />
 </head>
 <body>
 
@@ -2720,6 +2725,7 @@ const initials = (name: string) =>
           <span class="hero-card-stars" aria-label="Rated five stars">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           </span>
+          <a class="hero-card-rating" href={site.googleReviewUrl} target="_blank" rel="noopener">{googleRatingText}</a>
           <h2>Trusted Local Plumbing Experts</h2>
           <ul class="hero-card-list">
             <li><span class="hero-card-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Licensed &amp; Insured</li>
@@ -2803,7 +2809,7 @@ const initials = (name: string) =>
     </div>
     <div class="tb-badge js-fade">
       <span class="tb-ico copper" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-      <span class="tb-txt">5-Star Rated</span>
+      <span class="tb-txt">{googleRatingText}</span>
     </div>
     <div class="tb-badge js-fade">
       <span class="tb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
@@ -2913,7 +2919,7 @@ const initials = (name: string) =>
           </div>
           <div class="sv2-card-body">
             <h3>Emergency Plumbing</h3>
-            <p>Burst pipes, sewage backups, and flooding don't wait — neither do we. 24/7 response across the Sacramento region.</p>
+            <p>Burst pipes, major leaks, and flooding don't wait — neither do we. 24/7 response across the Sacramento region.</p>
             <a href="/services/emergency-plumbing/" class="sv2-view-link">
               View Service
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -3020,12 +3026,11 @@ const initials = (name: string) =>
         <div class="sv2-cat sv2-fade-up">
           <div class="sv2-cat-head">
             <span class="sv2-cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
-            <h3 class="sv2-cat-name">Gas, Drains &amp; Emergency</h3>
+            <h3 class="sv2-cat-name">Gas &amp; Emergency</h3>
           </div>
           <ul class="sv2-cat-list">
             <li><a href="#contact">Gas Line Installation</a></li>
             <li><a href="#contact">Gas Line Repair</a></li>
-            <li><a href="#contact">Drain Cleaning</a></li>
             <li><a href="#contact">Emergency Plumbing</a></li>
             <li><a href="#contact">Commercial Plumbing</a></li>
           </ul>
@@ -3293,16 +3298,14 @@ const initials = (name: string) =>
       <div class="section-label">Testimonials</div>
       <h2 class="section-title">Real Plumbing Reviews From Sacramento-Area Homeowners</h2>
       <p class="section-sub">Verified Google reviews from homeowners across the Greater Sacramento area — real projects, real results.</p>
-      <div class="reviews-badge" role="img" aria-label={`Rated ${reviewStats.rating.toFixed(1)} stars on Google`}>
+      <div class="reviews-badge" role="img" aria-label={googleRatingText}>
         <span class="reviews-badge-g" aria-hidden="true"><span class="gb">G</span><span class="gr">o</span><span class="gy">o</span><span class="gb">g</span><span class="gg">l</span><span class="gr">e</span></span>
         <span class="reviews-badge-stars" aria-hidden="true">★★★★★</span>
-        <span class="reviews-badge-rating">{reviewStats.rating.toFixed(1)} Rating</span>
+        <span class="reviews-badge-rating">{googleRating.rating.toFixed(1)} Rating</span>
       </div>
       <p class="reviews-verified">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-        Based on verified customer reviews
-        <span class="reviews-dot" aria-hidden="true">•</span>
-        <span class="reviews-growing">Growing review count</span>
+        Based on <span class="reviews-growing">{googleRating.count} Google reviews</span>
       </p>
       <div class="reviews-cta-row">
         <a href={site.googleReviewUrl} class="reviews-cta reviews-cta--primary" target="_blank" rel="noopener noreferrer">

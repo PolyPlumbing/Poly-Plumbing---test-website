@@ -1,7 +1,7 @@
 ---
 import { site } from "@data/site";
 
-import { services as allServices } from "@data/services";
+import { mainServices } from "@data/services";
 import { cities } from "@data/cities";
 
 interface Props { estimate?: string; }
@@ -16,8 +16,8 @@ const short: Record<string, string> = {
   "new-construction-adu-plumbing": "New construction and ADUs",
   "emergency-plumbing": "Emergency plumbing",
 };
-const services = allServices.map((s) => ({ label: short[s.slug] ?? s.name, href: `/services/${s.slug}/` }));
-const areas = cities.map((c) => ({ label: c.name, href: `/service-areas/${c.slug}/` }));
+const services = [...mainServices.map((s) => ({ label: short[s.slug] ?? s.name, href: `/services/${s.slug}/` })), { label: "All services", href: "/services/#all" }];
+const areas = [...cities.map((c) => ({ label: c.name, href: `/service-areas/${c.slug}/` })), { label: "All areas", href: "/service-areas/" }];
 const company = [
   { label: "About", href: "/about/" },
   { label: "Projects", href: "/projects/" },

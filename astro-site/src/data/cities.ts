@@ -239,6 +239,3 @@ export const cities: City[] = [
 ];
 
 export const getCity = (slug: string) => cities.find((c) => c.slug === slug)!;
-
-/** Places we serve that don't have their own page. */
-export const otherAreas = ['Granite Bay', 'El Dorado Hills', 'Citrus Heights', 'Loomis', 'Elk Grove', 'Rancho Cordova'];

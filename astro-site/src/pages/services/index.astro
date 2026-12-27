@@ -4,8 +4,8 @@ import PolyLayout from '@layouts/PolyLayout.astro';
 import PageHead from '@components/home/PageHead.astro';
 import Rating from '@components/home/Rating.astro';
 import CtaSection from '@components/home/CtaSection.astro';
-import { services, repairs } from '@data/services';
-import { site } from '@data/site';
+import { mainServices } from '@data/services';
+import { serviceGroups } from '@data/serviceList';
 import { graph, businessNode, breadcrumbNode } from '@lib/schema';
 const path = '/services/';
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Services', url: path }];
@@ -16,7 +16,7 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Services', url: path }];
   <PageHead h1="Plumbing services" crumbs={crumbs} sub="We are a licensed plumbing contractor in Roseville. Most of our work is remodels, repipes, water heaters, underground lines and new homes."><div class="r"><Rating /></div></PageHead>
 
   <section class="section" aria-label="Services"><div class="wrap list">
-    {services.map((s) => (
+    {mainServices.map((s) => (
       <a href={`/services/${s.slug}/`}>
         <span class="media"><img src={s.hero.src} srcset={srcset(s.hero.src)} sizes="(max-width: 760px) 92vw, 400px" alt="" width={s.hero.width} height={s.hero.height} loading="lazy" decoding="async" style={`object-position:${s.hero.position ?? '50% 50%'}`} /></span>
         <span class="c"><h2 class="h3">{s.name}</h2><span class="t">{s.short}</span></span>
@@ -24,16 +24,26 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Services', url: path }];
     ))}
   </div></section>
 
-  <section class="section section--paper2" id="repairs" aria-labelledby="rep-h"><div class="wrap two">
-    <div>
-      <h2 class="h2" id="rep-h">Repairs and smaller jobs</h2>
-      <p class="lede">Not every job is a project. We also take care of these.</p>
-      <a class="btn btn--primary" href={site.phoneHref}>Call {site.phoneDisplay}</a>
+  <section class="section section--paper2" id="all" aria-labelledby="all-h"><div class="wrap">
+    <div class="sec-head sec-head--split">
+      <h2 class="h2" id="all-h">Everything we do</h2>
+      <p class="lede">From a dripping faucet to the plumbing for a whole house.</p>
     </div>
-    <div>
-      <ul>{repairs.map((r) => <li>{r}</li>)}</ul>
-      <p class="no"><strong>What we don’t do:</strong> drain clearing and snaking. For a one-time clog, a drain cleaning company is the better call. If the pipe turns out to be broken, <a href="/services/sewer-line-repair/">we can replace it</a>.</p>
+    <div class="groups" data-groups>
+      {serviceGroups.map((g) => (
+        <details open id={g.id}>
+          <summary><h3 class="h3">{g.name}</h3></summary>
+          <ul role="list">
+            {g.items.map((i) => (
+              <li class:list={{ full: !i.href }}>{i.href
+                ? <a href={i.href}><strong>{i.name}</strong><span>{i.text}</span></a>
+                : <><strong>{i.name}</strong><span>{i.text}</span></>}</li>
+            ))}
+          </ul>
+        </details>
+      ))}
     </div>
+    <p class="no"><strong>What we don’t do:</strong> drain clearing and snaking. For a one-time clog, a drain cleaning company is the better call. If the pipe turns out to be broken, <a href="/services/sewer-line-repair/">we can replace it</a>.</p>
   </div></section>
   <CtaSection heading="Not sure which service you need?" />
 </PolyLayout>
@@ -48,19 +58,49 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Services', url: path }];
   .list h2 { transition: color 0.2s var(--ease); }
   .list a:hover h2 { color: var(--accent-deep); }
   .t { display: block; margin-top: 6px; font-size: 16px; line-height: 1.5; color: var(--muted); }
-  .two { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 100px); }
-  .two .lede { margin: 18px 0 28px; }
-  ul { padding: 0; list-style: none; border-top: 2px solid var(--ink); }
-  li { padding: 14px 0; border-bottom: 1px solid var(--line-strong); }
-  .no { margin-top: 26px; color: var(--muted); }
+  details { border-top: 2px solid var(--ink); scroll-margin-top: 90px; }
+  summary { position: relative; padding: 20px 40px 20px 0; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover h3 { color: var(--accent-deep); }
+  summary:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+  ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 44px); padding: 0; list-style: none; }
+  li { border-top: 1px solid var(--line-strong); }
+  li.full, li a { padding: 15px 0 17px; }
+  li a { display: block; height: 100%; }
+  li strong { display: block; font-size: 17px; line-height: 1.4; }
+  li a strong { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px; transition: color 0.2s var(--ease); }
+  li span { display: block; margin-top: 4px; font-size: 15.5px; line-height: 1.5; color: var(--muted); }
+  li a:hover strong { color: var(--accent-deep); }
+  li a:active { transform: translateY(1px); }
+  li a:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+  @media (min-width: 1001px) { details { display: grid; } details ul { padding-bottom: 34px; } }
+  .no { margin-top: 34px; max-width: 70ch; color: var(--muted); }
   .no strong { color: var(--ink); }
   .no a { padding-block: 10px; color: var(--accent-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .no a:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
   @media (max-width: 1000px) { .list { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 1000px) { ul { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) {
+    /* The groups fold up on a phone, so all of them fit on one screen */
+    ul { grid-template-columns: minmax(0, 1fr); padding-bottom: 14px; }
+    summary::before, summary::after { content: ''; position: absolute; right: 6px; top: 32px; width: 15px; height: 2px; background: var(--accent-deep); transition: transform 0.25s var(--ease); }
+    summary::after { transform: rotate(90deg); }
+    details[open] summary::after { transform: none; }
+  }
   @media (max-width: 560px) {
     .list { grid-template-columns: minmax(0, 1fr); gap: 26px; }
     .list a { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; align-items: center; }
     .media { aspect-ratio: 1; margin: 0; }
   }
 </style>
+<script>
+  const groups = document.querySelectorAll<HTMLDetailsElement>('[data-groups] details');
+  if (matchMedia('(max-width: 760px)').matches) groups.forEach((g) => { g.open = false; });
+  // A link such as /services/#repairs opens that group
+  const show = () => {
+    const g = location.hash && document.getElementById(location.hash.slice(1));
+    if (g instanceof HTMLDetailsElement) { g.open = true; g.scrollIntoView(); }
+  };
+  addEventListener('hashchange', show);
+  show();
+</script>

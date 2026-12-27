@@ -1,8 +1,10 @@
 import type { APIRoute } from 'astro';
 import { site } from '@data/site';
 import { googleRatingText } from '@data/reviews';
-import { services, repairs } from '@data/services';
-import { cities, otherAreas } from '@data/cities';
+import { services } from '@data/services';
+import { cities } from '@data/cities';
+import { areas } from '@data/areas';
+import { serviceGroups } from '@data/serviceList';
 import { projects, jobPage } from '@data/projects';
 import { articles } from '@data/blog';
 
@@ -30,11 +32,13 @@ export const GET: APIRoute = () => {
 
 ## Services
 ${services.map((s) => link(s.name, `/services/${s.slug}/`, s.short)).join('\n')}
-- Repairs: ${repairs.map((r) => r[0].toLowerCase() + r.slice(1)).join('; ')}
+
+## Every service offered
+${serviceGroups.map((g) => `- ${g.name}: ${g.items.map((i) => i.name).join('; ')}`).join('\n')}
 
 ## Service areas
 ${cities.map((c) => link(`${c.name}, CA`, `/service-areas/${c.slug}/`)).join('\n')}
-- Also: ${otherAreas.join(', ')}
+- Also: ${areas.filter((a) => !a.href).map((a) => a.name).join(', ')}
 
 ## Finished jobs
 ${projects.filter(jobPage).map((p) => link(`${p.title}, ${p.city}, CA`, jobPage(p)!, p.text)).join('\n')}

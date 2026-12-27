@@ -44,6 +44,13 @@ const more = [
     </div>
   </div></section>
 
+  {s.details && (
+    <section class="after" aria-labelledby="det-h"><div class="wrap det">
+      <h2 class="h2" id="det-h">{s.details.heading}</h2>
+      <dl>{s.details.items.map((d) => <div id={d.id}><dt class="h3">{d.t}</dt><dd>{d.d}</dd></div>)}</dl>
+    </div></section>
+  )}
+
   <section class="section section--paper2" aria-labelledby="steps-h"><div class:list={['wrap', 'how', { solo: !s.photos.length }]}>
     <div>
       <h2 class="h2" id="steps-h">{s.stepsHeading}</h2>
@@ -71,7 +78,7 @@ const more = [
   <section class:list={['section', { after: !!s.table }]} aria-labelledby="cost-h"><div class="wrap">
     <div class="sec-head sec-head--split"><h2 class="h2" id="cost-h">{s.factorsHeading}</h2><p class="lede">{s.factorsLede}</p></div>
     <dl class="cost">{s.factors.map((f) => <div><dt>{f.t}</dt><dd>{f.d}</dd></div>)}</dl>
-    {s.slug !== 'emergency-plumbing' && <p class="pay">You can pay by card, check, cash or Zelle. Financing is available on larger projects, so ask us when we price yours.</p>}
+    {!s.small && s.slug !== 'emergency-plumbing' && <p class="pay">You can pay by card, check, cash or Zelle. Financing is available on larger projects, so ask us when we price yours.</p>}
   </div></section>
 
   <QuoteList heading={s.quotesHeading} quotes={s.quotes.map(quote)} />
@@ -115,6 +122,13 @@ const more = [
   .pics.one .media { aspect-ratio: 4 / 3.4; }
   figcaption { margin-top: 10px; font-size: 15px; line-height: 1.45; color: var(--muted); }
   .after { padding-top: 0; }
+  .det { padding-bottom: var(--section-y); }
+  .det dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(28px, 5vw, 72px); margin-top: clamp(28px, 3.4vw, 46px); }
+  .det dl div { padding: 24px 0 26px; border-top: 1px solid var(--line-strong); scroll-margin-top: 90px; }
+  .det dl div:target dt { color: var(--accent-deep); }
+  .det dt { font-family: var(--font-display); font-stretch: 112%; font-weight: 700; }
+  .det dd { margin: 8px 0 0; color: var(--muted); line-height: 1.6; }
+  @media (max-width: 760px) { .det dl { grid-template-columns: minmax(0, 1fr); } }
   .cost { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px clamp(20px, 2.6vw, 40px); }
   .cost dt { font-weight: 700; font-size: 18px; padding-top: 16px; border-top: 2px solid var(--ink); }
   .cost dd { margin: 6px 0 0; color: var(--muted); font-size: 16px; line-height: 1.55; }

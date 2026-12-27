@@ -12,6 +12,7 @@ export interface Photo { src: string; alt: string; width: number; height: number
 
 export interface Service {
   slug: string;
+  small?: boolean; // everyday work: has a page, but stays out of the main list
   name: string; // used in breadcrumbs, links and schema
   short: string; // one line for lists of services
   metaTitle: string;
@@ -22,6 +23,8 @@ export interface Service {
   intro: string;
   scopeHeading: string;
   scope: { h: string; items: string[] }[];
+  /** Short answers on one page. `id` is what the directory links to. */
+  details?: { heading: string; items: { id: string; t: string; d: string }[] };
   stepsHeading: string;
   steps: { t: string; d: string }[];
   photos: Photo[];
@@ -90,7 +93,7 @@ export const services: Service[] = [
     ],
     ctaHeading: 'Planning a remodel?',
     formService: 'Bathroom or kitchen remodel',
-    related: ['repiping', 'new-construction-adu-plumbing', 'tankless-water-heaters'],
+    related: ['repiping', 'new-construction-adu-plumbing', 'fixture-installation-repair'],
     guides: ['bathroom-remodel-plumbing-checklist', 'how-to-compare-plumbing-estimates'],
   },
   {
@@ -152,7 +155,7 @@ export const services: Service[] = [
     ],
     ctaHeading: 'Thinking about a repipe?',
     formService: 'Whole-home repipe',
-    related: ['water-heater-installation', 'water-line-replacement', 'remodel-plumbing'],
+    related: ['leak-and-pipe-repair', 'water-line-replacement', 'water-heater-installation'],
     guides: ['copper-or-pex-repipe', 'warning-signs-you-need-a-repipe', 'how-to-compare-plumbing-estimates'],
   },
   {
@@ -276,7 +279,7 @@ export const services: Service[] = [
     ],
     ctaHeading: 'Considering tankless?',
     formService: 'Water heater or tankless',
-    related: ['water-heater-installation', 'repiping', 'remodel-plumbing'],
+    related: ['water-heater-installation', 'gas-line-installation-repair', 'remodel-plumbing'],
     guides: ['tank-vs-tankless-water-heaters', 'water-heater-permit-roseville'],
   },
   {
@@ -504,19 +507,195 @@ export const services: Service[] = [
     ],
     ctaHeading: 'Not urgent? Send the details',
     formService: 'Repair or something else',
-    related: ['water-heater-installation', 'water-line-replacement', 'repiping'],
+    related: ['leak-and-pipe-repair', 'water-heater-installation', 'water-line-replacement'],
     guides: ['what-to-do-when-a-pipe-bursts'],
+  },
+  {
+    slug: 'leak-and-pipe-repair',
+    small: true,
+    name: 'Leak and pipe repair',
+    short: 'Leaking, burst or corroded pipes and valves found, repaired and tested.',
+    metaTitle: 'Leak & Pipe Repair in Roseville, CA | Poly Plumbing',
+    metaDescription: 'Leaking pipe, valve or fitting in Roseville or Greater Sacramento? See how we find and repair it, and when a repipe makes more sense. Free written estimates.',
+    h1: 'Leak and pipe repair in Roseville and Greater Sacramento',
+    heroSub: 'We find where the water is coming from, fix the cause, and tell you honestly if the pipe around it is failing too.',
+    hero: { src: work + 'valve-repair-poly-tech.jpeg', width: 1200, height: 1600, position: '58% 72%', alt: 'Poly Plumbing technician working on valves in an opened wall inside a customer’s home' },
+    intro: 'Water travels, so the stain on the ceiling is rarely right below the leak. We trace it back to the source before opening anything, and repair the pipe instead of just the symptom.',
+    scopeHeading: 'What we repair',
+    scope: [
+      { h: 'Pipes', items: ['Pinhole leaks in copper', 'Burst, split or frozen sections', 'Corroded galvanized joints', 'Leaking waste and vent pipe', 'Rerouting a line that keeps failing'] },
+      { h: 'Valves and connections', items: ['Main and fixture shutoff valves', 'Pressure regulators', 'Supply lines under sinks and toilets', 'Washing machine valves'] },
+      { h: 'Outside', items: ['Hose bibs that drip or won’t shut off', 'Yard piping and shutoffs', 'The main line from the meter'] },
+    ],
+    stepsHeading: 'How we find and fix a leak',
+    steps: [
+      { t: 'Read the meter', d: 'With everything turned off, a moving meter tells us water is escaping. Closing the main shutoff shows whether it is in the yard or in the house.' },
+      { t: 'Narrow it down', d: 'We separate hot from cold and one area from another, then look at the pipe we can reach.' },
+      { t: 'Price before opening', d: 'You hear what we think is wrong, where we need to open and what it costs, in writing.' },
+      { t: 'Repair and test', d: 'We replace the bad section or valve, put it back under pressure and check it before anything is closed.' },
+      { t: 'A straight answer about the rest', d: 'If the surrounding pipe looks sound, we say so. If it doesn’t, we show you why.' },
+    ],
+    photos: [
+      { src: work + 'lincoln-water-line-split-pipe.jpeg', width: 1100, height: 1357, position: '45% 60%', alt: 'Split blue water service pipe lying in a flooded trench in Lincoln', caption: 'A buried water line that had split open, Lincoln' },
+      { src: work + 'water-service-line-rancho-cordova.jpeg', width: 750, height: 1000, alt: 'Copper water service piping and shutoff valves against an exterior wall', caption: 'New piping and shutoffs, Rancho Cordova' },
+    ],
+    table: {
+      heading: 'Where is the leak?',
+      lede: 'What you see often points to the cause. These are the patterns we look for first.',
+      columns: ['What you notice', 'What it often means'],
+      rows: [
+        ['A warm patch on the floor', 'A hot water line leaking under the slab'],
+        ['A stain that grows only after showers', 'The shower valve, drain or pan, and not a supply pipe'],
+        ['A stain that grows all the time', 'A supply pipe under constant pressure'],
+        ['Water pooling around the water heater', 'A valve or connection, or the tank itself'],
+        ['A higher bill and nothing visible', 'The buried line, or a toilet that runs quietly'],
+      ],
+    },
+    factorsHeading: 'What changes the price',
+    factorsLede: 'The repair is often small. Getting to it is what varies.',
+    factors: [
+      { t: 'Where it is', d: 'An exposed pipe in the garage is quick to reach. One behind tile or under a slab is not.' },
+      { t: 'The pipe itself', d: 'Copper and PEX repair cleanly. Old galvanized can break at the next joint when it is touched.' },
+      { t: 'One leak or several', d: 'After two or three leaks in different places, compare the price with a repipe.' },
+      { t: 'What needs closing up', d: 'We tell you before we open a wall what patching is included.' },
+    ],
+    quotesHeading: 'From repair customers',
+    quotes: ['andrey', 'eli'],
+    faqs: [
+      { q: 'What should I do before you arrive?', a: 'Shut off the main valve if water is running, open a low faucet to drain the pipes, and take a few photos. If water is near outlets or the electrical panel, stay clear of it.' },
+      { q: 'Can you find a leak I can’t see?', a: 'Usually. The meter, the shutoffs and the pattern of the damage narrow it down to one line or one room. If a leak needs specialist equipment to locate, we tell you before you spend money.' },
+      { q: 'Should I repair the leak or repipe the house?', a: 'Repair a single leak in sound pipe. When leaks keep coming back in different places, the pipe is failing as a whole and a repipe is usually the better value.' },
+      { q: 'Will you need to open the wall?', a: 'Often, but only at the spot that matters. We explain where and why first.' },
+      { q: 'Does insurance cover a leak?', a: 'Many homeowners policies cover sudden water damage but not the worn-out pipe itself. Take photos and call your insurer early.' },
+    ],
+    ctaHeading: 'Got a leak?',
+    formService: 'Repair or something else',
+    related: ['repiping', 'emergency-plumbing', 'water-line-replacement'],
+    guides: ['warning-signs-you-need-a-repipe', 'what-to-do-when-a-pipe-bursts'],
+  },
+  {
+    slug: 'gas-line-installation-repair',
+    small: true,
+    name: 'Gas line installation and repair',
+    short: 'New, extended and repaired gas piping for ranges, water heaters, fireplaces and outdoor kitchens.',
+    metaTitle: 'Gas Line Installation & Repair in Roseville | Poly Plumbing',
+    metaDescription: 'Gas lines for ranges, tankless water heaters, dryers, fireplaces and barbecues in Roseville and Greater Sacramento. Sized, tested and permitted. Free estimates.',
+    h1: 'Gas line installation and repair in Roseville and Greater Sacramento',
+    heroSub: 'New lines, extensions and repairs, sized for everything that runs on them. If you smell gas now, leave the house first and call 911.',
+    hero: { src: work + 'dual-tankless-install-folsom.jpeg', width: 750, height: 1000, position: '50% 62%', alt: 'Black iron gas piping feeding two tankless water heaters in Folsom, installed by Poly Plumbing' },
+    intro: 'A new gas appliance is only as good as the pipe feeding it. Before we add a branch, we check that the line and the meter can supply everything in the house running at once.',
+    scopeHeading: 'What we do',
+    scope: [
+      { h: 'In the house', items: ['Gas ranges and cooktops', 'Tank and tankless water heaters', 'Clothes dryers', 'Fireplaces and log lighters'] },
+      { h: 'Outside', items: ['Barbecues and outdoor kitchens', 'Fire pits', 'Patio heaters', 'Lines to ADUs and additions'] },
+      { h: 'Repairs', items: ['Leaking joints and fittings', 'Corroded or damaged pipe', 'Appliance shutoff valves', 'Moving a line for a remodel'] },
+    ],
+    stepsHeading: 'How a gas line job runs',
+    steps: [
+      { t: 'List the appliances', d: 'We add up what you have and what you plan to add, because they all share one meter.' },
+      { t: 'Check the size', d: 'The length of the run and the demand decide the pipe size. An undersized line starves a tankless heater or a big range.' },
+      { t: 'Written price', d: 'You see the route, the pipe, the valves and the permit in one price.' },
+      { t: 'Install and pressure test', d: 'We run the line, fit a shutoff at each appliance and test it under pressure before gas goes back on.' },
+      { t: 'Inspection', d: 'Where a permit applies, the inspector checks the work before it is covered.' },
+    ],
+    photos: [],
+    table: {
+      heading: 'Who is responsible for the gas pipe?',
+      lede: 'The meter is the dividing line.',
+      columns: ['Part', 'Who looks after it'],
+      rows: [
+        ['The gas main, and the pipe up to your meter', 'PG&E'],
+        ['Everything on your side of the meter', 'You, the property owner. PG&E recommends having these lines checked periodically for leaks and corrosion'],
+        ['A gas smell, anywhere', 'Leave, then call 911 and PG&E at 1-800-743-5000. Call a plumber for the repair once the area is safe'],
+      ],
+    },
+    factorsHeading: 'What changes the price',
+    factorsLede: 'Most of the cost is in the route, not the appliance.',
+    factors: [
+      { t: 'Distance', d: 'A barbecue on the far side of the yard needs much more pipe than a range next to the meter.' },
+      { t: 'Demand', d: 'High-output appliances can need a larger line all the way back to the meter.' },
+      { t: 'How it is run', d: 'Through a crawlspace is simple. Underground or behind finished walls takes more work.' },
+      { t: 'What we find', d: 'Old valves and corroded sections are safer replaced while the line is open.' },
+    ],
+    quotesHeading: 'From a job with new gas lines',
+    quotes: ['david'],
+    faqs: [
+      { q: 'I smell gas. What should I do?', a: 'Leave the house right away. Don’t touch switches or use a phone inside. From a safe distance, call 911 and PG&E at 1-800-743-5000. When the area is safe, we can repair the line.' },
+      { q: 'Do I need a permit for a gas line?', a: 'Plan on one. Sacramento County lists gas lines as permit work, and the City of Lincoln accepts online applications for them. We arrange it.' },
+      { q: 'Can you add gas for a range during a kitchen remodel?', a: 'Yes, and it is the best time, because the walls are open. Tell us the model early so the line and shutoff land in the right place.' },
+      { q: 'Will my gas line support a tankless water heater?', a: 'Sometimes not without an upgrade. A tankless unit burns more gas at once than a tank. We check the line and the meter before recommending a unit.' },
+    ],
+    ctaHeading: 'Adding a gas appliance?',
+    formService: 'Repair or something else',
+    related: ['tankless-water-heaters', 'remodel-plumbing', 'new-construction-adu-plumbing'],
+    guides: ['tank-vs-tankless-water-heaters'],
+  },
+  {
+    slug: 'fixture-installation-repair',
+    small: true,
+    name: 'Fixture installation and repair',
+    short: 'Showers, tubs, toilets, faucets, disposals, dishwashers and hose bibs, installed or repaired.',
+    metaTitle: 'Faucet, Toilet & Shower Plumber, Roseville | Poly Plumbing',
+    metaDescription: 'Shower, tub, toilet, faucet, disposal, dishwasher and hose bib installation and repair in Roseville and Greater Sacramento. Licensed. Free written estimates.',
+    h1: 'Fixture installation and repair in Roseville and Greater Sacramento',
+    heroSub: 'The parts of your plumbing you touch every day, set level, sealed properly and tested before we go.',
+    hero: { src: work + 'bathroom-remodel-plumbing-sacramento.jpeg', width: 750, height: 1000, position: '50% 70%', alt: 'Finished bathroom in Sacramento with a freestanding tub, wall-mounted filler and tiled shower, plumbed by Poly Plumbing' },
+    intro: 'You can buy the fixture yourself or ask us what we would choose. Either way we check the valves and supply lines behind it, since an old shutoff is a common reason a simple swap goes wrong.',
+    scopeHeading: 'What we work on',
+    scope: [
+      { h: 'Bathroom', items: ['Showers and shower valves', 'Bathtubs', 'Toilets', 'Sinks and faucets'] },
+      { h: 'Kitchen', items: ['Faucets and pot fillers', 'Garbage disposals', 'Dishwashers', 'Refrigerator water lines'] },
+      { h: 'Laundry, garage and yard', items: ['Utility sinks', 'Washing machine valves', 'Hose bibs'] },
+    ],
+    details: {
+      heading: 'Fixture by fixture',
+      items: [
+        { id: 'showers', t: 'Showers', d: 'New valves, pans, heads and trim, set at the right height and depth for the finished wall. For a shower that leaks, runs hot and cold or has lost pressure, we replace the cartridge, or the whole valve when a repair won’t last.' },
+        { id: 'bathtubs', t: 'Bathtubs', d: 'Standard, soaking and freestanding tubs, with the valve, spout, waste and overflow. We test for leaks before the area is closed up.' },
+        { id: 'toilets', t: 'Toilets', d: 'We remove the old toilet, check the flange, set the new one level and seal it. Running, rocking, leaking or weak-flushing toilets can often be repaired with a valve, flapper or seal.' },
+        { id: 'faucets', t: 'Faucets', d: 'Kitchen, bathroom, laundry and bar faucets, including ones you already bought. Drips and low flow are usually a worn cartridge or a clogged aerator. We tell you when a new faucet is the better value.' },
+        { id: 'disposals', t: 'Garbage disposals', d: 'New and replacement units connected to the sink and dishwasher line. If yours leaks, hums or trips, we check whether it can be repaired first.' },
+        { id: 'dishwashers', t: 'Dishwashers', d: 'Water supply and waste connections for new and replacement dishwashers, checked for leaks with the machine running.' },
+        { id: 'utility-sinks', t: 'Utility sinks', d: 'For laundry rooms, garages and workshops, with new water and waste lines where there are none yet.' },
+        { id: 'hose-bibs', t: 'Hose bibs', d: 'A new outdoor faucet where you need one, or a replacement for one that drips or no longer shuts off.' },
+      ],
+    },
+    stepsHeading: 'How a fixture job runs',
+    steps: [
+      { t: 'Send the model or a photo', d: 'A picture of the fixture and the space under or behind it tells us which parts to bring.' },
+      { t: 'Written price', d: 'If there are several small jobs around the house, list them all. One visit is better value than three.' },
+      { t: 'Check what is behind it', d: 'We test the shutoff valves and look at the supply lines before taking anything apart.' },
+      { t: 'Install and seal', d: 'We set the fixture, connect it and seal it to the surface it sits on.' },
+      { t: 'Test and clean up', d: 'We run the water, check every joint and take the old fixture away if you want it gone.' },
+    ],
+    photos: [
+      { src: work + 'shower-valve-install-elk-grove.jpeg', width: 750, height: 1000, alt: 'Copper shower valve set in framing in Elk Grove', caption: 'Shower valve set in the framing, Elk Grove' },
+      { src: work + 'shower-pan-rough-in-bathroom-remodel.jpeg', width: 750, height: 1000, alt: 'Shower rough-in with new supply lines, mixing valve and drain in an open wall', caption: 'New drain, supply lines and valve for a shower' },
+    ],
+    factorsHeading: 'What changes the price',
+    factorsLede: 'A like-for-like swap is the simple case. These are what add to it.',
+    factors: [
+      { t: 'Same spot or a new one', d: 'A new location needs water and waste lines run to it.' },
+      { t: 'Condition of the valves', d: 'Shutoffs that no longer close should be replaced while we are there.' },
+      { t: 'Behind the wall', d: 'Shower and tub valves sit inside the wall, so access matters.' },
+      { t: 'The fixture', d: 'Wall-mounted faucets, body sprays and freestanding tubs take longer to set.' },
+    ],
+    quotesHeading: 'From fixture customers',
+    quotes: ['eli', 'rajina', 'ralphy'],
+    faqs: [
+      { q: 'Can you install a fixture I already bought?', a: 'Yes. Send us the model before the visit so we can check that it fits your plumbing. The manufacturer’s warranty stays with the product, and our workmanship is covered for one year.' },
+      { q: 'Is it better to repair or replace a faucet or toilet?', a: 'Repair it if the body is sound and parts are available. Replace it if it is cracked or corroded, or if parts are no longer made.' },
+      { q: 'Do I need a permit to change a fixture?', a: 'Swapping a faucet or toilet in the same spot usually doesn’t need one. Moving pipes inside a wall or replacing a shower valve usually does. We tell you what applies in your city.' },
+      { q: 'My sink or toilet is clogged. Can you clear it?', a: 'No. We don’t clear or snake drains, so a drain cleaning company is the right call. If the fixture or the pipe turns out to be broken, we can replace it.' },
+    ],
+    ctaHeading: 'Have a list of fixtures?',
+    formService: 'Repair or something else',
+    related: ['remodel-plumbing', 'leak-and-pipe-repair', 'water-heater-installation'],
+    guides: ['bathroom-remodel-plumbing-checklist'],
   },
 ];
 
-/** Smaller jobs we do that don't have their own page. */
-export const repairs = [
-  'Leaks in walls, ceilings and under sinks',
-  'Shower valves and shutoff valves',
-  'Faucets, toilets and disposals',
-  'Pressure regulators',
-  'Hose bibs',
-  'Gas lines for ranges, dryers and barbecues',
-];
+/** The big-ticket services, shown with a photo on /services/ and in the footer. */
+export const mainServices = services.filter((s) => !s.small);
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug)!;

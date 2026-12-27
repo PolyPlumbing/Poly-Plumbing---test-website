@@ -3,7 +3,7 @@
 // see one company. Confirmed data only: anything unconfirmed is left out.
 // ─────────────────────────────────────────────────────────────
 import { site } from '@data/site';
-import { cities, otherAreas } from '@data/cities';
+import { areaNames } from '@data/areas';
 import { services } from '@data/services';
 import type { City } from '@data/cities';
 import type { Service, Faq } from '@data/services';
@@ -12,7 +12,7 @@ import type { Article } from '@data/blog';
 
 const abs = (p: string) => site.domain + p;
 const place = (name: string) => ({ '@type': 'City', name: `${name}, CA` });
-const areaServed = [...cities.map((c) => c.name), ...otherAreas].map(place);
+const areaServed = areaNames.map(place);
 
 /** The business itself. */
 export function businessNode() {

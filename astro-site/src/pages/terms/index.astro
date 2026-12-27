@@ -6,7 +6,7 @@ import { graph, businessNode, breadcrumbNode } from '@lib/schema';
 const path = '/terms/';
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Terms of Service', url: path }];
 const schema = graph([businessNode(), breadcrumbNode(crumbs)]);
-const updated = 'June 6, 2026';
+const updated = 'December 27, 2026';
 ---
 <PolyLayout
   title="Terms of Service | Poly Plumbing Inc."
@@ -34,7 +34,7 @@ const updated = 'June 6, 2026';
     <p>Our workmanship is backed by the warranty described at the time of service. Manufacturer warranties on parts and equipment are provided by their respective manufacturers.</p>
 
     <h2>Licensing</h2>
-    <p>{site.name} is a licensed California plumbing contractor (CA CSLB Lic. #{site.cslb}) and carries general liability and workers’ compensation insurance.</p>
+    <p>{site.name} is a licensed California plumbing contractor (CA CSLB Lic. #{site.cslb}) and is insured.</p>
 
     <h2>Limitation of liability</h2>
     <p>This website is provided “as is.” To the extent permitted by law, we are not liable for damages arising from use of the site itself. Service work is covered by the agreement and warranty provided at the time of service.</p>

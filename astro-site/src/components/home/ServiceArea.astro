@@ -2,8 +2,8 @@
 // SERVICE AREA — typographic directory, not a chip cloud or a sitemap.
 // Cities with a live page become interactive rows; the rest render as plain
 // text so we never ship a 404. Link targets come straight from
-// @data/localLinks — no URLs are constructed here.
-import { areaCities } from "@data/localLinks";
+// @data/areas — no URLs are constructed here.
+import { areas } from "@data/areas";
 
 const HOME_BASE = "Roseville";
 ---
@@ -24,7 +24,7 @@ const HOME_BASE = "Roseville";
     <div class="area__dir" data-reveal data-reveal-delay="1">
 
       <ul class="cities" role="list">
-        {areaCities.map((c) => {
+        {areas.map((c) => {
           const isHome = c.name === HOME_BASE;
           const Row = c.href ? "a" : "span";
           return (

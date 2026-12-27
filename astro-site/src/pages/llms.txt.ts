@@ -3,6 +3,7 @@ import { site } from '@data/site';
 import { googleRatingText } from '@data/reviews';
 import { services, repairs } from '@data/services';
 import { cities, otherAreas } from '@data/cities';
+import { projects, jobPage } from '@data/projects';
 import { articles } from '@data/blog';
 
 // A plain summary of the business for AI assistants, built from the same data
@@ -23,6 +24,7 @@ export const GET: APIRoute = () => {
 - Google rating: ${googleRatingText}
 - Estimates: free, written, no obligation
 - Warranty: one year on workmanship
+- Payment: cards, checks, cash and Zelle. Financing is available on larger projects.
 - Not offered: drain clearing or drain cleaning
 - Not related to polybutylene ("poly") pipe. The company installs copper and PEX.
 
@@ -34,11 +36,14 @@ ${services.map((s) => link(s.name, `/services/${s.slug}/`, s.short)).join('\n')}
 ${cities.map((c) => link(`${c.name}, CA`, `/service-areas/${c.slug}/`)).join('\n')}
 - Also: ${otherAreas.join(', ')}
 
+## Finished jobs
+${projects.filter(jobPage).map((p) => link(`${p.title}, ${p.city}, CA`, jobPage(p)!, p.text)).join('\n')}
+
 ## Guides
 ${articles.map((a) => link(a.title, `/blog/${a.slug}/`, a.answer)).join('\n')}
 
 ## More
-${[link('Projects', '/projects/'), link('Burst water line replaced in Lincoln, CA', '/projects/lincoln-water-line-replacement/'), link('Reviews', '/reviews/'), link('About', '/about/'), link('Contact and free estimate', '/contact/')].join('\n')}
+${[link('Projects', '/projects/'), link('Reviews', '/reviews/'), link('About', '/about/'), link('Contact and free estimate', '/contact/')].join('\n')}
 
 Prices are given per job after a free estimate, so please don't quote prices for this company.
 `;

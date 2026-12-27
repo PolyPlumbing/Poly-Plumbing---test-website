@@ -7,6 +7,7 @@ import { cities, otherAreas } from '@data/cities';
 import { services } from '@data/services';
 import type { City } from '@data/cities';
 import type { Service, Faq } from '@data/services';
+import type { Project } from '@data/projects';
 import type { Article } from '@data/blog';
 
 const abs = (p: string) => site.domain + p;
@@ -86,6 +87,24 @@ export function articleNode(a: Article) {
     dateModified: a.updated ?? a.published,
     author: { '@id': site.businessId },
     publisher: { '@id': site.businessId },
+  };
+}
+
+/** A finished job: what was done, where, and the photos that show it. */
+export function projectNode(p: Project) {
+  const s = p.story!;
+  const url = abs(`/projects/${p.id}/`);
+  const photos = [s.before, ...s.stages.map((x) => x.photo), s.after];
+  return {
+    '@type': 'WebPage',
+    '@id': url + '#page',
+    url,
+    name: s.h1,
+    description: s.metaDescription,
+    about: { '@id': abs(`/services/${p.service}/`) + '#service' },
+    contentLocation: place(p.city),
+    publisher: { '@id': site.businessId },
+    image: photos.map((x) => ({ '@type': 'ImageObject', contentUrl: abs(x.src), caption: x.alt, width: x.width, height: x.height, creator: { '@id': site.businessId } })),
   };
 }
 

@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { site } from '@data/site';
 import { services } from '@data/services';
 import { cities } from '@data/cities';
+import { projects } from '@data/projects';
 import { articles } from '@data/blog';
 
 // Services, cities and guides are added on their own. Only guides carry a date,
@@ -11,7 +12,7 @@ export const GET: APIRoute = () => {
     ...['/', '/services/', '/service-areas/', '/projects/', '/about/', '/reviews/', '/blog/', '/contact/', '/privacy/', '/terms/'].map((path) => ({ path })),
     ...services.map((s) => ({ path: `/services/${s.slug}/` })),
     { path: '/services/tankless-water-heater-installation-lincoln/' },
-    { path: '/projects/lincoln-water-line-replacement/' },
+    ...projects.filter((p) => p.story).map((p) => ({ path: `/projects/${p.id}/` })),
     ...cities.map((c) => ({ path: `/service-areas/${c.slug}/` })),
     ...articles.map((a) => ({ path: `/blog/${a.slug}/`, date: a.updated ?? a.published })),
   ];

@@ -7,6 +7,7 @@
 // Photography is REAL Poly project work only, matched to the review's service
 // category. Captions are omitted deliberately — the card's own project line
 // carries the context, and no image is presented as the reviewer's own job.
+import { srcset } from '@lib/photo';
 import { googleRating } from "@data/reviews";
 import { customerQuotes as q } from "@data/customerQuotes";
 
@@ -124,7 +125,7 @@ const stars = Array.from({ length: 5 });
           <li class="rcard" data-card>
             <article class="rcard__inner">
               <div class="rcard__media">
-                <img src={c.img} width="750" height="1000" alt={c.alt} style={`object-position:${c.pos ?? "50% 50%"}`} loading="lazy" decoding="async" />
+                <img src={c.img} srcset={srcset(c.img)} sizes="(max-width: 700px) 80vw, 400px" width="750" height="1000" alt={c.alt} style={`object-position:${c.pos ?? "50% 50%"}`} loading="lazy" decoding="async" />
               </div>
               <div class="rcard__body">
                 <h3 class="rcard__h">{c.heading}</h3>

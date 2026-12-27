@@ -1,0 +1,111 @@
+---
+// One finished job, told from its photos. All words come from data/projects.ts.
+import PolyLayout from '@layouts/PolyLayout.astro';
+import PageHead from '@components/home/PageHead.astro';
+import ProjectCard from '@components/home/ProjectCard.astro';
+import QuoteList from '@components/home/QuoteList.astro';
+import LinkRows from '@components/home/LinkRows.astro';
+import CtaSection from '@components/home/CtaSection.astro';
+import { projects, jobPage } from '@data/projects';
+import { getService } from '@data/services';
+import { cities } from '@data/cities';
+import { quote } from '@data/customerQuotes';
+import { srcset } from '@lib/photo';
+import { graph, businessNode, breadcrumbNode, projectNode } from '@lib/schema';
+
+export function getStaticPaths() {
+  return projects.filter((p) => p.story).map((p) => ({ params: { project: p.id }, props: { p, s: p.story! } }));
+}
+const { p, s } = Astro.props;
+const path = `/projects/${p.id}/`;
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Projects', url: '/projects/' }, { name: p.title, url: path }];
+const service = getService(p.service);
+const city = cities.find((c) => c.name === p.city);
+const q = s.quote && quote(s.quote);
+// Other jobs with a page come first, then the rest
+const others = projects.filter((x) => x !== p && x.photo).sort((a, b) => Number(!!jobPage(b)) - Number(!!jobPage(a))).slice(0, 3);
+const pair = [{ label: 'Before', photo: s.before }, { label: 'After', photo: s.after }];
+---
+<PolyLayout title={s.metaTitle} path={path} shareImage={s.after.src} description={s.metaDescription}
+  schema={graph([businessNode(), breadcrumbNode(crumbs), projectNode(p)])}>
+  <PageHead h1={s.h1} crumbs={crumbs.slice(0, 2)} sub={s.sub} />
+
+  <section class="section pairs" aria-label="Before and after"><div class="wrap">
+    <div class="ba">
+      {pair.map((x) => (
+        <figure class:list={{ after: x.label === 'After' }}>
+          <div class="media"><img src={x.photo.src} srcset={srcset(x.photo.src)} sizes="(max-width: 1240px) 47vw, 600px" alt={x.photo.alt} width={x.photo.width} height={x.photo.height} loading="eager" fetchpriority="high" decoding="async" style={x.photo.position && `object-position:${x.photo.position}`} /></div>
+          <figcaption><strong>{x.label}</strong>{x.photo.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div></section>
+
+  <section class="about" aria-labelledby="about-h"><div class="wrap"><div class="panel">
+    <div>
+      <h2 class="h2" id="about-h">About the job</h2>
+      <dl>{s.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </div>
+    <div class="story">{s.overview.map((t) => <p>{t}</p>)}</div>
+  </div></div></section>
+
+  <section class="section" aria-labelledby="how-h"><div class="wrap">
+    <h2 class="h2" id="how-h">{s.stagesHeading}</h2>
+    <div class="stages">
+      {s.stages.map((x) => (
+        <article>
+          <div class="media" style={x.photo.width > x.photo.height * 1.3 ? `aspect-ratio:${x.photo.width}/${x.photo.height}` : undefined}><img src={x.photo.src} srcset={srcset(x.photo.src)} sizes="(max-width: 760px) 92vw, 600px" alt={x.photo.alt} width={x.photo.width} height={x.photo.height} loading="lazy" decoding="async" style={x.photo.position && `object-position:${x.photo.position}`} /></div>
+          <div><h3>{x.t}</h3><p class="lede">{x.d}</p></div>
+        </article>
+      ))}
+    </div>
+  </div></section>
+
+  {q && <QuoteList heading="What the customer said" quotes={[q]} />}
+
+  <section class="section section--paper2" aria-labelledby="next-h"><div class="wrap">
+    <h2 class="h2" id="next-h">{s.next.heading}</h2>
+    <p class="lede next">{s.next.text}</p>
+    <LinkRows columns={2} items={[
+      { name: service.name, text: service.short, href: `/services/${service.slug}/` },
+      ...(city ? [{ name: `Plumber in ${city.name}`, text: 'Permits, common problems and other jobs here.', href: `/service-areas/${city.slug}/` }] : []),
+    ]} />
+  </div></section>
+
+  <section class="section" aria-labelledby="more-h"><div class="wrap">
+    <div class="head"><h2 class="h2" id="more-h">More of our work</h2><a class="tlink" href="/projects/">All projects</a></div>
+    <ul class="grid" role="list">{others.map((o) => <ProjectCard p={o} large={false} />)}</ul>
+  </div></section>
+  <CtaSection heading={s.ctaHeading} service={service.formService} />
+</PolyLayout>
+<style>
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 22px); }
+  figure { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r-lg); background: var(--paper-2); }
+  figure .media { aspect-ratio: 1 / 1.05; border-radius: 0; }
+  figcaption { flex: 1; padding: clamp(18px, 2vw, 28px); font-size: 17px; line-height: 1.5; }
+  figcaption strong { display: block; margin-bottom: 4px; font-family: var(--font-display); font-stretch: 112%; font-size: clamp(20px, 2vw, 26px); letter-spacing: -0.02em; }
+  .after { background: var(--navy); color: #fff; }
+  .after strong { color: var(--accent); }
+  .panel { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); padding: clamp(28px, 4.4vw, 64px); border-radius: var(--r-lg); background: var(--paper-2); }
+  dl { margin-top: 26px; border-top: 2px solid var(--ink); }
+  dl div { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line-strong); }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-weight: 600; }
+  .story p { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.6; }
+  .story p + p { margin-top: 20px; }
+  .stages { display: grid; gap: clamp(44px, 6vw, 88px); margin-top: clamp(32px, 4vw, 54px); }
+  article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 6vw, 96px); align-items: center; }
+  article:nth-child(even) .media { order: 2; }
+  article .media { aspect-ratio: 5 / 4.6; }
+  h3 { font-size: clamp(23px, 2.3vw, 32px); }
+  .lede { margin-top: 14px; }
+  .next { margin-bottom: 32px; }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 32px; }
+  .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px clamp(16px, 2vw, 28px); margin-top: clamp(28px, 3.4vw, 46px); }
+  @media (max-width: 760px) {
+    .panel, article { grid-template-columns: minmax(0, 1fr); }
+    article:nth-child(even) .media { order: 0; }
+    figure .media { aspect-ratio: 3 / 4; }
+    figcaption { padding: 14px; font-size: 15px; }
+  }
+</style>

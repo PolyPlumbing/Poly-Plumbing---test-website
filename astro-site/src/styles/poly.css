@@ -4,6 +4,10 @@
    Text on teal is always navy; teal text on white uses --accent-deep.
    ============================================================ */
 
+/* ---- Fonts ----------------------------------------------- */
+@font-face { font-family: "Archivo"; font-weight: 700; font-stretch: 112%; font-display: swap; src: url("/fonts/archivo-112-700.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400 700; font-display: swap; src: url("/fonts/inter.woff2") format("woff2"); }
+
 /* ---- Tokens ---------------------------------------------- */
 :root {
   /* Brand */

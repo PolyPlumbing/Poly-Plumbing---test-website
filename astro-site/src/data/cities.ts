@@ -19,6 +19,7 @@ export interface City {
   intro: string[];
   jobs: { slug: string; text: string }[]; // service slug + why it matters here
   local: { t: string; d: string; link?: { label: string; href: string } }[];
+  /** Jobs told here only. Jobs with their own page under /projects/ are added on their own. */
   projects?: { heading: string; text: string; photo?: Photo; link?: { label: string; href: string } }[];
   neighborhoods: string[];
   quotes: QuoteKey[];
@@ -99,7 +100,7 @@ export const cities: City[] = [
     slug: 'lincoln',
     name: 'Lincoln',
     metaTitle: 'Plumber in Lincoln, CA | Poly Plumbing Inc.',
-    metaDescription: 'Licensed plumber in Lincoln, CA for tankless water heaters, main water lines, repipes and remodels. See a real Lincoln job and reviews. Free written estimates.',
+    metaDescription: 'Licensed plumber in Lincoln, CA for tankless water heaters, main water lines, repipes and remodels. See real Lincoln jobs and reviews. Free written estimates.',
     h1: 'Plumber in Lincoln, CA',
     heroSub: 'Water service lines, tankless water heaters and remodel plumbing, with real Lincoln jobs to show for it.',
     hero: { src: work + 'lincoln-tankless-installed.jpeg', width: 1125, height: 1500, position: '50% 42%', alt: 'Completed Navien tankless water heater installed by Poly Plumbing in a Lincoln home, with copper water lines and a yellow gas line' },
@@ -119,11 +120,6 @@ export const cities: City[] = [
       { t: 'Slow leaks show up on the bill', d: 'If your water bill jumps for no reason, test the line between the meter and the house. It takes five minutes.', link: { label: 'How to test for a leak', href: '/services/water-line-replacement/' } },
     ],
     projects: [{
-      heading: 'A burst water line, replaced from the meter to the house',
-      text: 'John’s main water service line had split underground. In two days we ran about 30 feet of new line, rebuilt the riser at the house, and patched the walkway we had to cut.',
-      photo: { src: work + 'lincoln-water-line-trench.jpeg', width: 1300, height: 1248, alt: 'New water line bedded in sand in an open trench running from the City of Lincoln meter box to the house' },
-      link: { label: 'See the full job', href: '/projects/lincoln-water-line-replacement/' },
-    }, {
       heading: 'A tankless water heater moved to a better spot',
       text: 'A Lincoln homeowner’s tankless water heater had failed, and it had been badly placed to begin with. We installed a new Navien unit, moved it, and rerouted the water and gas lines to suit.',
       photo: { src: work + 'lincoln-tankless-reroute.jpeg', width: 1500, height: 1125, alt: 'Rerouted copper water and gas lines in an open wall during the Lincoln tankless job' },

@@ -28,6 +28,45 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    slug: 'how-to-compare-plumbing-estimates',
+    title: 'How to compare plumbing estimates',
+    metaTitle: 'How to Compare Plumbing Estimates | Poly Plumbing',
+    category: 'Hiring a plumber',
+    excerpt: 'Three prices for the same repipe or water line can be far apart. Here is how to see what each one leaves out before you choose.',
+    published: '2026-12-27',
+    image: '/images/work/valve-repair-poly-tech.jpeg',
+    imageAlt: 'Poly Plumbing technician working on valves in an opened wall',
+    imageSize: [1200, 1600],
+    answer: 'Compare what is included before you compare the totals. Check that each estimate covers the same work, the permit, closing up walls or trenches, and a written warranty. Then look up each license. The lowest number is often the one with the most left out.',
+    sections: [
+      { h: 'Put these side by side', p: ['Ask each plumber the same questions. If an answer isn’t on the estimate, ask for it in writing.'], table: { columns: ['Question', 'Why it changes the price'], rows: [
+        ['What exactly is being replaced?', 'One section of pipe and the whole line are different jobs, even if both are called a repipe or a new water line'],
+        ['Which material and brand?', 'Copper costs more than PEX, and water heaters vary a lot by size and model'],
+        ['Is the permit included, and who meets the inspector?', 'A price without the permit isn’t the full price'],
+        ['Who closes the walls, the trench or the concrete?', 'Patching is easy to leave out and expensive to add later'],
+        ['What could cost extra?', 'A careful estimate names the unknowns, such as pipe under a slab'],
+        ['What does the warranty cover, and for how long?', 'Workmanship and the manufacturer’s parts are two separate warranties'],
+      ] } },
+      { h: 'Check the license first', p: [
+        'Anyone can print a license number. Look it up on the <a href="https://www.cslb.ca.gov/">Contractors State License Board website</a> and make sure the name matches and the license is active. Plumbing contractors hold a C-36 license.',
+        'Ask about insurance too. A contractor with employees must carry workers’ compensation insurance.',
+      ] },
+      { h: 'Know the rule on deposits', p: ['For home improvement work in California, the down payment can’t be more than $1,000 or 10 percent of the contract price, whichever is less. After that, payments shouldn’t get ahead of the work that has been done. If someone asks for half up front, that is your answer.'] },
+      { h: 'Notice how they looked at the job', list: [
+        'Did they inspect the meter, the pipe or the crawlspace, or price it from the doorway?',
+        'Did they explain what they found in words you understood?',
+        'Did they tell you when a smaller repair would do?',
+        'Can they show you a finished job like yours?',
+      ], p: ['The state license board suggests getting at least three written bids, and not taking the lowest one automatically.'] },
+      { h: 'How ours works', p: ['We look at the job, explain what we found and give you a free written price. If you have other estimates, have them with you and we will go through the differences.'] },
+    ],
+    sources: [
+      { label: 'Contractors State License Board: finding the right contractor', href: 'https://www.cslb.ca.gov/consumers/hire_a_contractor/finding_the_right_contractor.aspx' },
+      { label: 'Contractors State License Board: home improvement contracts', href: 'https://www.cslb.ca.gov/Consumers/Hire_A_Contractor/Home_Improvement_Contracts/What_Is_A_Contract.aspx' },
+    ],
+    service: 'repiping',
+  },
+  {
     slug: 'water-heater-permit-roseville',
     title: 'Do you need a permit to replace a water heater in Roseville?',
     metaTitle: 'Water Heater Permits in Roseville, CA | Poly Plumbing',

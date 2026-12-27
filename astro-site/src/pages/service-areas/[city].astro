@@ -9,9 +9,11 @@ import QuoteList from '@components/home/QuoteList.astro';
 import FaqSection from '@components/home/FaqSection.astro';
 import CtaSection from '@components/home/CtaSection.astro';
 import { cities, getCity } from '@data/cities';
+import { projects, jobPage } from '@data/projects';
 import { getService } from '@data/services';
 import { quote } from '@data/customerQuotes';
 import { site } from '@data/site';
+import { srcset } from '@lib/photo';
 import { graph, businessNode, cityServiceNode, breadcrumbNode, faqNode } from '@lib/schema';
 
 export function getStaticPaths() {
@@ -22,6 +24,11 @@ const path = `/service-areas/${c.slug}/`;
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Service areas', url: '/service-areas/' }, { name: c.name, url: path }];
 const jobs = c.jobs.map((j) => ({ name: getService(j.slug).name, text: j.text, href: `/services/${j.slug}/` }));
 const h = c.hero;
+// Jobs with a story in data/projects.ts come first
+const cityProjects = [
+  ...projects.filter((p) => p.story && p.city === c.name).map((p) => ({ heading: p.title, text: p.text, photo: p.photo, link: { label: 'See the full job', href: jobPage(p)! } })),
+  ...(c.projects ?? []),
+];
 ---
 <PolyLayout title={c.metaTitle} description={c.metaDescription} path={path} heroImage={h && { desktop: h.src, mobile: h.src }} shareImage={h?.src}
   schema={graph([businessNode(), cityServiceNode(c), breadcrumbNode(crumbs), faqNode(c.faqs)])}>
@@ -40,18 +47,18 @@ const h = c.hero;
     </div>
   </div></section>
 
-  {c.projects?.map((p, i) => (
+  {cityProjects.map((p, i) => (
     <section class:list={['section section--paper2', { follow: i > 0 }]} aria-labelledby={`proj-${i}`}><div class:list={['wrap', { two: !!p.photo }, 'proj']}>
       <div>
         <h2 class="h2" id={`proj-${i}`}>{p.heading}</h2>
         <p class="lede">{p.text}</p>
         {p.link && <a class="tlink" href={p.link.href}>{p.link.label}</a>}
       </div>
-      {p.photo && <div class="media"><img src={p.photo.src} alt={p.photo.alt} width={p.photo.width} height={p.photo.height} loading="lazy" decoding="async" /></div>}
+      {p.photo && <div class="media"><img src={p.photo.src} srcset={srcset(p.photo.src)} sizes="(max-width: 860px) 92vw, 640px" alt={p.photo.alt} width={p.photo.width} height={p.photo.height} loading="lazy" decoding="async" /></div>}
     </div></section>
   ))}
 
-  <section class:list={['section', { 'section--paper2': !c.projects }]} aria-labelledby="local-h"><div class="wrap">
+  <section class:list={['section', { 'section--paper2': !cityProjects.length }]} aria-labelledby="local-h"><div class="wrap">
     <h2 class="h2" id="local-h">Worth knowing in {c.name}</h2>
     <div class:list={['local', { pair: c.local.length === 2 }]}>
       {c.local.map((l) => <div><h3 class="h3">{l.t}</h3><p>{l.d}</p>{l.link && <a class="tlink" href={l.link.href}>{l.link.label}</a>}</div>)}

@@ -1,0 +1,39 @@
+---
+// One finished job. Large when it has its own page, smaller otherwise.
+import { projectLink, jobPage } from '@data/projects';
+import type { Project } from '@data/projects';
+import { quote } from '@data/customerQuotes';
+import { srcset } from '@lib/photo';
+interface Props { p: Project; large?: boolean; eager?: boolean; heading?: 'h2' | 'h3'; }
+const { p, large = !!jobPage(p), eager = false, heading: H = 'h3' } = Astro.props;
+---
+<li id={p.id} class:list={['card', { large }]} data-type={p.type}>
+  <a href={projectLink(p)}>
+    {p.photo
+      ? <span class="media"><img src={p.photo.src} srcset={srcset(p.photo.src)} sizes={large ? '(max-width: 760px) 92vw, 600px' : '(max-width: 760px) 92vw, 400px'} alt={p.photo.alt} width={p.photo.width} height={p.photo.height} loading={eager ? 'eager' : 'lazy'} decoding="async" style={p.photo.position && `object-position:${p.photo.position}`} /></span>
+      : p.quote && <span class="media said"><span>“{quote(p.quote).text}”</span><strong>{quote(p.quote).author}</strong></span>}
+    <span class="type">{[p.type, p.city].filter(Boolean).join(', ')}</span>
+    <H class="h3">{p.title}</H>
+    <span class="t">{p.text}</span>
+    {jobPage(p) && <span class="tlink">See the full job</span>}
+  </a>
+</li>
+<style>
+  .card { grid-column: span 2; scroll-margin-top: 90px; }
+  .large { grid-column: span 3; }
+  a { display: block; border-radius: var(--r-lg); }
+  a:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 5px; }
+  a:active { transform: translateY(1px); }
+  .media { display: block; aspect-ratio: 3 / 4; margin-bottom: 18px; }
+  .large .media { aspect-ratio: 1.08; }
+  .said { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: clamp(24px, 2.4vw, 34px); background: var(--navy); color: #fff; font-size: clamp(17px, 1.35vw, 19px); line-height: 1.55; }
+  .said strong { color: var(--accent); font-size: 16px; }
+  .type { display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: var(--accent-deep); }
+  .large .h3 { font-size: clamp(22px, 2vw, 28px); }
+  .h3 { transition: color 0.2s var(--ease); }
+  a:hover .h3 { color: var(--accent-deep); }
+  .t { display: block; margin-top: 8px; color: var(--muted); font-size: 16.5px; line-height: 1.55; max-width: 56ch; }
+  .tlink { margin-top: 14px; }
+  @media (max-width: 1000px) { .card { grid-column: span 3; } }
+  @media (max-width: 760px) { .card { grid-column: 1 / -1; } .media, .large .media { aspect-ratio: 1; } .said { aspect-ratio: auto; } }
+</style>

@@ -9,6 +9,7 @@ import QuoteList from '@components/home/QuoteList.astro';
 import FaqSection from '@components/home/FaqSection.astro';
 import CtaSection from '@components/home/CtaSection.astro';
 import { customerQuotes as q } from '@data/customerQuotes';
+import { srcset } from '@lib/photo';
 import { graph, businessNode, cityServiceNode, breadcrumbNode, faqNode } from '@lib/schema';
 
 const path = '/services/tankless-water-heater-installation-lincoln/';
@@ -50,7 +51,7 @@ const faqs = [
           <div><dt>The result</dt><dd>Reliable hot water again, with the connections neat and easy to reach for service.</dd></div>
         </dl>
       </div>
-      <figure><div class="media"><img src="/images/work/lincoln-tankless-reroute.jpeg" alt="Rerouted copper water and gas lines in the wall cavity during the Lincoln tankless job" width="1500" height="1125" loading="lazy" decoding="async" /></div><figcaption>Behind the wall: the rerouted copper water and gas lines</figcaption></figure>
+      <figure><div class="media"><img src="/images/work/lincoln-tankless-reroute.jpeg" srcset={srcset('/images/work/lincoln-tankless-reroute.jpeg')} sizes="(max-width: 860px) 92vw, 640px" alt="Rerouted copper water and gas lines in the wall cavity during the Lincoln tankless job" width="1500" height="1125" loading="lazy" decoding="async" /></div><figcaption>Behind the wall: the rerouted copper water and gas lines</figcaption></figure>
     </div>
   </div></section>
 

@@ -2,7 +2,6 @@
 // Reusable quote form — submits to the /api/quote serverless route (Vercel)
 // via fetch, with a no-JS fallback POST to the same endpoint. See DEPLOYMENT.md.
 // Locally the POST will not be captured (documented in README/launch notes).
-import { googleRatingText } from '@data/reviews';
 interface Props { heading?: string; sub?: string; urgentCall?: boolean; reassure?: string; projectFields?: boolean; defaultService?: string; }
 const {
   heading = 'Get a Free Estimate in Under 60 Seconds',
@@ -25,13 +24,13 @@ const serviceOptions = ['Bathroom or kitchen remodel', 'Whole-home repipe', 'Wat
         <!-- Honeypot (hidden from humans; bots that fill it are dropped server-side) -->
         <p class="qf-hp" aria-hidden="true"><label>Don’t fill this out if you’re human: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
 
-        <div class="qf-row">
+        <div class="qf-row qf-row--name">
           <div class="qf-group">
             <label class="qf-label" for="qf-fname">First Name</label>
             <input class="qf-input" type="text" id="qf-fname" name="first_name" placeholder="John" autocomplete="given-name" required />
           </div>
           <div class="qf-group">
-            <label class="qf-label" for="qf-lname">Last Name <span class="qf-opt">(optional)</span></label>
+            <label class="qf-label" for="qf-lname">Last Name</label>
             <input class="qf-input" type="text" id="qf-lname" name="last_name" placeholder="Smith" autocomplete="family-name" />
           </div>
         </div>
@@ -45,6 +44,21 @@ const serviceOptions = ['Bathroom or kitchen remodel', 'Whole-home repipe', 'Wat
             <label class="qf-label" for="qf-email">Email <span class="qf-opt">(optional)</span></label>
             <input class="qf-input" type="email" id="qf-email" name="email" placeholder="you@email.com" autocomplete="email" />
           </div>
+        </div>
+
+        <div class="qf-group">
+          <label class="qf-label" for="qf-message">{projectFields ? 'What do you need done?' : 'Describe the Issue'}</label>
+          <textarea class="qf-textarea" id="qf-message" name="message" placeholder="Tell us a bit about what's going on..." required></textarea>
+        </div>
+
+        {/* Shown by the script below, because sending photos needs it */}
+        <div class="qf-group qf-photos" hidden>
+          <span class="qf-label" id="qf-photos-l">Photos <span class="qf-opt">(optional, up to 4)</span></span>
+          <label class="qf-file">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            <span data-file-text>Add photos of the pipe, heater or room</span>
+            <input type="file" accept="image/*" multiple aria-labelledby="qf-photos-l" />
+          </label>
         </div>
 
         {projectFields && (
@@ -63,16 +77,6 @@ const serviceOptions = ['Bathroom or kitchen remodel', 'Whole-home repipe', 'Wat
           </div>
         )}
 
-        <div class="qf-group">
-          <label class="qf-label" for="qf-message">{projectFields ? 'What do you need done?' : 'Describe the Issue'}</label>
-          <textarea class="qf-textarea" id="qf-message" name="message" placeholder="Tell us a bit about what's going on..." required></textarea>
-        </div>
-
-        <div class="qf-guarantee">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          Average Response Time: <strong>Under 1 Hour</strong>
-        </div>
-
         <button type="submit" class="qf-submit">
           <span class="qf-submit-label">Get Free Estimate</span>
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
@@ -80,15 +84,6 @@ const serviceOptions = ['Bathroom or kitchen remodel', 'Whole-home repipe', 'Wat
         <p class="qf-status" role="alert" aria-live="assertive" hidden></p>
         <p class="qf-reassure">{reassure}</p>
 
-        <div class="qf-assure">
-          <span class="qf-assure-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>No Obligation</span>
-          <span class="qf-assure-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Fast Response</span>
-        </div>
-        <div class="qf-cred">
-          <span class="qf-cred-item"><span class="qf-cred-stars" aria-hidden="true">★★★★★</span>{googleRatingText}</span>
-          <span class="qf-cred-item">Licensed California C-36</span>
-          <span class="qf-cred-item">Serving Greater Sacramento</span>
-        </div>
         {urgentCall && (
           <p class="qf-call">Need immediate help? <a href="tel:+19168499181">Call (916) 849-9181</a></p>
         )}
@@ -123,9 +118,10 @@ const serviceOptions = ['Bathroom or kitchen remodel', 'Whole-home repipe', 'Wat
     background-repeat: no-repeat; background-position: right 15px center;
   }
   .qf-select option { color: #0f172a; background: #fff; }
-  .qf-guarantee { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: rgba(255,255,255,.6); margin: 4px 0 16px; }
-  .qf-guarantee svg { color: var(--teal); flex-shrink: 0; }
-  .qf-guarantee strong { color: #fff; font-weight: 700; margin-left: 3px; }
+  .qf-photos[hidden] { display: none; }
+  .qf-file { position: relative; display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 10px 16px; border: 1.5px dashed rgba(255,255,255,.4); border-radius: 9px; font-size: 15.5px; cursor: pointer; }
+  .qf-file svg { flex: none; }
+  .qf-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
   .qf-submit { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 9px; background: linear-gradient(135deg, #1FD0DA 0%, var(--teal) 55%, var(--teal-hover) 100%); color: #fff; border: none; cursor: pointer; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 16.5px; padding: 17px 24px; border-radius: 9px; line-height: 1; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 10px 28px -10px rgba(25,194,204,.5); transition: transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s ease, filter .2s ease; }
   .qf-submit:hover { filter: brightness(1.05); transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 16px 38px -12px rgba(25,194,204,.55); }
   .qf-submit:active { transform: scale(.98); }
@@ -134,28 +130,51 @@ const serviceOptions = ['Bathroom or kitchen remodel', 'Whole-home repipe', 'Wat
   .qf-submit:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
   .qf-submit:disabled, .qf-submit.is-loading { cursor: not-allowed; filter: none; transform: none; opacity: .72; box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
   .qf-status { margin-top: 14px; font-size: 13px; line-height: 1.5; color: #FFC2BB; background: rgba(229,115,106,.12); border: 1px solid rgba(229,115,106,.32); border-radius: 9px; padding: 11px 14px; }
-  .qf-assure { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px 20px; margin-top: 17px; }
-  .qf-assure-item { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,.65); }
-  .qf-assure-item svg { color: var(--teal); flex-shrink: 0; }
-  .qf-cred { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 16px; margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,.08); }
-  .qf-cred-item { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,.55); }
-  .qf-cred-stars { color: #F6B53C; letter-spacing: 1px; font-size: 10px; }
   .qf-call { text-align: center; margin: 13px 0 0; font-size: 13px; color: rgba(255,255,255,.55); }
   .qf-call a { color: var(--teal); font-weight: 700; text-decoration: none; white-space: nowrap; transition: color .2s; }
   .qf-call a:hover { color: var(--teal-hover); }
 
-  @media (max-width: 520px) { .qf-row { grid-template-columns: 1fr; gap: 0; } .qf-card { padding: 28px 22px 26px; } }
+  @media (max-width: 520px) { .qf-row { grid-template-columns: 1fr; gap: 0; } .qf-row--name { grid-template-columns: 1fr 1fr; gap: 12px; } .qf-card { padding: 28px 22px 26px; } }
 </style>
 
 <script>
   // Progressive enhancement: submit the quote form to the /api/quote serverless
   // route via fetch. Native HTML5 validation still runs first; without JS the
   // form POSTs form-encoded to the same endpoint, which redirects to /thank-you/.
+  const MAX_PHOTOS = 4;
+
+  // Phone photos are far too big to send as they are. Drawing them again at a
+  // sensible size also drops their location data. Gives up on files it can't read.
+  async function shrink(file: File): Promise<string | null> {
+    try {
+      const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+      const scale = Math.min(1, 1400 / Math.max(bmp.width, bmp.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(bmp.width * scale);
+      canvas.height = Math.round(bmp.height * scale);
+      canvas.getContext('2d')!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+      for (const quality of [0.78, 0.6, 0.4]) {
+        const data = canvas.toDataURL('image/jpeg', quality).split(',')[1];
+        if (data.length < 950_000) return data; // four of these fit in one request
+      }
+    } catch { /* not a picture this browser can open */ }
+    return null;
+  }
+
   document.querySelectorAll<HTMLFormElement>('.qf-form').forEach((form) => {
     const btn = form.querySelector<HTMLButtonElement>('.qf-submit');
     const label = form.querySelector<HTMLElement>('.qf-submit-label');
     const status = form.querySelector<HTMLElement>('.qf-status');
+    const picker = form.querySelector<HTMLInputElement>('input[type="file"]');
+    const pickerText = form.querySelector<HTMLElement>('[data-file-text]');
     let submitting = false;
+
+    form.querySelector<HTMLElement>('.qf-photos')!.hidden = false;
+    const emptyText = pickerText?.textContent ?? '';
+    picker?.addEventListener('change', () => {
+      const n = picker.files?.length ?? 0;
+      if (pickerText) pickerText.textContent = !n ? emptyText : n > MAX_PHOTOS ? `The first ${MAX_PHOTOS} photos will be sent` : `${n} photo${n > 1 ? 's' : ''} added. Tap to change.`;
+    });
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -173,11 +192,16 @@ const serviceOptions = ['Bathroom or kitchen remodel', 'Whole-home repipe', 'Wat
           ...Object.fromEntries(new FormData(form).entries()),
           elapsed: Math.round(performance.now()), // used by the spam check in src/lib/spam.ts
         };
-        const res = await fetch(form.action, {
+        const send = (photos: string[], missing: number) => fetch(form.action, {
           method: 'POST',
           headers: { 'content-type': 'application/json', accept: 'application/json' },
-          body: JSON.stringify(payload),
+          body: JSON.stringify({ ...payload, photos, photos_missing: missing }),
         });
+        const picked = [...(picker?.files ?? [])].slice(0, MAX_PHOTOS);
+        const photos = (await Promise.all(picked.map(shrink))).filter((x): x is string => !!x);
+        let res = await send(photos, picked.length - photos.length);
+        // The request matters more than the photos: if they are the problem, go without them.
+        if (photos.length && (res.status === 413 || res.status >= 500)) res = await send([], picked.length);
         const out = await res.json().catch(() => ({}));
         if (res.ok && out.ok) {
           // Tells /thank-you/ to count this lead once (a page refresh won't recount it).

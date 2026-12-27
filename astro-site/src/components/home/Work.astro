@@ -1,7 +1,8 @@
 ---
+import { srcset } from '@lib/photo';
 // SELECTED WORK — editorial project showcase.
 // Deliberately NOT another tile grid: one large photograph carries the section,
-// with a narrow information rail beside it. Three real projects rotate through
+// with a narrow information rail beside it. Real projects rotate through
 // the same frame, so the composition reads as a curated portfolio rather than
 // a gallery. All photography here is real Poly project work.
 //
@@ -40,6 +41,19 @@ const projects: Project[] = [
   {
     n: "02",
     city: "Lincoln, CA",
+    kicker: "Water Line",
+    title: "Burst Water Line",
+    phase: "About 30 feet, two days",
+    desc: "New line from the meter to the house, a rebuilt riser and a patched walkway.",
+    img: "/images/work/lincoln-water-line-new-riser.jpeg",
+    alt: "New copper riser with pressure regulator, shutoffs and hose bib beside a stone wall in Lincoln",
+    pos: "50% 30%",
+    stage: 3,
+    href: "/projects/lincoln-water-line-replacement/",
+  },
+  {
+    n: "03",
+    city: "Lincoln, CA",
     kicker: "Tankless Water Heater",
     title: "Tankless Water Heater",
     phase: "Water + gas reroute",
@@ -48,10 +62,10 @@ const projects: Project[] = [
     alt: "Navien tankless water heater installed in Lincoln with rerouted water and gas lines",
     pos: "50% 42%",
     stage: 2,
-    href: "/projects/#lincoln-tankless",
+    href: "/services/tankless-water-heater-installation-lincoln/",
   },
   {
-    n: "03",
+    n: "04",
     city: "Rocklin, CA",
     kicker: "New Construction",
     title: "New Construction",
@@ -89,12 +103,14 @@ const total = String(projects.length).padStart(2, "0");
 
     <!-- Showcase -->
     <div class="show" data-show data-reveal>
-      <!-- Stage: one frame, three photographs -->
+      <!-- Stage: one frame, one photograph per project -->
       <div class="stage">
         {projects.map((p, i) => (
           <figure class={`shot${i === 0 ? " is-active" : ""}`} data-shot={String(i)} aria-hidden={i === 0 ? "false" : "true"}>
             <img
               src={p.img}
+              srcset={srcset(p.img)}
+              sizes="(max-width: 1024px) 92vw, 780px"
               width="750"
               height="1000"
               alt={p.alt}
@@ -247,10 +263,11 @@ const total = String(projects.length).padStart(2, "0");
     grid-area: 1 / 1;
     opacity: 0;
     transform: translateY(10px);
-    transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+    transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), visibility 0.4s;
     pointer-events: none;
+    visibility: hidden; /* keeps the hidden links out of the tab order */
   }
-  .panel.is-active { opacity: 1; transform: none; pointer-events: auto; }
+  .panel.is-active { visibility: visible; opacity: 1; transform: none; pointer-events: auto; }
 
   .panel__meta { display: grid; gap: 7px; margin-bottom: 18px; }
   .panel__city {

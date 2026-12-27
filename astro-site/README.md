@@ -19,7 +19,17 @@ npm run preview  # preview the build
 |----------|-------------|--------|
 | `src/pages/services/[service].astro` | `src/data/services.ts` (published) | `/services/<slug>/` |
 | `src/pages/service-areas/[city].astro` | `src/data/cities.ts` (published) | `/service-areas/<slug>/` |
-| `src/pages/sitemap.xml.ts` | both | `/sitemap.xml` (auto) |
+| `src/pages/projects/[project].astro` | `src/data/projects.ts` (jobs with a `story`) | `/projects/<id>/` |
+| `src/pages/sitemap.xml.ts` | all | `/sitemap.xml` (auto) |
+
+## Add a finished job
+1. Put the photos in `public/images/work/`, named like `rocklin-repipe-before.jpeg`.
+2. Run `npm run photos` **before committing**. It removes location data and makes
+   the small copies phones load. (It also runs before every build.) Crop out house
+   numbers and license plates yourself.
+3. Add an entry at the top of `src/data/projects.ts`. With a `story` the job gets its
+   own page. The projects page, city page, service page, sitemap and `llms.txt`
+   pick it up on their own.
 
 ## Add a NEW service (no rebuild of the system)
 1. Open `src/data/services.ts`, fill an object's content fields.

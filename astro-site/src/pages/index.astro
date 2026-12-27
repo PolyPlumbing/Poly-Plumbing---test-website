@@ -20,6 +20,7 @@ const faqs = [
   { q: 'Can you work with my remodel contractor?', a: 'Yes. We do rough-in and finish plumbing for bathroom and kitchen remodels, additions, ADUs and new homes, and plan our visits around the other trades.' },
   { q: 'Do you install tankless water heaters?', a: 'Yes, including tank-to-tankless conversions. We size the unit to your home and take care of the gas, venting and water connections.' },
   { q: 'Is your work under warranty?', a: 'Yes. Our workmanship is covered for one year. If something we installed or repaired fails in that time, we come back and make it right at no cost to you.' },
+  { q: 'How can I pay, and do you offer financing?', a: 'By credit card, check, cash or Zelle. Financing is available on larger projects. Ask us when we price yours and we will explain the options.' },
   { q: 'Are you licensed and insured?', a: 'Yes. Poly Plumbing Inc. is a licensed California C-36 plumbing contractor, CSLB license #1145700, and fully insured for residential and commercial work.' },
   { q: 'Which cities do you serve?', a: 'We are based in Roseville and work in Rocklin, Lincoln, Granite Bay, Folsom, Sacramento, Antelope, Citrus Heights, Loomis, El Dorado Hills and nearby communities.' },
 ];
@@ -36,6 +37,6 @@ const faqs = [
   <Work />
   <Reviews />
   <ServiceArea />
-  <FaqSection heading="Questions homeowners ask us" faqs={faqs} />
+  <FaqSection heading="Questions homeowners ask us" faqs={faqs} guide={{ label: 'How to compare plumbing estimates', href: '/blog/how-to-compare-plumbing-estimates/' }} />
   <CtaSection />
 </PolyLayout>

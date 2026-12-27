@@ -7,6 +7,7 @@ import CtaSection from '@components/home/CtaSection.astro';
 import { articles, showDate } from '@data/blog';
 import { getService } from '@data/services';
 import { site } from '@data/site';
+import { srcset } from '@lib/photo';
 import { graph, businessNode, breadcrumbNode, articleNode } from '@lib/schema';
 
 export function getStaticPaths() {
@@ -39,7 +40,7 @@ const [w, h] = a.imageSize;
       {a.sources && <section class="src"><h2>Sources</h2><ul>{a.sources.map((s) => <li><a href={s.href} rel="noopener">{s.label}</a></li>)}</ul></section>}
     </article>
     <aside>
-      <figure class="media"><img src={a.image} alt={a.imageAlt} width={w} height={h} decoding="async" /></figure>
+      <figure class="media"><img src={a.image} srcset={srcset(a.image)} sizes="(max-width: 960px) 92vw, 320px" alt={a.imageAlt} width={w} height={h} decoding="async" /></figure>
       <h2 class="h3">We can help with this</h2>
       <p>{service.short}</p>
       <a class="tlink" href={`/services/${service.slug}/`}>{service.name}</a>

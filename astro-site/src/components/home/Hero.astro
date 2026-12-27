@@ -4,6 +4,7 @@
 // it sits small above the slogan; on service pages it is the large line.
 import Rating from './Rating.astro';
 import { site } from '@data/site';
+import { srcset } from '@lib/photo';
 interface Props {
   h1: string;
   slogan?: string;
@@ -27,11 +28,12 @@ const { h1, slogan, sub, image } = Astro.props;
         <a class="btn btn--ghost" href={site.phoneHref}>Call {site.phoneDisplay}</a>
       </div>
       <Rating />
+      <p class="hero__proof">Licensed, CSLB #{site.cslb}. Insured. Free written estimates.</p>
     </div>
   </div>
   <picture class="hero__media">
-    <source media="(max-width: 900px)" srcset={image.mobile} />
-    <img src={image.desktop} alt={image.alt} width={image.width} height={image.height} fetchpriority="high" style={`object-position:${image.position ?? '50% 50%'}`} />
+    <source media="(max-width: 900px)" srcset={srcset(image.mobile) ?? image.mobile} sizes="100vw" />
+    <img src={image.desktop} srcset={srcset(image.desktop)} sizes="62vw" alt={image.alt} width={image.width} height={image.height} fetchpriority="high" style={`object-position:${image.position ?? '50% 50%'}`} />
   </picture>
 </section>
 
@@ -45,6 +47,8 @@ const { h1, slogan, sub, image } = Astro.props;
   .hero__big span { display: block; }
   .hero__sub { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: rgba(255, 255, 255, 0.82); max-width: 47ch; margin-bottom: 34px; }
   .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+
+  .hero__proof { font-size: 15.5px; color: rgba(255, 255, 255, 0.82); }
 
   .hero__media { position: absolute; inset: 0 0 0 auto; width: 57%; z-index: -1; }
   .hero__media img { width: 100%; height: 100%; object-fit: cover; }

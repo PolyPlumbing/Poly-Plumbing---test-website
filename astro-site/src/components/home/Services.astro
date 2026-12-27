@@ -1,4 +1,5 @@
 ---
+import { srcset } from '@lib/photo';
 // The work Max wants most, first. Pictures are Max's choice: ask before changing them.
 const tiles = [
   { name: 'Bathroom and kitchen remodels', text: 'Rough-in through finished fixtures, on your contractor’s schedule or yours.', href: '/services/remodel-plumbing/', img: '/images/work/bathroom-remodel-plumbing-sacramento.jpeg', alt: 'Finished bathroom remodel in Sacramento with a freestanding tub and tiled shower, plumbed by Poly Plumbing', pos: '50% 46%' },
@@ -19,7 +20,7 @@ const tiles = [
         <li data-reveal>
           <a href={t.href}>
             <span class="media">
-              <img src={t.img} alt={t.alt} width="900" height="1200" loading="lazy" decoding="async" style={`object-position:${t.pos}`} />
+              <img src={t.img} srcset={srcset(t.img)} sizes="(max-width: 760px) 92vw, 600px" alt={t.alt} width="900" height="1200" loading="lazy" decoding="async" style={`object-position:${t.pos}`} />
             </span>
             <h3 class="h3">{t.name}</h3>
             <p>{t.text}</p>

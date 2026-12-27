@@ -3,14 +3,15 @@ import { site } from '@data/site';
 interface Props { estimate?: string; }
 const { estimate = '#estimate' } = Astro.props;
 ---
-<div class="bar">
+<div class="bar" data-callbar>
   <a href={site.phoneHref}>Call now</a>
   <a class="go" href={estimate}>Free estimate</a>
 </div>
 <style>
   .bar { display: none; }
   @media (max-width: 760px) {
-    .bar { position: fixed; inset: auto 0 0; z-index: 90; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--navy); border-top: 1px solid rgba(255, 255, 255, 0.16); }
+    .bar { position: fixed; inset: auto 0 0; z-index: 90; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--navy); border-top: 1px solid rgba(255, 255, 255, 0.16); transition: transform 0.3s var(--ease), visibility 0.3s; }
+    .bar.is-away { transform: translateY(100%); visibility: hidden; }
     a { display: grid; place-items: center; height: 48px; border-radius: var(--r); font-weight: 650; font-size: 16px; color: #fff; border: 1px solid rgba(255, 255, 255, 0.4); }
     a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
     a:active { transform: translateY(1px); }
@@ -18,3 +19,10 @@ const { estimate = '#estimate' } = Astro.props;
     :global(.foot) { padding-bottom: calc(69px + env(safe-area-inset-bottom, 0px)); }
   }
 </style>
+<script>
+  // The estimate section has its own phone number and button, so the bar steps
+  // aside there and leaves the whole screen for filling in the form.
+  const bar = document.querySelector('[data-callbar]');
+  const form = document.querySelector('.qf-form');
+  if (bar && form) new IntersectionObserver(([e]) => bar.classList.toggle('is-away', e.isIntersecting), { rootMargin: '0px 0px -25% 0px' }).observe(form);
+</script>

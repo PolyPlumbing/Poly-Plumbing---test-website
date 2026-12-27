@@ -1,8 +1,8 @@
 ---
 import type { Faq } from '@data/services';
 import { site } from '@data/site';
-interface Props { heading: string; faqs: Faq[]; }
-const { heading, faqs } = Astro.props;
+interface Props { heading: string; faqs: Faq[]; guide?: { label: string; href: string }; }
+const { heading, faqs, guide } = Astro.props;
 ---
 <section class="section" id="faq" aria-labelledby="faq-h">
   <div class="wrap grid">
@@ -14,6 +14,7 @@ const { heading, faqs } = Astro.props;
         {site.regularHours}<br />
         <a href={site.phoneHref}>{site.phoneDisplay}</a>
       </address>
+      {guide && <a class="tlink guide" href={guide.href}>{guide.label}</a>}
     </div>
     <div class="list">
       {faqs.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
@@ -25,6 +26,7 @@ const { heading, faqs } = Astro.props;
   address { margin-top: 26px; font-style: normal; font-size: 16px; line-height: 1.75; color: var(--muted); }
   address strong { color: var(--ink); }
   address a { display: inline-block; padding-block: 6px; font-weight: 700; color: var(--accent-deep); }
+  .guide { margin-top: 18px; }
   .list { border-top: 1px solid var(--line-strong); }
   details { border-bottom: 1px solid var(--line-strong); }
   summary { position: relative; padding: 20px 44px 20px 0; font-size: 18px; font-weight: 650; line-height: 1.4; cursor: pointer; list-style: none; }

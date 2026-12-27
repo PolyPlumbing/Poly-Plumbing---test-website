@@ -1,0 +1,306 @@
+{
+ "/images/hero-van-mobile.webp": {
+  "bytes": 119864,
+  "width": 980,
+  "height": 640,
+  "widths": [
+   480,
+   800,
+   980
+  ]
+ },
+ "/images/hero-van.jpg": {
+  "bytes": 214198,
+  "width": 1049,
+  "height": 690,
+  "widths": [
+   480,
+   800,
+   1049
+  ]
+ },
+ "/images/hero-van.webp": {
+  "bytes": 147412,
+  "width": 1049,
+  "height": 690,
+  "widths": [
+   480,
+   800,
+   1049
+  ]
+ },
+ "/images/owner-truck.jpeg": {
+  "bytes": 195863,
+  "width": 1100,
+  "height": 1091,
+  "widths": [
+   480,
+   800,
+   1100
+  ]
+ },
+ "/images/poly-flow-house-900.webp": {
+  "bytes": 98526,
+  "width": 900,
+  "height": 600,
+  "widths": [
+   480,
+   800,
+   900
+  ]
+ },
+ "/images/poly-flow-house.webp": {
+  "bytes": 265732,
+  "width": 1600,
+  "height": 1067,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "/images/poly-new-construction-framing.webp": {
+  "bytes": 405940,
+  "width": 1536,
+  "height": 1024,
+  "widths": [
+   480,
+   800,
+   1200,
+   1536
+  ]
+ },
+ "/images/poly-repipe-cutaway.webp": {
+  "bytes": 198258,
+  "width": 1536,
+  "height": 1024,
+  "widths": [
+   480,
+   800,
+   1200,
+   1536
+  ]
+ },
+ "/images/work/bathroom-remodel-plumbing-sacramento.jpeg": {
+  "bytes": 65794,
+  "width": 750,
+  "height": 1000,
+  "widths": [
+   480,
+   750
+  ]
+ },
+ "/images/work/dual-tankless-copper-manifold.jpeg": {
+  "bytes": 227011,
+  "width": 1200,
+  "height": 1600,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "/images/work/dual-tankless-install-folsom.jpeg": {
+  "bytes": 76106,
+  "width": 750,
+  "height": 1000,
+  "widths": [
+   480,
+   750
+  ]
+ },
+ "/images/work/lincoln-tankless-installed.jpeg": {
+  "bytes": 83548,
+  "width": 1125,
+  "height": 1500,
+  "widths": [
+   480,
+   800,
+   1125
+  ]
+ },
+ "/images/work/lincoln-tankless-reroute.jpeg": {
+  "bytes": 179703,
+  "width": 1500,
+  "height": 1125,
+  "widths": [
+   480,
+   800,
+   1200,
+   1500
+  ]
+ },
+ "/images/work/lincoln-water-line-finished.jpeg": {
+  "bytes": 361944,
+  "width": 1100,
+  "height": 1255,
+  "widths": [
+   480,
+   800,
+   1100
+  ]
+ },
+ "/images/work/lincoln-water-line-new-riser.jpeg": {
+  "bytes": 457288,
+  "width": 1100,
+  "height": 1467,
+  "widths": [
+   480,
+   800,
+   1100
+  ]
+ },
+ "/images/work/lincoln-water-line-split-pipe.jpeg": {
+  "bytes": 334948,
+  "width": 1100,
+  "height": 1357,
+  "widths": [
+   480,
+   800,
+   1100
+  ]
+ },
+ "/images/work/lincoln-water-line-trench.jpeg": {
+  "bytes": 470236,
+  "width": 1300,
+  "height": 1248,
+  "widths": [
+   480,
+   800,
+   1300
+  ]
+ },
+ "/images/work/lincoln-water-line-walkway.jpeg": {
+  "bytes": 204311,
+  "width": 1300,
+  "height": 721,
+  "widths": [
+   480,
+   800,
+   1300
+  ]
+ },
+ "/images/work/new-construction-rough-in-rocklin.jpeg": {
+  "bytes": 133186,
+  "width": 750,
+  "height": 1000,
+  "widths": [
+   480,
+   750
+  ]
+ },
+ "/images/work/sewer-line-replacement-sacramento.jpeg": {
+  "bytes": 164160,
+  "width": 750,
+  "height": 1000,
+  "widths": [
+   480,
+   750
+  ]
+ },
+ "/images/work/shower-pan-rough-in-bathroom-remodel.jpeg": {
+  "bytes": 143483,
+  "width": 750,
+  "height": 1000,
+  "widths": [
+   480,
+   750
+  ]
+ },
+ "/images/work/shower-valve-install-elk-grove.jpeg": {
+  "bytes": 137775,
+  "width": 750,
+  "height": 1000,
+  "widths": [
+   480,
+   750
+  ]
+ },
+ "/images/work/valve-repair-poly-tech.jpeg": {
+  "bytes": 414250,
+  "width": 1200,
+  "height": 1600,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "/images/work/water-service-line-rancho-cordova.jpeg": {
+  "bytes": 71008,
+  "width": 750,
+  "height": 1000,
+  "widths": [
+   480,
+   750
+  ]
+ },
+ "/images/work/whole-home-pex-repipe-elk-grove.jpeg": {
+  "bytes": 119570,
+  "width": 1000,
+  "height": 750,
+  "widths": [
+   480,
+   800,
+   1000
+  ]
+ },
+ "/images/services/bath-remodel.webp": {
+  "bytes": 34670,
+  "width": 616,
+  "height": 412,
+  "widths": [
+   480,
+   616
+  ]
+ },
+ "/images/services/burst-water-pipe.jpg": {
+  "bytes": 91533,
+  "width": 1000,
+  "height": 667,
+  "widths": [
+   480,
+   800,
+   1000
+  ]
+ },
+ "/images/services/emergency.jpeg": {
+  "bytes": 49066,
+  "width": 1000,
+  "height": 563,
+  "widths": [
+   480,
+   800,
+   1000
+  ]
+ },
+ "/images/services/new-construction.jpg": {
+  "bytes": 53874,
+  "width": 540,
+  "height": 360,
+  "widths": [
+   480,
+   540
+  ]
+ },
+ "/images/services/repipe.jpg": {
+  "bytes": 118317,
+  "width": 1100,
+  "height": 733,
+  "widths": [
+   480,
+   800,
+   1100
+  ]
+ },
+ "/images/services/tankless.jpeg": {
+  "bytes": 89527,
+  "width": 825,
+  "height": 1100,
+  "widths": [
+   480,
+   825
+  ]
+ }
+}

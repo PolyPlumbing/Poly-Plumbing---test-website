@@ -37,7 +37,6 @@ export interface Service {
   formService: string; // preselected "Type of work" in the form
   related: string[];
   guides: string[]; // blog slugs
-  projects?: { name: string; text: string; href: string }[]; // finished jobs with their own page
 }
 
 const work = '/images/work/';
@@ -92,7 +91,7 @@ export const services: Service[] = [
     ctaHeading: 'Planning a remodel?',
     formService: 'Bathroom or kitchen remodel',
     related: ['repiping', 'new-construction-adu-plumbing', 'tankless-water-heaters'],
-    guides: ['bathroom-remodel-plumbing-checklist'],
+    guides: ['bathroom-remodel-plumbing-checklist', 'how-to-compare-plumbing-estimates'],
   },
   {
     slug: 'repiping',
@@ -124,7 +123,7 @@ export const services: Service[] = [
     ],
     table: {
       heading: 'Which pipe do you have?',
-      lede: 'Look where pipe is exposed: at the water heater, under sinks, in the attic or garage. Send us a photo if you’re not sure.',
+      lede: 'Look where pipe is exposed: at the water heater, under sinks, in the attic or garage. If you’re not sure, attach a photo to the form below.',
       columns: ['Pipe', 'What it looks like', 'What usually goes wrong'],
       rows: [
         ['Galvanized steel', 'Dull gray metal with threaded joints. A magnet sticks to it.', 'Rusts from the inside. Weak flow, brown water, leaks at the joints.'],
@@ -154,7 +153,7 @@ export const services: Service[] = [
     ctaHeading: 'Thinking about a repipe?',
     formService: 'Whole-home repipe',
     related: ['water-heater-installation', 'water-line-replacement', 'remodel-plumbing'],
-    guides: ['copper-or-pex-repipe', 'warning-signs-you-need-a-repipe'],
+    guides: ['copper-or-pex-repipe', 'warning-signs-you-need-a-repipe', 'how-to-compare-plumbing-estimates'],
   },
   {
     slug: 'water-heater-installation',
@@ -279,7 +278,6 @@ export const services: Service[] = [
     formService: 'Water heater or tankless',
     related: ['water-heater-installation', 'repiping', 'remodel-plumbing'],
     guides: ['tank-vs-tankless-water-heaters', 'water-heater-permit-roseville'],
-    projects: [{ name: 'Tankless installation in Lincoln', text: 'A finished job, start to end.', href: '/services/tankless-water-heater-installation-lincoln/' }],
   },
   {
     slug: 'sewer-line-repair',
@@ -397,8 +395,7 @@ export const services: Service[] = [
     ctaHeading: 'Water line leaking?',
     formService: 'Water or sewer line',
     related: ['repiping', 'sewer-line-repair', 'emergency-plumbing'],
-    guides: ['what-to-do-when-a-pipe-bursts'],
-    projects: [{ name: 'A burst water line in Lincoln, replaced', text: 'About 30 feet in two days, shown in photos from the split pipe to the patched walkway.', href: '/projects/lincoln-water-line-replacement/' }],
+    guides: ['what-to-do-when-a-pipe-bursts', 'how-to-compare-plumbing-estimates'],
   },
   {
     slug: 'new-construction-adu-plumbing',

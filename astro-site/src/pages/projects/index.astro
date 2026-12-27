@@ -1,105 +1,53 @@
 ---
-// Finished work. Captions say only what the photo or the customer confirms.
+// Finished work. Every job comes from data/projects.ts.
 import PolyLayout from '@layouts/PolyLayout.astro';
 import PageHead from '@components/home/PageHead.astro';
+import ProjectCard from '@components/home/ProjectCard.astro';
 import CtaSection from '@components/home/CtaSection.astro';
-import { customerQuotes as q } from '@data/customerQuotes';
+import { projects, projectTypes } from '@data/projects';
 import { graph, businessNode, breadcrumbNode } from '@lib/schema';
 const path = '/projects/';
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Projects', url: path }];
-const w = '/images/work/';
-const photos = [
-  { id: 'bathroom', src: w + 'bathroom-remodel-plumbing-sacramento.jpeg', size: [750, 1000], title: 'Bathroom remodel', city: 'Sacramento', text: 'Plumbed from rough-in to finished fixtures.', alt: 'Finished bathroom with a freestanding tub, wall-mounted filler and tiled shower', href: '/services/remodel-plumbing/' },
-  { id: 'rocklin-rough-in', src: w + 'new-construction-rough-in-rocklin.jpeg', size: [750, 1000], title: 'New home rough-in', city: 'Rocklin', text: 'A complete residential rough-in through open framing.', alt: 'Drain, vent and water lines in the open framing of a new home', href: '/services/new-construction-adu-plumbing/' },
-  { id: 'folsom-tankless', src: w + 'dual-tankless-install-folsom.jpeg', size: [750, 1000], title: 'Two tankless water heaters', city: 'Folsom', text: 'Two units side by side, sharing gas and water lines.', alt: 'Two wall-mounted tankless water heaters with black iron gas piping', href: '/services/tankless-water-heaters/' },
-  { id: 'elk-grove-repipe', src: w + 'whole-home-pex-repipe-elk-grove.jpeg', size: [1000, 750], title: 'Whole-home repipe', city: 'Elk Grove', text: 'New PEX water lines run through an opened wall.', alt: 'Blue PEX water lines and drain piping in an opened wall', href: '/services/repiping/' },
-  { id: 'sacramento-underground', src: w + 'sewer-line-replacement-sacramento.jpeg', size: [750, 1000], title: 'Underground sewer and drain lines', city: 'Sacramento', text: 'New pipe laid and sloped before the trenches are filled.', alt: 'New drain and sewer piping laid in open trenches', href: '/services/sewer-line-repair/' },
-  { id: 'rancho-cordova-water', src: w + 'water-service-line-rancho-cordova.jpeg', size: [750, 1000], title: 'Water service installation', city: 'Rancho Cordova', text: 'New service piping with shutoff valves.', alt: 'Copper water service piping and valves against an exterior wall', href: '/services/water-line-replacement/' },
-  { id: 'elk-grove-shower', src: w + 'shower-valve-install-elk-grove.jpeg', size: [750, 1000], title: 'Shower valve installation', city: 'Elk Grove', text: 'Valve and riser set in the framing, ready for tile.', alt: 'Shower valve and copper riser mounted in wall framing', href: '/services/remodel-plumbing/' },
-  { id: 'shower-rough-in', src: w + 'shower-pan-rough-in-bathroom-remodel.jpeg', size: [750, 1000], title: 'Shower rough-in', city: '', text: 'New drain, supply lines and valve during a bathroom remodel.', alt: 'Shower rough-in with supply lines, mixing valve and drain in an open wall', href: '/services/remodel-plumbing/' },
-];
 ---
-<PolyLayout title="Plumbing Projects in Roseville & Sacramento | Poly Plumbing" path={path} shareImage={photos[0].src}
+<PolyLayout title="Plumbing Projects in Roseville & Sacramento | Poly Plumbing" path={path} shareImage="/images/work/bathroom-remodel-plumbing-sacramento.jpeg"
   description="Real Poly Plumbing jobs with photos: a burst water line and a tankless water heater in Lincoln, an Antelope repipe, a Rocklin new-home rough-in and remodels."
   schema={graph([businessNode(), breadcrumbNode(crumbs)])}>
   <PageHead h1="Recent projects" crumbs={crumbs} sub="Jobs we have done around Greater Sacramento, from the pipe nobody sees to the finished room." />
-
-  <section class="section" aria-labelledby="water-h" id="lincoln-water-line"><div class="wrap case flip">
-    <div>
-      <h2 class="h2" id="water-h">Burst water line, replaced from meter to house</h2>
-      <p class="where">Lincoln</p>
-      <dl>
-        <div><dt>The problem</dt><dd>John’s main water service line had split underground.</dd></div>
-        <div><dt>What we did</dt><dd>Ran about 30 feet of new line, rebuilt the riser with a pressure regulator and shutoffs, and patched the walkway. It took two days.</dd></div>
-      </dl>
-      <blockquote>“He wasn’t the cheapest estimate, but he was the most thorough and honest, which made the decision easy.”</blockquote>
-      <a class="tlink" href="/projects/lincoln-water-line-replacement/">See the full job</a>
+  <section class="section" aria-label="Projects"><div class="wrap">
+    <div class="filter" role="group" aria-label="Show projects by type" data-filter hidden>
+      <button type="button" aria-pressed="true" data-show="">All projects</button>
+      {projectTypes.map((t) => <button type="button" aria-pressed="false" data-show={t}>{t}</button>)}
     </div>
-    <div class="media"><img src={w + 'lincoln-water-line-trench.jpeg'} alt="New water line bedded in sand in an open trench running from the City of Lincoln meter box to the house" width="1300" height="1248" decoding="async" /></div>
-  </div></section>
-
-  <section class="section section--paper2" aria-labelledby="lincoln-h" id="lincoln-tankless"><div class="wrap case">
-    <div class="media"><img src={w + 'lincoln-tankless-installed.jpeg'} alt="Navien tankless water heater installed in a Lincoln home with copper water lines and a yellow gas line" width="1125" height="1500" decoding="async" /></div>
-    <div>
-      <h2 class="h2" id="lincoln-h">Tankless water heater, replaced and moved</h2>
-      <p class="where">Lincoln</p>
-      <dl>
-        <div><dt>The problem</dt><dd>David’s old tankless unit had failed, and it needed to move to a better spot.</dd></div>
-        <div><dt>What we did</dt><dd>Installed a new Navien tankless water heater and rerouted the water and gas lines to reach it.</dd></div>
-      </dl>
-      <blockquote>“They installed a new Navien tankless water heater, rerouted the water and gas lines, and left everything looking clean and professional.”</blockquote>
-      <a class="tlink" href="/services/tankless-water-heater-installation-lincoln/">See the full job</a>
-    </div>
-  </div></section>
-
-  <section class="section" aria-labelledby="ant-h" id="antelope-repipe"><div class="wrap pair">
-    <div>
-      <h2 class="h2" id="ant-h">Galvanized to PEX, with two tankless units</h2>
-      <p class="where">Antelope</p>
-      <p class="t">We repiped Vadim’s home from galvanized pipe to new PEX and installed two tankless water heaters with a recirculation system.</p>
-      <a class="tlink" href="/services/repiping/">About repiping</a>
-    </div>
-    <blockquote class="big">{q.vadim.text}<footer>{q.vadim.author}</footer></blockquote>
-  </div></section>
-
-  <section class="section section--paper2" aria-labelledby="more-h"><div class="wrap">
-    <h2 class="h2" id="more-h">More of our work</h2>
-    <ul class="grid" role="list">
-      {photos.map((p) => (
-        <li id={p.id}><a href={p.href}>
-          <span class="media"><img src={p.src} alt={p.alt} width={p.size[0]} height={p.size[1]} loading="lazy" decoding="async" /></span>
-          <h3 class="h3">{p.title}</h3>{p.city && <span class="city">{p.city}</span>}<span class="t">{p.text}</span>
-        </a></li>
-      ))}
-    </ul>
+    <ul class="grid" role="list">{projects.map((p, i) => <ProjectCard p={p} eager={i === 0} heading="h2" />)}</ul>
   </div></section>
   <CtaSection heading="Planning a job like these?" />
 </PolyLayout>
 <style>
-  [id] { scroll-margin-top: 80px; }
-  .case { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
-  .case .media { aspect-ratio: 4 / 4.8; }
-  .flip { grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); }
-  .where { margin-top: 12px; font-weight: 600; color: var(--accent-deep); }
-  dl { margin-top: 28px; border-top: 2px solid var(--ink); }
-  dl div { padding: 16px 0; border-bottom: 1px solid var(--line-strong); }
-  dt { font-weight: 700; }
-  dd { margin: 4px 0 0; color: var(--muted); }
-  blockquote { margin: 26px 0 22px; font-size: 18px; line-height: 1.6; }
-  .pair { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
-  .t { display: block; margin-top: 6px; color: var(--muted); font-size: 16.5px; }
-  .pair .t { margin: 18px 0 22px; }
-  .big { margin: 0; font-size: clamp(19px, 1.7vw, 23px); }
-  footer { margin-top: 16px; font-size: 16px; font-weight: 700; }
-  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(32px, 3.6vw, 52px) clamp(14px, 1.8vw, 26px); margin-top: clamp(32px, 4vw, 54px); }
-  .grid a { display: block; border-radius: var(--r-lg); }
-  .grid a:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 5px; }
-  .grid a:active { transform: translateY(1px); }
-  .grid .media { display: block; aspect-ratio: 3 / 4; margin-bottom: 14px; }
-  .grid h3 { transition: color 0.2s var(--ease); }
-  .grid a:hover h3 { color: var(--accent-deep); }
-  .city { display: block; margin-top: 2px; font-weight: 600; font-size: 16px; }
-  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 800px) { .case, .pair { grid-template-columns: minmax(0, 1fr); } .flip .media { order: -1; } }
-  @media (max-width: 460px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .filter { display: flex; gap: 8px; margin-bottom: clamp(28px, 3.4vw, 48px); padding: 8px; border-radius: var(--r-lg); background: var(--paper-2); }
+  .filter[hidden] { display: none; }
+  button { flex: 1 0 auto; min-height: 48px; padding: 0 20px; border: 0; border-radius: var(--r); background: transparent; color: var(--ink); font: 600 16px/1.2 var(--font-body); white-space: nowrap; cursor: pointer; }
+  button:hover { color: var(--accent-deep); }
+  button:active { transform: translateY(1px); }
+  button:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+  button[aria-pressed='true'] { background: var(--navy); color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(40px, 4.6vw, 68px) clamp(16px, 2vw, 28px); }
+  @media (max-width: 1000px) {
+    /* The row slides sideways and runs off the edge, so it is clear there is more */
+    .filter { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); border-radius: 0; overflow-x: auto; scrollbar-width: none; }
+    .filter::-webkit-scrollbar { display: none; }
+  }
 </style>
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-type]');
+  if (bar) {
+    bar.hidden = false;
+    bar.addEventListener('click', (e) => {
+      const pick = (e.target as HTMLElement).closest('button');
+      if (!pick) return;
+      bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === pick)));
+      cards.forEach((c) => { c.hidden = !!pick.dataset.show && c.dataset.type !== pick.dataset.show; });
+      pick.scrollIntoView({ block: 'nearest', inline: 'center' });
+    });
+  }
+</script>

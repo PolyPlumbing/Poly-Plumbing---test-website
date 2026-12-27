@@ -1,4 +1,5 @@
 ---
+import { srcset } from '@lib/photo';
 import PolyLayout from '@layouts/PolyLayout.astro';
 import PageHead from '@components/home/PageHead.astro';
 import Rating from '@components/home/Rating.astro';
@@ -17,7 +18,7 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Services', url: path }];
   <section class="section" aria-label="Services"><div class="wrap list">
     {services.map((s) => (
       <a href={`/services/${s.slug}/`}>
-        <span class="media"><img src={s.hero.src} alt="" width={s.hero.width} height={s.hero.height} loading="lazy" decoding="async" style={`object-position:${s.hero.position ?? '50% 50%'}`} /></span>
+        <span class="media"><img src={s.hero.src} srcset={srcset(s.hero.src)} sizes="(max-width: 760px) 92vw, 400px" alt="" width={s.hero.width} height={s.hero.height} loading="lazy" decoding="async" style={`object-position:${s.hero.position ?? '50% 50%'}`} /></span>
         <span class="c"><h2 class="h3">{s.name}</h2><span class="t">{s.short}</span></span>
       </a>
     ))}

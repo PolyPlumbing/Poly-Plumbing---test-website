@@ -14,6 +14,12 @@ const esc = (s: string) => String(s).replace(/[&<>"']/g, (c) => ESC[c]);
 const isEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
 const str = (v: unknown) => (typeof v === 'string' ? v : v == null ? '' : String(v)).trim();
 
+// Photos arrive as base64 JPEGs, already made small by the form.
+const MAX_PHOTOS = 4;
+const MAX_PHOTO_CHARS = 1_000_000;
+const isJpeg = (p: unknown): p is string =>
+  typeof p === 'string' && p.length <= MAX_PHOTO_CHARS && p.startsWith('/9j/') && /^[A-Za-z0-9+/]+=*$/.test(p);
+
 function json(status: number, body: unknown) {
   return new Response(JSON.stringify(body), {
     status,
@@ -61,6 +67,8 @@ export const POST: APIRoute = async ({ request, redirect, clientAddress }) => {
   const message = str(body.message);
   const service = str(body.service).slice(0, 80); // optional, only on the new form
   const city = str(body.city).slice(0, 80);
+  const photos = (Array.isArray(body.photos) ? body.photos : []).filter(isJpeg).slice(0, MAX_PHOTOS);
+  const photosMissing = Math.min(Number(body.photos_missing) || 0, MAX_PHOTOS);
   const honeypot = str(body['bot-field']);
 
   // ── honeypot: silently accept & drop bots ──
@@ -108,6 +116,8 @@ export const POST: APIRoute = async ({ request, redirect, clientAddress }) => {
     ...(service ? [['Type of work', service] as [string, string]] : []),
     ...(city ? [['City', city] as [string, string]] : []),
     ['Message', message],
+    ...(photos.length ? [['Photos', `${photos.length} attached`] as [string, string]] : []),
+    ...(photosMissing > 0 ? [['Photos not received', `${photosMissing}. Ask the customer to text or email them.`] as [string, string]] : []),
   ];
   if (labeled) rows.push(['Possible spam', `${spam.reasons.join('; ')}. Please check before deleting.`]);
   const html =
@@ -132,6 +142,7 @@ export const POST: APIRoute = async ({ request, redirect, clientAddress }) => {
       subject: `${labeled ? '[Possible spam] ' : ''}New quote request — ${name}`,
       html,
       text,
+      attachments: photos.map((content, i) => ({ filename: `photo-${i + 1}.jpg`, content })),
     });
     if (error) {
       console.error('[quote] Resend error:', error);

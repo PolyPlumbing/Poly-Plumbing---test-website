@@ -11,7 +11,7 @@ import { graph, businessNode } from '@lib/schema';
     <div class="acts"><a class="btn btn--primary" href={site.phoneHref}>Call {site.phoneDisplay}</a><a class="btn btn--ghost" href="/">Back to the homepage</a></div>
   </PageHead>
   <section class="section"><div class="wrap two">
-    <div><h2 class="h2">While you wait</h2><p class="lede">Photos save time. Take one of the problem or the room, and one of your water heater’s label if that is the job.</p></div>
+    <div><h2 class="h2">While you wait</h2><p class="lede">Photos save time. If you didn’t attach any, take one of the problem or the room, and one of your water heater’s label if that is the job. You can email them to <a class="in" href={`mailto:${site.email}`}>{site.email}</a>.</p></div>
     <LinkRows items={[{ name: 'Recent projects', href: '/projects/' }, { name: 'Reviews', href: '/reviews/' }, { name: 'Plumbing guides', href: '/blog/' }]} />
   </div></section>
 </PolyLayout>
@@ -19,6 +19,8 @@ import { graph, businessNode } from '@lib/schema';
   .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
   .two { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); }
   .lede { margin-top: 18px; }
+  .in { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .in:hover { color: var(--accent-deep); }
   @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 560px) { .acts .btn { width: 100%; } }
 </style>

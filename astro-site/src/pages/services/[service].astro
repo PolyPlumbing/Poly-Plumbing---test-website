@@ -10,8 +10,10 @@ import FaqSection from '@components/home/FaqSection.astro';
 import CtaSection from '@components/home/CtaSection.astro';
 import { services, getService } from '@data/services';
 import { cities } from '@data/cities';
+import { projects, jobPage } from '@data/projects';
 import { getArticle } from '@data/blog';
 import { quote } from '@data/customerQuotes';
+import { srcset } from '@lib/photo';
 import { graph, businessNode, serviceNode, breadcrumbNode, faqNode } from '@lib/schema';
 
 export function getStaticPaths() {
@@ -22,7 +24,7 @@ const path = `/services/${s.slug}/`;
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Services', url: '/services/' }, { name: s.name, url: path }];
 const local = cities.filter((c) => c.jobs.some((j) => j.slug === s.slug));
 const more = [
-  ...(s.projects ?? []),
+  ...projects.filter((p) => p.service === s.slug && jobPage(p)).map((p) => ({ name: `${p.title}, ${p.city}`, text: p.text, href: jobPage(p)! })),
   ...s.guides.map((g) => getArticle(g)).map((a) => ({ name: a.title, text: a.excerpt, href: `/blog/${a.slug}/` })),
   ...s.related.map((r) => getService(r)).map((r) => ({ name: r.name, text: r.short, href: `/services/${r.slug}/` })),
 ];
@@ -51,7 +53,7 @@ const more = [
       <div class:list={['pics', { one: s.photos.length === 1 || s.photos.some((p) => p.width > p.height) }]}>
         {s.photos.map((p) => (
           <figure>
-            <div class="media" style={p.width > p.height ? 'aspect-ratio:3/2' : undefined}><img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" style={p.position && `object-position:${p.position}`} /></div>
+            <div class="media" style={p.width > p.height ? 'aspect-ratio:3/2' : undefined}><img src={p.src} srcset={srcset(p.src)} sizes="(max-width: 900px) 92vw, 600px" alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" style={p.position && `object-position:${p.position}`} /></div>
             <figcaption>{p.caption}</figcaption>
           </figure>
         ))}
@@ -69,6 +71,7 @@ const more = [
   <section class:list={['section', { after: !!s.table }]} aria-labelledby="cost-h"><div class="wrap">
     <div class="sec-head sec-head--split"><h2 class="h2" id="cost-h">{s.factorsHeading}</h2><p class="lede">{s.factorsLede}</p></div>
     <dl class="cost">{s.factors.map((f) => <div><dt>{f.t}</dt><dd>{f.d}</dd></div>)}</dl>
+    {s.slug !== 'emergency-plumbing' && <p class="pay">You can pay by card, check, cash or Zelle. Financing is available on larger projects, so ask us when we price yours.</p>}
   </div></section>
 
   <QuoteList heading={s.quotesHeading} quotes={s.quotes.map(quote)} />
@@ -115,6 +118,7 @@ const more = [
   .cost { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px clamp(20px, 2.6vw, 40px); }
   .cost dt { font-weight: 700; font-size: 18px; padding-top: 16px; border-top: 2px solid var(--ink); }
   .cost dd { margin: 6px 0 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
+  .pay { margin-top: 34px; font-weight: 600; }
   .more { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 100px); align-items: start; }
   .more .lede { margin-top: 18px; }
   .more .lede a { padding-block: 10px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }

@@ -6,6 +6,7 @@ import BaseHead from '@components/BaseHead.astro';
 import JsonLd from '@components/JsonLd.astro';
 import SiteNav from '@components/home/SiteNav.astro';
 import SiteFooter from '@components/home/SiteFooter.astro';
+import { srcset } from '@lib/photo';
 import CallBar from '@components/home/CallBar.astro';
 
 interface Props {
@@ -29,12 +30,10 @@ const estimate = hasForm ? '#estimate' : '/contact/';
 <html lang="en">
   <head>
     <BaseHead title={title} description={description} path={path} noindex={noindex} image={shareImage} article={article} />
-    {heroImage && (heroImage.desktop === heroImage.mobile
-      ? <link rel="preload" as="image" href={heroImage.desktop} fetchpriority="high" />
-      : <>
-          <link rel="preload" as="image" href={heroImage.desktop} media="(min-width: 901px)" fetchpriority="high" />
-          <link rel="preload" as="image" href={heroImage.mobile} media="(max-width: 900px)" fetchpriority="high" />
-        </>)}
+    {heroImage && <>
+      <link rel="preload" as="image" href={heroImage.desktop} imagesrcset={srcset(heroImage.desktop)} imagesizes="62vw" media="(min-width: 901px)" fetchpriority="high" />
+      <link rel="preload" as="image" href={heroImage.mobile} imagesrcset={srcset(heroImage.mobile)} imagesizes="100vw" media="(max-width: 900px)" fetchpriority="high" />
+    </>}
     {schema && <JsonLd data={schema} />}
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>

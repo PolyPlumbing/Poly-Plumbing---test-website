@@ -5,7 +5,7 @@
 // ─────────────────────────────────────────────────────────────
 export const tracking = {
   // Google Analytics → Admin → Data streams → your stream → Measurement ID
-  ga4Id: '', // e.g. 'G-XXXXXXXXXX'
+  ga4Id: 'G-3WSY5XY2M2', // e.g. 'G-XXXXXXXXXX'
 
   // Optional, only for Google Search ads (Local Services Ads don't use these).
   googleAdsId: '', // e.g. 'AW-123456789'

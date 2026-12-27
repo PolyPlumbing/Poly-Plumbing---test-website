@@ -1,0 +1,189 @@
+---
+// SERVICE AREA — typographic directory, not a chip cloud or a sitemap.
+// Cities with a live page become interactive rows; the rest render as plain
+// text so we never ship a 404. Link targets come straight from
+// @data/localLinks — no URLs are constructed here.
+import { areaCities } from "@data/localLinks";
+
+const HOME_BASE = "Roseville";
+---
+
+<section class="section section--tight" id="areas" aria-labelledby="area-h">
+  <div class="wrap area">
+    <div class="area__copy" data-reveal>
+      <p class="eyebrow">Service Area</p>
+      <h2 class="h2 area__h" id="area-h">Based in Roseville.<br />Working across<br />the region.</h2>
+      <p class="lede area__lede">
+        Serving homeowners and builders throughout Placer and Sacramento County.
+      </p>
+      <a class="tlink area__cta" href="/service-areas/">
+        Service areas
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="area__dir" data-reveal data-reveal-delay="1">
+      <!-- Survey-style line figure, ~5% opacity. Suggests a region without
+           ever reading as a map; decorative only. -->
+      <svg class="survey" viewBox="0 0 400 300" fill="none" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
+        <g class="survey__web" stroke="currentColor" stroke-width="1">
+          <path d="M96 78 L212 46 L318 104 L268 206 L142 232 L58 158 Z" />
+          <path d="M96 78 L268 206 M212 46 L142 232 M318 104 L58 158 M96 78 L142 232 M212 46 L268 206" />
+          <path d="M58 158 L212 46 M318 104 L142 232" />
+        </g>
+        <g class="survey__pt" fill="currentColor">
+          <circle cx="212" cy="46" r="2.5" />
+          <circle cx="318" cy="104" r="2.5" />
+          <circle cx="268" cy="206" r="2.5" />
+          <circle cx="142" cy="232" r="2.5" />
+          <circle cx="58" cy="158" r="2.5" />
+        </g>
+        <!-- Roseville -->
+        <circle class="survey__home" cx="96" cy="78" r="3.5" />
+        <circle class="survey__ring" cx="96" cy="78" r="11" />
+      </svg>
+
+      <ul class="cities" role="list">
+        {areaCities.map((c) => {
+          const isHome = c.name === HOME_BASE;
+          const Row = c.href ? "a" : "span";
+          return (
+            <li class="cities__item">
+              <Row
+                class:list={["row", { "row--link": !!c.href }]}
+                {...(c.href ? { href: c.href } : {})}
+              >
+                <span class="row__name">
+                  {c.name}
+                  {isHome && <span class="row__home">Home base</span>}
+                </span>
+                {c.href && (
+                  <svg class="row__arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                )}
+              </Row>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ~45 / 55 split, copy left, directory right */
+  .area {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+    gap: clamp(36px, 5vw, 84px);
+    align-items: start;
+  }
+  .area__copy { display: grid; justify-items: start; }
+  /* Optical alignment: the headline's cap-height sits level with the first
+     city row rather than the eyebrow floating above it. */
+  .area__h { margin-top: 18px; }
+  .area__lede { margin-top: 20px; }
+  .area__cta { margin-top: 26px; }
+
+  /* Drops the directory so its top rule sits level with the headline's cap
+     rather than floating above it beside the eyebrow. */
+  .area__dir { position: relative; padding-top: 34px; }
+
+  /* --- Survey figure --- */
+  /* Opacity is set per-element rather than on the root, so the lines can sit
+     at the edge of perception while the cyan Roseville point stays findable. */
+  .survey {
+    position: absolute;
+    inset: -6% -4% auto auto;
+    width: 78%;
+    height: 108%;
+    color: var(--ink);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .survey__web { stroke-opacity: 0.05; }
+  .survey__pt { fill-opacity: 0.09; }
+  .survey__home { fill: var(--accent); fill-opacity: 0.3; }
+  .survey__ring { fill: none; stroke: var(--accent); stroke-width: 1; stroke-opacity: 0.17; }
+
+  /* --- Directory --- */
+  .cities {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 clamp(20px, 3vw, 48px);
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .cities__item { min-width: 0; }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    /* ≥44px touch target at every size */
+    min-height: 54px;
+    padding: 14px 2px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-size: clamp(17px, 1.5vw, 21px);
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    color: var(--muted);
+    transition: border-color 0.3s var(--ease);
+  }
+  .row__name {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    min-width: 0;
+    transition: transform 0.3s var(--ease), color 0.3s var(--ease);
+  }
+
+  /* Home base — a label, never a badge */
+  .row__home {
+    flex: none;
+    font-family: var(--font-body);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+  }
+
+  .row__arrow {
+    flex: none;
+    color: var(--accent);
+    opacity: 0;
+    transform: translateX(-5px);
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+
+  /* Only rows with a real page are interactive */
+  .row--link { color: var(--ink); cursor: pointer; }
+  .row--link:hover { border-bottom-color: rgba(0, 162, 200, 0.55); }
+  .row--link:hover .row__name { transform: translateX(4px); color: var(--ink); }
+  .row--link:hover .row__arrow { opacity: 1; transform: none; }
+  .row--link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  /* --- Responsive --- */
+  @media (max-width: 900px) {
+    .area { grid-template-columns: 1fr; }
+    /* Stacked: no headline to align to, so drop the offset */
+    .area__dir { padding-top: 4px; }
+    .survey { width: 58%; }
+  }
+  /* Two columns hold to ~430px; below that a single readable column */
+  @media (max-width: 420px) {
+    .cities { grid-template-columns: 1fr; }
+    .survey { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .row,
+    .row__name,
+    .row__arrow { transition: none; }
+  }
+</style>

@@ -1,0 +1,103 @@
+---
+// TRUST BAR — credential strip that closes the hero. Rendered inside the
+// hero section so it reads as a continuation of it, not a detached band.
+interface Item {
+  label: string;
+  value: string;
+  icon: string;
+}
+
+const items: Item[] = [
+  {
+    label: "Licensed & Insured",
+    value: "CSLB #1145700",
+    icon: `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>`,
+  },
+  {
+    label: "Locally Owned",
+    value: "Roseville • Greater Sacramento",
+    icon: `<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>`,
+  },
+  {
+    label: "Upfront Pricing",
+    value: "Written estimates before work begins",
+    icon: `<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/>`,
+  },
+];
+---
+
+<div class="trust">
+  <div class="trust__inner wrap">
+    {items.map((t) => (
+      <div class="trust__item">
+        <svg
+          class="trust__icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+          set:html={t.icon}
+        />
+        <div class="trust__text">
+          <span class="trust__label">{t.label}</span>
+          <span class="trust__value">{t.value}</span>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .trust {
+    position: relative;
+    background: var(--navy-2);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .trust__inner {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .trust__item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 26px 28px 26px 36px;
+    /* Hairline dividers only — no cards, no borders around content */
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .trust__item:first-child { padding-left: 0; border-left: 0; }
+
+  .trust__icon { width: 22px; height: 22px; color: var(--accent); flex: none; }
+  .trust__text { min-width: 0; }
+  .trust__label {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.52);
+    margin-bottom: 5px;
+  }
+  .trust__value {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 550;
+    color: rgba(255, 255, 255, 0.92);
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 900px) {
+    .trust__inner { grid-template-columns: 1fr; }
+    .trust__item {
+      padding: 17px 0;
+      border-left: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .trust__item:first-child { border-top: 0; }
+  }
+</style>

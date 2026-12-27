@@ -1,0 +1,118 @@
+---
+// ─────────────────────────────────────────────────────────────
+// HOMEPAGE — new design (preview route).
+// Self-contained: uses its own nav/footer + the `poly.css` design system.
+// The quote form is the real production component, so the Resend lead
+// pipeline keeps working untouched.
+//
+// TO PROMOTE THIS TO THE LIVE HOMEPAGE: move this file to
+// src/pages/index.astro (and change `path` below to "/").
+// ─────────────────────────────────────────────────────────────
+import "../../styles/poly.css";
+import { site } from "@data/site";
+import { businessNode } from "@lib/schema";
+import JsonLd from "@components/JsonLd.astro";
+
+import SiteNav from "@components/home/SiteNav.astro";
+import Hero from "@components/home/Hero.astro";
+import Services from "@components/home/Services.astro";
+import Standard from "@components/home/Standard.astro";
+import Work from "@components/home/Work.astro";
+import Reviews from "@components/home/Reviews.astro";
+import ServiceArea from "@components/home/ServiceArea.astro";
+import CtaSection from "@components/home/CtaSection.astro";
+import SiteFooter from "@components/home/SiteFooter.astro";
+
+const title = "Plumber in Roseville & Greater Sacramento | Poly Plumbing";
+const description =
+  "Licensed, family-owned residential plumbers serving Roseville and Greater Sacramento. Repipes, water heaters, tankless, drain cleaning, and 24/7 emergency service. Free written estimates — (916) 849-9181.";
+const path = "/preview/";
+const canonical = new URL(path, site.domain).href;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [businessNode, {
+    "@type": "WebPage",
+    "@id": canonical,
+    url: canonical,
+    name: title,
+    description,
+    isPartOf: { "@id": `${site.domain}/#website` },
+    about: { "@id": site.businessId },
+  }],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <!-- Preview route: keep it out of the index until it's promoted to "/" -->
+    <meta name="robots" content="noindex,nofollow" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(site.ogImage, site.domain).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link rel="preload" as="image" href="/images/hero-van.webp" type="image/webp" fetchpriority="high" />
+    <meta name="theme-color" content="#000d18" />
+    <JsonLd data={schema} />
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <SiteNav />
+    <main id="main">
+      {/* Story order: who we are → why trust us → what we do → the proof */}
+      <Hero />
+      <Standard />
+      <Services />
+      <Work />
+      <Reviews />
+      <ServiceArea />
+      <CtaSection />
+    </main>
+    <SiteFooter />
+
+    <script is:inline>
+      // Entrance motion: reveal once, then stop observing.
+      (function () {
+        var els = document.querySelectorAll("[data-reveal]");
+        var reduce =
+          window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (reduce || !("IntersectionObserver" in window)) {
+          els.forEach(function (el) { el.classList.add("is-in"); });
+          return;
+        }
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                e.target.classList.add("is-in");
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+        );
+        els.forEach(function (el) { io.observe(el); });
+      })();
+    </script>
+  </body>
+</html>

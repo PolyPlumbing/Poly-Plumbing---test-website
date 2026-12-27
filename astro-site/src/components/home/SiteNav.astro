@@ -1,0 +1,257 @@
+---
+// Primary navigation. Transparent over the dark hero, solid white once
+// scrolled. Two logo files swap with the state so contrast always holds.
+// Four primary destinations only. Reviews and Contact are still live routes
+// (linked from the footer and the hero/CTA buttons) — they're just not
+// competing for attention in the main bar.
+const links = [
+  { label: "Services", href: "/services/" },
+  { label: "Our Work", href: "/projects/" },
+  { label: "About", href: "/about/" },
+  { label: "Service Areas", href: "/service-areas/" },
+];
+---
+
+<header class="nav" id="nav" data-nav>
+  <div class="nav__inner wrap">
+    <a class="nav__brand" href="/" aria-label="Poly Plumbing — home">
+      <img class="nav__logo nav__logo--light" src="/images/logo-white.png" alt="Poly Plumbing" width="800" height="152" />
+      <!-- logo-dark.png is the transparent-background build of logo.png -->
+      <img class="nav__logo nav__logo--dark" src="/images/logo-dark.png" alt="" aria-hidden="true" width="800" height="152" />
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+
+    <div class="nav__actions">
+      <a class="nav__phone" href="tel:+19168499181">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2Z"/></svg>
+        <span>(916) 849-9181</span>
+      </a>
+      <a class="btn btn--primary nav__cta" href="/contact/">Get a Free Estimate</a>
+      <button class="nav__burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navmenu" data-burger>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile sheet -->
+  <div class="sheet" id="navmenu" hidden data-sheet>
+    <nav class="sheet__links" aria-label="Mobile">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <div class="sheet__foot">
+      <a class="btn btn--primary" href="/contact/">Get a Free Estimate</a>
+      <a class="btn btn--ghost" href="tel:+19168499181">Call (916) 849-9181</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    transition: background-color 0.35s var(--ease), box-shadow 0.35s var(--ease),
+      border-color 0.35s var(--ease);
+    border-bottom: 1px solid transparent;
+  }
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    height: 84px;
+    transition: height 0.35s var(--ease);
+  }
+
+  /* Scrolled state: semi-solid navy, not white — keeps the header reading as
+     part of the brand over the light sections below. */
+  .nav.is-stuck {
+    background: rgba(4, 17, 30, 0.9);
+    backdrop-filter: saturate(160%) blur(16px);
+    -webkit-backdrop-filter: saturate(160%) blur(16px);
+    border-bottom-color: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.7);
+  }
+  .nav.is-stuck .nav__inner { height: 70px; }
+
+  /* Brand */
+  .nav__brand { flex: none; display: block; }
+  .nav__brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 2px; }
+  .nav__logo { width: auto; height: 37px; transition: height 0.35s var(--ease); }
+  .nav.is-stuck .nav__logo { height: 32px; }
+  /* The bar is navy in both states, so the white mark is correct throughout.
+     The dark mark stays wired for any future light-header variant. */
+  .brand-logo-dark,
+  .nav__logo--dark { display: none; }
+
+  /* Links */
+  /* Quiet by design: light weight, generous tracking, cyan only on hover */
+  .nav__links {
+    display: flex;
+    align-items: center;
+    gap: 42px;
+    margin-inline: auto;
+  }
+  .nav__links a {
+    position: relative;
+    font-size: 14.5px;
+    font-weight: 450;
+    letter-spacing: 0.005em;
+    color: rgba(255, 255, 255, 0.76);
+    padding-block: 6px;
+    transition: color 0.22s var(--ease);
+  }
+  .nav__links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1.5px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.28s var(--ease);
+  }
+  .nav__links a:hover { color: var(--accent); }
+  .nav__links a:hover::after { transform: scaleX(1); }
+  .nav__links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+  .nav.is-stuck .nav__links a { color: rgba(255, 255, 255, 0.72); }
+  .nav.is-stuck .nav__links a:hover { color: var(--accent); }
+
+  /* Actions */
+  .nav__actions { display: flex; align-items: center; gap: 22px; flex: none; }
+  /* Phone reads as the confident secondary action next to the primary CTA */
+  .nav__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 15.5px;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    color: #fff;
+    transition: color 0.22s var(--ease);
+  }
+  .nav__phone svg { width: 15px; height: 15px; color: var(--accent); }
+  .nav__phone:hover { color: var(--accent); }
+  .nav__phone:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+  .nav.is-stuck .nav__phone { color: #fff; }
+  .nav.is-stuck .nav__phone:hover { color: var(--accent); }
+
+  /* Nav CTA sits between btn and btn--sm: present, never bulky */
+  .nav__cta { height: 46px; padding-inline: 22px; font-size: 15px; }
+
+  /* Burger */
+  .nav__burger {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    place-items: center;
+    gap: 6px;
+    flex-direction: column;
+    border-radius: var(--r);
+  }
+  .nav__burger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: #fff;
+    transition: transform 0.3s var(--ease), opacity 0.2s var(--ease);
+  }
+  .nav.is-stuck .nav__burger span { background: #fff; }
+  .nav__burger:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .nav__burger[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+  .nav__burger[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+  /* Mobile sheet */
+  .sheet {
+    display: none;
+    padding: 8px var(--gutter) 28px;
+    background: rgba(4, 17, 30, 0.98);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  .sheet__links { display: grid; }
+  .sheet__links a {
+    padding: 15px 2px;
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: color 0.2s var(--ease);
+  }
+  .sheet__links a:hover { color: var(--accent); }
+  .sheet__foot { display: grid; gap: 10px; margin-top: 22px; }
+  .sheet__foot .btn { width: 100%; }
+  /* The sheet is navy but sits outside .on-navy, so the ghost button needs
+     its light treatment declared here or its label renders dark-on-dark. */
+  .sheet__foot .btn--ghost { color: #fff; border-color: rgba(255, 255, 255, 0.28); }
+  .sheet__foot .btn--ghost:hover {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  @media (max-width: 1080px) {
+    .nav__links { display: none; }
+    .nav__burger { display: flex; }
+    .nav__actions { margin-left: auto; }
+  }
+  @media (max-width: 620px) {
+    .nav__phone span { display: none; }
+    .nav__cta { display: none; }
+    .nav__inner { height: 72px; gap: 14px; }
+    .nav.is-stuck .nav__inner { height: 64px; }
+    /* Smaller mark so it balances the burger rather than dominating */
+    .nav__logo { height: 29px; }
+    .nav.is-stuck .nav__logo { height: 26px; }
+  }
+  /* When the sheet is open the bar is always solid */
+  .nav.is-open { background: rgba(4, 17, 30, 0.98); border-bottom-color: rgba(255, 255, 255, 0.09); }
+  .nav.is-open .nav__phone { color: #fff; }
+  .nav.is-open .nav__burger span { background: #fff; }
+  .nav.is-open .sheet { display: block; }
+</style>
+
+<script is:inline>
+  (function () {
+    var nav = document.querySelector("[data-nav]");
+    var burger = document.querySelector("[data-burger]");
+    var sheet = document.querySelector("[data-sheet]");
+    if (!nav) return;
+
+    var onScroll = function () {
+      nav.classList.toggle("is-stuck", window.scrollY > 12);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    if (burger && sheet) {
+      burger.addEventListener("click", function () {
+        var open = burger.getAttribute("aria-expanded") === "true";
+        burger.setAttribute("aria-expanded", String(!open));
+        burger.setAttribute("aria-label", open ? "Open menu" : "Close menu");
+        nav.classList.toggle("is-open", !open);
+        sheet.hidden = open;
+        document.body.style.overflow = open ? "" : "hidden";
+      });
+      sheet.addEventListener("click", function (e) {
+        if (e.target.closest("a")) {
+          burger.setAttribute("aria-expanded", "false");
+          nav.classList.remove("is-open");
+          sheet.hidden = true;
+          document.body.style.overflow = "";
+        }
+      });
+    }
+  })();
+</script>

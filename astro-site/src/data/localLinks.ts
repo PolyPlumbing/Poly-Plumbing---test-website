@@ -23,18 +23,18 @@ export interface AreaCity {
   futureHref: string; // planned dedicated city URL (repoint target)
 }
 
-// Order roughly by proximity / priority. 4 live, 6 served-but-unbuilt.
+// The ten priority cities. Five have pages; the rest are served but not built yet.
 export const areaCities: AreaCity[] = [
   { name: 'Sacramento', href: '/service-areas/sacramento/', futureHref: '/service-areas/sacramento-plumber/' },
   { name: 'Roseville', href: '/service-areas/roseville/', futureHref: '/service-areas/roseville-plumber/' },
   { name: 'Rocklin', href: '/service-areas/rocklin/', futureHref: '/service-areas/rocklin-plumber/' },
   { name: 'Folsom', href: '/service-areas/folsom/', futureHref: '/service-areas/folsom-plumber/' },
   { name: 'Lincoln', href: '/service-areas/lincoln/', futureHref: '/service-areas/lincoln-plumber/' },
-  { name: 'Granite Bay', href: null, futureHref: '/service-areas/granite-bay-plumber/' },
-  { name: 'Elk Grove', href: null, futureHref: '/service-areas/elk-grove-plumber/' },
-  { name: 'Auburn', href: null, futureHref: '/service-areas/auburn-plumber/' },
-  { name: 'Citrus Heights', href: null, futureHref: '/service-areas/citrus-heights-plumber/' },
-  { name: 'Fair Oaks', href: null, futureHref: '/service-areas/fair-oaks-plumber/' },
+  { name: 'Granite Bay', href: null, futureHref: '/service-areas/granite-bay/' },
+  { name: 'El Dorado Hills', href: null, futureHref: '/service-areas/el-dorado-hills/' },
+  { name: 'Citrus Heights', href: null, futureHref: '/service-areas/citrus-heights/' },
+  { name: 'Antelope', href: null, futureHref: '/service-areas/antelope/' },
+  { name: 'Loomis', href: null, futureHref: '/service-areas/loomis/' },
 ];
 
 export interface PopularLink {

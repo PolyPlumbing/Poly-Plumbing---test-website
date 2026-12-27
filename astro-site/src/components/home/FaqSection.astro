@@ -1,0 +1,39 @@
+---
+import type { Faq } from '@data/services';
+import { site } from '@data/site';
+interface Props { heading: string; faqs: Faq[]; }
+const { heading, faqs } = Astro.props;
+---
+<section class="section" id="faq" aria-labelledby="faq-h">
+  <div class="wrap grid">
+    <div>
+      <h2 class="h2" id="faq-h">{heading}</h2>
+      <address>
+        <strong>{site.name}</strong><br />
+        {site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postalCode}<br />
+        {site.regularHours}<br />
+        <a href={site.phoneHref}>{site.phoneDisplay}</a>
+      </address>
+    </div>
+    <div class="list">
+      {faqs.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+  </div>
+</section>
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 100px); align-items: start; }
+  address { margin-top: 26px; font-style: normal; font-size: 16px; line-height: 1.75; color: var(--muted); }
+  address strong { color: var(--ink); }
+  address a { display: inline-block; padding-block: 6px; font-weight: 700; color: var(--accent-deep); }
+  .list { border-top: 1px solid var(--line-strong); }
+  details { border-bottom: 1px solid var(--line-strong); }
+  summary { position: relative; padding: 20px 44px 20px 0; font-size: 18px; font-weight: 650; line-height: 1.4; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before, summary::after { content: ''; position: absolute; right: 6px; top: 31px; width: 15px; height: 2px; background: var(--accent-deep); transition: transform 0.25s var(--ease); }
+  summary::after { transform: rotate(90deg); }
+  details[open] summary::after { transform: none; }
+  summary:hover { color: var(--accent-deep); }
+  summary:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+  details p { padding: 0 44px 24px 0; color: var(--muted); max-width: 66ch; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>

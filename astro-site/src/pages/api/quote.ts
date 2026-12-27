@@ -59,6 +59,8 @@ export const POST: APIRoute = async ({ request, redirect, clientAddress }) => {
   const phone = str(body.phone);
   const email = str(body.email);
   const message = str(body.message);
+  const service = str(body.service).slice(0, 80); // optional, only on the new form
+  const city = str(body.city).slice(0, 80);
   const honeypot = str(body['bot-field']);
 
   // ── honeypot: silently accept & drop bots ──
@@ -103,6 +105,8 @@ export const POST: APIRoute = async ({ request, redirect, clientAddress }) => {
     ['Name', name],
     ['Phone', phone],
     ['Email', email],
+    ...(service ? [['Type of work', service] as [string, string]] : []),
+    ...(city ? [['City', city] as [string, string]] : []),
     ['Message', message],
   ];
   if (labeled) rows.push(['Possible spam', `${spam.reasons.join('; ')}. Please check before deleting.`]);

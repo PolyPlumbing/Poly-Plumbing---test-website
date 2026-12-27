@@ -1,0 +1,56 @@
+---
+// Page shell for the redesign: poly.css, new nav and footer, phone call bar.
+// BaseHead brings the canonical URL, social tags and Google Analytics.
+import '../styles/poly.css';
+import BaseHead from '@components/BaseHead.astro';
+import JsonLd from '@components/JsonLd.astro';
+import SiteNav from '@components/home/SiteNav.astro';
+import SiteFooter from '@components/home/SiteFooter.astro';
+import CallBar from '@components/home/CallBar.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  schema?: unknown;
+  noindex?: boolean;
+  heroImage: { desktop: string; mobile: string };
+}
+const { title, description, path, schema, noindex, heroImage } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={title} description={description} path={path} noindex={noindex} design="poly" />
+    <link rel="preload" as="image" href={heroImage.desktop} media="(min-width: 901px)" fetchpriority="high" />
+    <link rel="preload" as="image" href={heroImage.mobile} media="(max-width: 900px)" fetchpriority="high" />
+    {schema && <JsonLd data={schema} />}
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <SiteNav />
+    <main id="main"><slot /></main>
+    <SiteFooter />
+    <CallBar />
+
+    <script is:inline>
+      // Entrance motion: reveal once, then stop observing.
+      (function () {
+        var els = document.querySelectorAll('[data-reveal]');
+        if (!('IntersectionObserver' in window)) {
+          els.forEach(function (el) { el.classList.add('is-in'); });
+          return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            e.target.classList.add('is-in');
+            io.unobserve(e.target);
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+        els.forEach(function (el) { io.observe(el); });
+      })();
+    </script>
+  </body>
+</html>

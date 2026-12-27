@@ -1,0 +1,17 @@
+---
+import { googleRatingText } from '@data/reviews';
+import { site } from '@data/site';
+---
+<a class="rating" href={site.googleReviewUrl} target="_blank" rel="noopener">
+  <span class="stars" aria-hidden="true">
+    {Array.from({ length: 5 }).map(() => (
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L7 14.2l-5-4.9 6.9-1L12 2Z"/></svg>
+    ))}
+  </span>
+  <span>{googleRatingText}</span>
+</a>
+<style>
+  .rating { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 11px; min-height: 44px; font-size: 15.5px; font-weight: 600; }
+  .rating:hover span:last-child { text-decoration: underline; text-underline-offset: 4px; }
+  .rating:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+</style>

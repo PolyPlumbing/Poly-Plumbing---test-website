@@ -14,7 +14,7 @@ import { serviceComboPages } from '@data/localLinks';
 import { graph, serviceNode, businessNode, breadcrumbNode, faqNode } from '@lib/schema';
 
 export function getStaticPaths() {
-  return publishedServices.map((s) => ({ params: { service: s.slug }, props: { service: s } }));
+  return publishedServices.filter((s) => !s.ownPage).map((s) => ({ params: { service: s.slug }, props: { service: s } }));
 }
 
 const { service } = Astro.props;

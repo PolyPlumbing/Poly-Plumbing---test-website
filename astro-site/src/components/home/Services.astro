@@ -1,353 +1,54 @@
 ---
-// WHAT WE DO — editorial capability mosaic.
-// Deliberately NOT a card grid: two columns of unequal weight, five tiles of
-// five different proportions. Repiping anchors the composition; two tiles
-// carry their type inside the image, three sit beneath it.
-//
-// Photography is REAL Poly project work throughout. Categories without a
-// published detail page yet point at /services/ so we never ship a 404 —
-// every service page (tankless, drain, emergency…) is still live there.
-interface Tile {
-  n: string;
-  kicker: string;
-  name: string;
-  desc: string;
-  href: string;
-  img: string;
-  alt: string;
-  pos: string;
-  ratio: string;
-  overlay?: boolean;
-}
-
-const repiping: Tile = {
-  n: "01",
-  kicker: "Repiping",
-  name: "Whole-Home Repiping",
-  desc: "Copper & PEX. Permitted and inspected.",
-  href: "/services/repiping/",
-  // Conceptual brand artwork (lives with poly-flow-house, not in /work/,
-  // which is reserved for real job photography). Native 3:2 = no crop here.
-  img: "/images/poly-repipe-cutaway.webp",
-  alt: "Cutaway illustration of a finished home revealing copper supply lines, a brass valve and drain lines behind the wall and beneath the floor",
-  pos: "50% 50%",
-  // 10:7 rather than 3:2 — a ~5% side trim that squares the anchor's base
-  // with the Water Heaters card so row one reads as a single band.
-  ratio: "10 / 7",
-  overlay: true,
-};
-
-const newConstruction: Tile = {
-  n: "04",
-  kicker: "New Construction",
-  name: "New Construction",
-  desc: "Complete residential rough & finish plumbing.",
-  href: "/services/",
-  // Conceptual brand artwork (see /images/ root, not /work/). Source is 3:2,
-  // so the 4:3 tile trims ~11% from the sides — centred keeps the full run
-  // of the structure in frame.
-  img: "/images/poly-new-construction-framing.webp",
-  alt: "Illustration of a large custom home under construction at dusk, framing and sheathing complete",
-  pos: "50% 50%",
-  ratio: "4 / 3",
-};
-
-const serviceRepairs: Tile = {
-  n: "05",
-  kicker: "Service + Repairs",
-  name: "Plumbing Service & Repairs",
-  desc: "Leaks, valves, fixtures and everyday repairs.",
-  href: "/services/",
-  img: "/images/work/valve-repair-poly-tech.jpeg",
-  alt: "Poly Plumbing technician replacing valves in an opened wall inside a customer's home",
-  // Native 3:4 on desktop (no crop). This offset keeps the technician and the
-  // work opening centred when small screens force a 4:3 crop.
-  pos: "58% 64%",
-  ratio: "3 / 4",
-};
-
-const waterHeaters: Tile = {
-  n: "02",
-  kicker: "Water Heaters",
-  name: "Water Heaters",
-  desc: "Tank and tankless systems, installed right.",
-  href: "/services/water-heater-installation/",
-  img: "/images/work/dual-tankless-copper-manifold.jpeg",
-  alt: "Two Navien tankless water heaters installed side by side with a clean copper and gas manifold by Poly Plumbing",
-  // 5:4 keeps both units and the full manifold in frame while staying close
-  // to the anchor tile's height in row one.
-  pos: "50% 53%",
-  ratio: "5 / 4",
-};
-
-const remodels: Tile = {
-  n: "03",
-  kicker: "Remodels + Additions",
-  name: "Remodels & Additions",
-  desc: "From rough-in to finish.",
-  href: "/services/",
-  img: "/images/work/bathroom-remodel-plumbing-sacramento.jpeg",
-  alt: "Completed bathroom remodel with freestanding tub and tiled shower plumbed by Poly Plumbing in Sacramento",
-  pos: "50% 46%",
-  // 4/5 rather than 3/4 keeps the two mosaic columns within ~110px of each
-  // other — asymmetric by intent, not accidentally lopsided.
-  ratio: "4 / 5",
-  overlay: true,
-};
-
-// Rendered in numeric order; desktop position is set per-tile in CSS.
-const tiles: Tile[] = [repiping, waterHeaters, remodels, newConstruction, serviceRepairs];
-
-const arrow = `<path d="M7 17 17 7M9 7h8v8"/>`;
+// The work Max wants most, largest first. Tiles without a page of their own yet
+// point at /services/ so nothing leads to a missing page.
+const tiles = [
+  { name: 'Bathroom and kitchen remodels', text: 'Rough-in through finished fixtures, on your contractor’s schedule or yours.', href: '/services/remodel-plumbing/', img: '/images/jobs/bathroom-remodel-plumbing-sacramento.webp', alt: 'Finished bathroom remodel in Sacramento with a freestanding tub and tiled shower, plumbed by Poly Plumbing', pos: '50% 62%' },
+  { name: 'Whole-home repiping', text: 'Old galvanized or leaking pipe replaced with new copper or PEX, permitted and inspected.', href: '/services/repiping/', img: '/images/poly-repipe-cutaway.webp', alt: 'Illustration of a finished home with copper supply lines and drains visible behind the wall and under the floor', pos: '60% 50%', note: 'Illustration' },
+  { name: 'Water heaters and tankless', text: 'New tanks, tankless units and conversions, including gas and venting.', href: '/services/water-heater-installation/', img: '/images/jobs/dual-tankless-copper-manifold.webp', alt: 'Two Navien tankless water heaters with copper piping installed by Poly Plumbing', pos: '50% 38%' },
+  { name: 'New construction and ADUs', text: 'Rough and finish plumbing for custom homes, additions and ADUs.', href: '/services/', img: '/images/jobs/new-construction-rough-in-rocklin.webp', alt: 'New construction plumbing rough-in through open framing in Rocklin', pos: '50% 66%' },
+  { name: 'Water and sewer lines', text: 'Failed lines between the street and your home, repaired or replaced.', href: '/services/', img: '/images/jobs/sewer-line-installation-sacramento.webp', alt: 'New sewer line laid in an open trench in Sacramento by Poly Plumbing', pos: '50% 70%' },
+];
 ---
-
-<section class="svc" id="services" aria-labelledby="svc-h">
+<section class="section" id="services" aria-labelledby="svc-h">
   <div class="wrap">
-    <!-- Intro -->
-    <div class="svc__head">
-      <div data-reveal>
-        <p class="eyebrow">What We Do</p>
-        <h2 class="svc__h" id="svc-h">Built for the<br />whole home.</h2>
-      </div>
-      <div class="svc__intro" data-reveal data-reveal-delay="1">
-        <p class="svc__lede">
-          From everyday repairs to complete repipes, remodels and new
-          construction, Poly brings the same precision to every part of your
-          home.
-        </p>
-        <a class="svc__link" href="/services/">
-          Explore all services
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
+    <div class="sec-head sec-head--split">
+      <h2 class="h2" id="svc-h">The big plumbing jobs, done properly</h2>
+      <p class="lede">We focus on the work you only want to do once: remodels, repipes, water heaters and new homes.</p>
     </div>
-
-    <!-- Mosaic. Flat grid in numeric order 01→05: desktop placement is
-         explicit, so stacked layouts inherit the correct 01…05 reading order
-         without any reordering. -->
-    <div class="mosaic">
-      {tiles.map((t, i) => (
-        <a class={`tile t${t.n}${t.overlay ? " tile--in" : ""}`} href={t.href} data-reveal data-reveal-delay={String(Math.min(i, 3))}>
-          <span class="tile__media" style={`aspect-ratio:${t.ratio}`}>
-            <img src={t.img} alt={t.alt} style={`object-position:${t.pos}`} loading="lazy" decoding="async" />
-            {t.overlay && <span class="tile__scrim" aria-hidden="true"></span>}
-            {t.overlay && (
-              <span class="tile__inner">
-                <span class="tile__num">{t.n} <i>/</i> {t.kicker}</span>
-                <span class="tile__row">
-                  <span>
-                    <span class="tile__name">{t.name}</span>
-                    <span class="tile__desc">{t.desc}</span>
-                  </span>
-                  <svg class="tile__arrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={arrow} />
-                </span>
-              </span>
-            )}
-          </span>
-          {!t.overlay && (
-            <span class="tile__below">
-              <span class="tile__num">{t.n} <i>/</i> {t.kicker}</span>
-              <span class="tile__row">
-                <span>
-                  <span class="tile__name">{t.name}</span>
-                  <span class="tile__desc">{t.desc}</span>
-                </span>
-                <svg class="tile__arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={arrow} />
-              </span>
+    <ul class="tiles" role="list">
+      {tiles.map((t) => (
+        <li data-reveal>
+          <a href={t.href}>
+            <span class="media">
+              <img src={t.img} alt={t.alt} width="900" height="1200" loading="lazy" decoding="async" style={`object-position:${t.pos}`} />
+              {t.note && <span class="note">{t.note}</span>}
             </span>
-          )}
-        </a>
+            <h3 class="h3">{t.name}</h3>
+            <p>{t.text}</p>
+          </a>
+        </li>
       ))}
-    </div>
+    </ul>
+    <p class="more">Need a repair instead? We also fix leaks, valves and fixtures. <a class="tlink" href="/services/">See all services</a></p>
   </div>
 </section>
-
 <style>
-  /* Cleaner and brighter than The Poly Standard's warm off-white, so the
-     transition happens through tone rather than a divider. */
-  .svc {
-    background: #fff;
-    /* Row 2's tallest tile sets the mosaic's base, so the trailing space
-       needs less padding than the lead-in to feel evenly weighted. */
-    padding-block: clamp(84px, 9.5vw, 136px) clamp(76px, 8vw, 112px);
-  }
-
-  /* --- Intro --- */
-  .svc__head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
-    gap: clamp(26px, 4vw, 72px);
-    align-items: end;
-    margin-bottom: clamp(40px, 5.4vw, 76px);
-  }
-  .svc__h {
-    margin-top: 20px;
-    font-size: clamp(38px, 3.85vw, 60px);
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    color: var(--ink);
-  }
-  .svc__intro { display: grid; justify-items: start; gap: 22px; }
-  .svc__lede {
-    font-size: clamp(16.5px, 1.25vw, 18px);
-    line-height: 1.6;
-    color: var(--muted);
-    max-width: 46ch;
-  }
-  /* Editorial text link, not a button */
-  .svc__link {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 15px;
-    font-weight: 650;
-    color: var(--ink);
-    transition: color 0.2s var(--ease);
-  }
-  .svc__link svg { transition: transform 0.22s var(--ease); }
-  .svc__link:hover { color: var(--accent-deep); }
-  .svc__link:hover svg { transform: translateX(3px); }
-  .svc__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
-
-  /* --- Mosaic: 12-column field, five tiles of five different proportions.
-     Placement is explicit so no tile shares a footprint with another. --- */
-  .mosaic {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    /* Tighter than the section's outer rhythm so the five tiles read as one
-       composition rather than five separate blocks. */
-    gap: clamp(12px, 1.25vw, 18px);
-    align-items: start;
-  }
-  /* Row 2 runs 03 → 04 → 05 left-to-right so the numbering reads in sequence
-     on desktop too, not just when stacked. Widths are set so the three row-2
-     tiles finish within ~40px of each other instead of raggedly. */
-  .t01 { grid-column: 1 / 8;   grid-row: 1; }  /* anchor, landscape, type inside */
-  .t02 { grid-column: 8 / 13;  grid-row: 1; }  /* landscape, type below          */
-  .t03 { grid-column: 1 / 5;   grid-row: 2; }  /* tall portrait, type inside     */
-  .t04 { grid-column: 5 / 10;  grid-row: 2; }  /* widest of row 2, type below    */
-  .t05 { grid-column: 10 / 13; grid-row: 2; }  /* narrow portrait, type below    */
-
-  /* --- Tile --- */
-  .tile { display: block; }
-  .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 8px; }
-
-  .tile__media {
-    position: relative;
-    display: block;
-    overflow: hidden;
-    /* Architectural, not SaaS */
-    border-radius: 6px;
-    background: var(--paper-2);
-  }
-  .tile__media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    /* Slow, architectural — no float, no shadow, no card lift */
-    transition: transform 0.5s var(--ease), filter 0.5s var(--ease);
-  }
-  .tile:hover .tile__media img { transform: scale(1.03); filter: brightness(1.03); }
-
-  /* Bottom-only scrim, just enough for type — the upper photo stays clean */
-  .tile__scrim {
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 66%;
-    background: linear-gradient(
-      to top,
-      rgba(6, 16, 28, 0.9) 0%,
-      rgba(6, 16, 28, 0.62) 34%,
-      rgba(6, 16, 28, 0.24) 62%,
-      transparent 100%
-    );
-    pointer-events: none;
-  }
-  .tile__inner {
-    position: absolute;
-    inset: auto 0 0 0;
-    display: block;
-    padding: clamp(18px, 1.9vw, 28px);
-    color: #fff;
-  }
-  .tile__below { display: block; padding-top: 15px; }
-
-  /* Numbering system — connects to The Poly Standard without copying it */
-  .tile__num {
-    display: block;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--accent-deep);
-    margin-bottom: 8px;
-    transition: color 0.25s var(--ease);
-  }
-  .tile__num i { font-style: normal; opacity: 0.45; margin-inline: 3px; }
-  .tile--in .tile__num { color: var(--accent); }
-  .tile:hover .tile__num { color: var(--accent); }
-
-  .tile__row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
-  .tile__name {
-    display: block;
-    font-family: var(--font-display);
-    font-size: clamp(17px, 1.45vw, 21px);
-    font-weight: 700;
-    letter-spacing: -0.024em;
-    color: var(--ink);
-    line-height: 1.15;
-  }
-  .tile--in .tile__name { color: #fff; font-size: clamp(20px, 1.9vw, 28px); }
-  .tile__desc {
-    display: block;
-    margin-top: 6px;
-    font-size: 14.5px;
-    line-height: 1.5;
-    color: var(--muted);
-    max-width: 34ch;
-  }
-  .tile--in .tile__desc { color: rgba(255, 255, 255, 0.78); }
-
-  .tile__arrow {
-    flex: none;
-    color: var(--muted);
-    margin-bottom: 2px;
-    transition: transform 0.4s var(--ease), color 0.3s var(--ease);
-  }
-  .tile--in .tile__arrow { color: rgba(255, 255, 255, 0.85); }
-  .tile:hover .tile__arrow { transform: translate(4px, -4px); color: var(--accent); }
-  .tile--in:hover .tile__arrow { color: #fff; }
-
-  /* --- Responsive --- */
-  /* Stacks at 1080 (matching The Poly Standard) — below this the two-column
-     mosaic squeezes the smallest tile under ~220px and the photography stops
-     carrying the section. */
-  /* Tablet: balanced two-column. The desktop portrait ratios would tower at
-     full width here (Remodels hit ~1180px tall), so tiles are re-proportioned
-     rather than just re-flowed. Order stays 01 → 05. */
-  @media (max-width: 1080px) {
-    .svc__head { grid-template-columns: 1fr; align-items: start; }
-    .mosaic { grid-template-columns: repeat(2, 1fr); }
-    .t01 { grid-column: 1 / -1; grid-row: auto; }
-    .t02, .t04 { grid-column: 1; grid-row: auto; }
-    .t03, .t05 { grid-column: 2; grid-row: auto; }
-    .t01 .tile__media { aspect-ratio: 16 / 9 !important; }
-    .t02 .tile__media,
-    .t03 .tile__media,
-    .t04 .tile__media,
-    .t05 .tile__media { aspect-ratio: 4 / 3 !important; }
-  }
-
-  /* Single column: photography stays substantial, no tiny paired cards */
-  @media (max-width: 620px) {
-    .mosaic { grid-template-columns: 1fr; }
-    .t02, .t03, .t04, .t05 { grid-column: 1 / -1; }
-    .tile__media { aspect-ratio: 4 / 3 !important; }
-    /* The two tiles that carry type inside the image get a little more
-       height so the overlay never feels squeezed on a phone. */
-    .t01 .tile__media,
-    .t03 .tile__media { aspect-ratio: 5 / 4 !important; }
-    .tile--in .tile__name { font-size: 22px; }
-    .tile__desc { max-width: none; }
+  .tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(30px, 3.4vw, 46px) clamp(14px, 1.7vw, 24px); }
+  .tiles li { grid-column: span 2; }
+  .tiles li:nth-child(-n + 2) { grid-column: span 3; }
+  .tiles a { display: block; border-radius: var(--r-lg); }
+  .tiles a:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 5px; }
+  .media { display: block; height: clamp(250px, 26vw, 350px); margin-bottom: 18px; }
+  .tiles li:nth-child(-n + 2) .media { height: clamp(280px, 34vw, 460px); }
+  .tiles h3 { transition: color 0.2s var(--ease); }
+  .tiles a:hover h3 { color: var(--accent-deep); }
+  .tiles p { margin-top: 6px; color: var(--muted); font-size: 16px; line-height: 1.55; max-width: 44ch; }
+  .note { position: absolute; left: 12px; bottom: 12px; padding: 3px 9px; border-radius: var(--r-sm); background: rgba(9, 25, 48, 0.82); color: #fff; font-size: 13px; line-height: 1.5; }
+  .more { margin-top: clamp(36px, 4vw, 54px); padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); }
+  .more .tlink { margin-left: 8px; }
+  @media (max-width: 760px) {
+    .tiles li, .tiles li:nth-child(-n + 2) { grid-column: 1 / -1; }
+    .media, .tiles li:nth-child(-n + 2) .media { height: auto; aspect-ratio: 5 / 4; }
+    .more .tlink { margin: 8px 0 0; }
   }
 </style>

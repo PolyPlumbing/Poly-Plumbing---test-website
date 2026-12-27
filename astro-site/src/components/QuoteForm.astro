@@ -3,13 +3,16 @@
 // via fetch, with a no-JS fallback POST to the same endpoint. See DEPLOYMENT.md.
 // Locally the POST will not be captured (documented in README/launch notes).
 import { googleRatingText } from '@data/reviews';
-interface Props { heading?: string; sub?: string; urgentCall?: boolean; reassure?: string; }
+interface Props { heading?: string; sub?: string; urgentCall?: boolean; reassure?: string; projectFields?: boolean; defaultService?: string; }
 const {
   heading = 'Get a Free Estimate in Under 60 Seconds',
   sub = "Tell us what you need and we'll get back to you as soon as possible.",
   urgentCall = false,
   reassure = 'Most requests get a call or text back quickly. No spam — just help with your plumbing issue.',
+  projectFields = false, // adds service + city, so a big job is easy to spot in the email
+  defaultService = '',
 } = Astro.props;
+const serviceOptions = ['Bathroom or kitchen remodel', 'Whole-home repipe', 'Water heater or tankless', 'Water or sewer line', 'New construction, addition or ADU', 'Repair or something else'];
 ---
 <div class="qf-col">
   <div class="qf-glow" aria-hidden="true"></div>
@@ -44,8 +47,24 @@ const {
           </div>
         </div>
 
+        {projectFields && (
+          <div class="qf-row">
+            <div class="qf-group">
+              <label class="qf-label" for="qf-service">Type of work <span class="qf-opt">(optional)</span></label>
+              <select class="qf-input qf-select" id="qf-service" name="service">
+                <option value="">Choose one</option>
+                {serviceOptions.map((o) => <option value={o} selected={o === defaultService}>{o}</option>)}
+              </select>
+            </div>
+            <div class="qf-group">
+              <label class="qf-label" for="qf-city">City <span class="qf-opt">(optional)</span></label>
+              <input class="qf-input" type="text" id="qf-city" name="city" placeholder="Roseville" autocomplete="address-level2" />
+            </div>
+          </div>
+        )}
+
         <div class="qf-group">
-          <label class="qf-label" for="qf-message">Describe the Issue</label>
+          <label class="qf-label" for="qf-message">{projectFields ? 'What do you need done?' : 'Describe the Issue'}</label>
           <textarea class="qf-textarea" id="qf-message" name="message" placeholder="Tell us a bit about what's going on..." required></textarea>
         </div>
 

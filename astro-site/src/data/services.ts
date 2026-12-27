@@ -12,6 +12,7 @@ export interface Service {
   icon: string;          // icon key (see IconMap in components)
   image?: string;        // served path under /images/services/ — must be a real file in public/
   published: boolean;
+  ownPage?: boolean;     // true = has its own .astro file instead of the shared template
   metaTitle: string;
   metaDescription: string;
   heroSub: string;
@@ -169,10 +170,23 @@ export const services: Service[] = [
     metaTitle: 'New Construction & ADU Plumbing in Sacramento, CA | Poly Plumbing',
     metaDescription: 'TODO: new construction & ADU plumbing across the Greater Sacramento area. Call (916) 849-9181.',
     heroSub: '', intro: '', included: [], related: ['remodel-plumbing'], faqs: [] },
-  { slug: 'remodel-plumbing', name: 'Kitchen & Bathroom Remodel Plumbing', navLabel: 'Remodel Plumbing', icon: 'wrench', published: false,
-    metaTitle: 'Remodel Plumbing (Kitchen & Bath) in Sacramento, CA | Poly Plumbing',
-    metaDescription: 'TODO: remodel plumbing across the Greater Sacramento area. Call (916) 849-9181.',
-    heroSub: '', intro: '', included: [], related: ['new-construction-adu-plumbing'], faqs: [] },
+  // Has its own page file: src/pages/services/remodel-plumbing.astro
+  {
+    slug: 'remodel-plumbing', name: 'Kitchen & Bathroom Remodel Plumbing', navLabel: 'Remodel Plumbing', icon: 'wrench', published: true, ownPage: true,
+    metaTitle: 'Bathroom & Kitchen Remodel Plumber in Roseville | Poly Plumbing',
+    metaDescription: 'Rough-in and finish plumbing for bathroom and kitchen remodels, additions and ADUs in Roseville and Greater Sacramento. Licensed, 5.0 on Google. Free written estimates.',
+    heroSub: 'We rough in the pipes, get them inspected, and come back to set your fixtures once the tile is done.',
+    intro: 'We do the plumbing side of your remodel, from the first drain to the last trim plate. We can work directly for you or alongside your contractor.',
+    included: [], related: ['repiping', 'tankless-water-heaters'],
+    faqs: [
+      { q: 'Do you do the whole remodel or only the plumbing?', a: 'Only the plumbing. Tile, walls, cabinets and electrical are handled by your contractor or the trades you choose. We plan our visits around their work.' },
+      { q: 'When should I call a plumber for a remodel?', a: 'Before demolition if you can, while the layout can still change. Moving a drain a short distance on paper can save a lot of work in the floor.' },
+      { q: 'Should I buy the fixtures first?', a: 'Choose them early, and have the shower valve and any wall-mounted faucets on site before rough-in, because those parts go inside the wall. Toilets, sinks and trim can come later.' },
+      { q: 'Does remodel plumbing need a permit?', a: 'Usually yes when pipes inside walls or floors are moved or added. Swapping a faucet or toilet in the same spot usually does not. Rules depend on your city, and we tell you what applies before work begins.' },
+      { q: 'How much does the plumbing for a bathroom remodel cost?', a: 'It depends on how far the fixtures move, whether the house has a slab or a crawlspace, and the fixtures you choose. We look at the room and give you a free written price.' },
+      { q: 'Is the work under warranty?', a: 'Yes. Our workmanship is covered for one year.' },
+    ],
+  },
   { slug: 'commercial-plumbing', name: 'Commercial Plumbing', navLabel: 'Commercial', icon: 'building', published: false,
     metaTitle: 'Commercial Plumbing in Sacramento, CA | Poly Plumbing',
     metaDescription: 'TODO: commercial plumbing across the Greater Sacramento area. Call (916) 849-9181.',

@@ -1,223 +1,40 @@
 ---
-// THE POLY STANDARD — first LIGHT section after the dark hero.
-// Left: the four standards as an editorial list. Right: the Poly Flow House
-// illustration, the first appearance of the "Engineered to Flow" visual
-// language. The illustration ships as authored (dark studio background is
-// part of the render) — it is never recreated or recoloured in CSS.
+// The Poly Standard: Max's Flow House artwork carries the section. Its own
+// background is #F5F1ED, the same as --paper-2, so the picture has no edge.
+import { site } from '@data/site';
 const standards = [
-  { n: "01", t: "Clean work", d: "Your home is protected and left the way we found it." },
-  { n: "02", t: "Clear communication", d: "You know the scope, price, and next step before work begins." },
-  { n: "03", t: "Built right", d: "Licensed, permitted when required, and installed to code." },
-  { n: "04", t: "Respect throughout", d: "From arrival to cleanup, your home is treated like our own." },
+  { t: 'Clean work', d: 'Your home is protected while we work and left the way we found it.' },
+  { t: 'Clear price', d: 'You get a written estimate and know the next step before work begins.' },
+  { t: 'Built to code', d: 'Permitted when required, inspected, and installed to last.' },
+  { t: 'Backed for a year', d: 'If something we installed fails within a year, we come back and make it right.' },
 ];
 ---
-
-<section class="std" id="standard" aria-labelledby="std-h">
-  <div class="wrap std__grid">
-    <!-- Left: statement -->
-    <div class="std__copy">
-      <p class="eyebrow" data-reveal>The Poly Standard</p>
-
-      <h2 class="std__h" id="std-h" data-reveal data-reveal-delay="1">
-        Every home gets the same crew, care, and finish.
-      </h2>
-
-      <p class="std__lede" data-reveal data-reveal-delay="2">
-        Whether it’s a simple repair or a full repipe, our standard doesn’t
-        change. Clean work, clear communication, and plumbing built to last.
-      </p>
+<section class="section section--paper2" id="standard" aria-labelledby="std-h">
+  <div class="wrap std">
+    <div>
+      <h2 class="h2" id="std-h">Every home gets the same standard</h2>
+      <p class="lede">A small repair and a full repipe get the same care and the same finish.</p>
+      <dl>
+        {standards.map((s) => <div><dt>{s.t}</dt><dd>{s.d}</dd></div>)}
+      </dl>
+      <p class="lic">California C-36 plumbing contractor, license #{site.cslb}. Insured.</p>
     </div>
-
-    <!-- Right: the Poly Flow House. The artwork's own background is #F5F1ED,
-         matched exactly by .std's background, so the image edge is invisible —
-         no frame, no radius, no shadow needed. -->
-    <figure class="flow" data-reveal data-reveal-delay="2">
-      <img
-        class="flow__img"
-        src="/images/poly-flow-house.webp"
-        srcset="/images/poly-flow-house-900.webp 900w, /images/poly-flow-house.webp 1600w"
-        sizes="(max-width: 1080px) calc(100vw - 40px), 42vw"
-        alt="Cutaway illustration of a two-storey home showing one continuous Poly Plumbing water line running from the street meter through the kitchen, bathrooms, water heaters and laundry."
-        width="1600"
-        height="1067"
-        loading="lazy"
-        decoding="async"
-      />
-      <figcaption class="flow__label">
-        Engineered to <span>Flow.</span>
-      </figcaption>
-    </figure>
-
-    <!-- Sibling of the copy so mobile can slot the illustration between the
-         body copy and the standards without duplicating markup. -->
-    <ul class="std__list" role="list">
-      {standards.map((s, i) => (
-        <li class="std__row" data-reveal data-reveal-delay={String(Math.min(i + 1, 4))}>
-          <span class="std__n">{s.n}</span>
-          <div class="std__body">
-            <h3 class="std__t">{s.t}</h3>
-            <p class="std__d">{s.d}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
+    <img
+      src="/images/poly-flow-house.webp"
+      srcset="/images/poly-flow-house-900.webp 900w, /images/poly-flow-house.webp 1600w"
+      sizes="(max-width: 1000px) 100vw, 58vw"
+      alt="Illustration of a two-storey home cut open to show one water line running from the street meter to the kitchen, bathrooms, water heater and laundry"
+      width="1600" height="1067" loading="lazy" decoding="async" />
   </div>
 </section>
-
 <style>
-  /* Warm off-white, matched EXACTLY to the Flow House artwork's own
-     background (#F5F1ED) so the illustration's rectangle is invisible.
-     Still reads apart from the clean-white Services section that follows. */
-  .std {
-    background: #f5f1ed;
-    padding-block: clamp(84px, 10vw, 148px);
-  }
-
-  /* Copy and list stack in column one; the illustration spans both rows and
-     sits beside the headline/body rather than centred on the whole column. */
-  .std__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-    grid-template-areas:
-      "copy   flow"
-      "list   flow";
-    grid-template-rows: auto 1fr;
-    column-gap: clamp(28px, 2.8vw, 44px);
-    align-items: start;
-  }
-  .std__copy { grid-area: copy; }
-  .std__list { grid-area: list; }
-  /* Centred, then nudged up slightly. The small bottom margin drops the house
-     ~30px lower than a hard optical centre, so its mass sits against the
-     paragraph and standards 01–03 rather than riding up level with the roof
-     against the headline. */
-  .flow { grid-area: flow; align-self: center; margin-bottom: clamp(0px, 1.5vw, 24px); }
-
-  .std__h {
-    margin-top: 20px;
-    /* Section-level hierarchy — deliberately below the hero's 74px */
-    font-size: clamp(40px, 3.75vw, 58px);
-    line-height: 1.07;
-    letter-spacing: -0.028em;
-    color: var(--ink);
-    max-width: 17ch;
-  }
-
-  .std__lede {
-    margin-top: 22px;
-    font-size: clamp(17px, 1.35vw, 19px);
-    line-height: 1.6;
-    color: var(--muted);
-    max-width: 54ch;
-  }
-
-  /* --- Editorial numbered list (not cards) --- */
-  .std__list {
-    margin: clamp(38px, 4.2vw, 58px) 0 0;
-    border-top: 1px solid rgba(11, 18, 32, 0.12);
-  }
-  .std__row {
-    display: grid;
-    grid-template-columns: 46px 1fr;
-    gap: 6px 18px;
-    align-items: baseline;
-    padding: clamp(18px, 1.8vw, 24px) 0;
-    border-bottom: 1px solid rgba(11, 18, 32, 0.12);
-  }
-  .std__n {
-    font-family: var(--font-display);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    font-variant-numeric: tabular-nums;
-    color: var(--accent-deep);
-  }
-  .std__t {
-    font-family: var(--font-display);
-    font-size: clamp(17.5px, 1.4vw, 19.5px);
-    font-weight: 700;
-    letter-spacing: -0.022em;
-    color: var(--ink);
-  }
-  .std__d {
-    margin-top: 6px;
-    font-size: 15.5px;
-    line-height: 1.55;
-    color: var(--muted);
-    max-width: 46ch;
-  }
-
-  /* --- Poly Flow House --- */
-  /* Let the artwork run past the text grid toward the viewport edge so the
-     architecture reads at full scale. The bleed is capped by the actual
-     margin available at the current viewport, so it can never overflow:
-     it reaches the edge on wide screens and falls to 0 at container width. */
-  @media (min-width: 1081px) {
-    .flow { margin-right: clamp(-88px, calc((1236px - 100vw) / 2), 0px); }
-  }
-  .flow__img {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    /* No frame, no border, no shadow, no radius — the artwork's background
-       matches the section, so the file's edges must not be describable. */
-    border-radius: 0;
-  }
-  /* Reads as an architectural drawing caption: set to the illustration's
-     ground-plane edge (content starts ~1.4% in from the file edge), not
-     centred and not flush to the rectangle. */
-  .flow__label {
-    margin-top: clamp(16px, 1.6vw, 24px);
-    margin-left: 1.4%;
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--ink);
-  }
-  .flow__label span { color: var(--accent-deep); }
-
-  /* Entrance: fade + rise + the faintest settle. Uses the site-wide reveal
-     system, with a scale added only for this element. */
-  .flow[data-reveal] { transform: translateY(18px) scale(0.985); }
-  .flow[data-reveal].is-in { transform: none; }
-  .flow { transition-duration: 0.75s; }
-
-  /* --- Responsive --- */
-  /* Below the split, the story runs: statement → illustration → standards.
-     Stacks at 1080 (not 1000) so tablets get the architecture at full width
-     rather than a squeezed ~440px thumbnail. */
-  @media (max-width: 1080px) {
-    .std__grid {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .std__copy { order: 1; }
-    /* Reset the desktop centring nudge and edge bleed when stacked */
-    .flow {
-      order: 2;
-      margin: clamp(26px, 4vw, 40px) 0 0;
-      align-self: stretch;
-    }
-    .std__list { order: 3; margin-top: clamp(34px, 5vw, 46px); }
-    .std__h { max-width: 20ch; }
-    /* Full content width so the architecture stays legible */
-    .flow__img { width: 100%; }
-  }
-
-  @media (max-width: 760px) {
-    /* Strong but not screen-dominating: ~38–46px across phone widths */
-    .std__h { font-size: clamp(36px, 10vw, 46px); max-width: none; }
-    .flow__label { font-size: 10.5px; letter-spacing: 0.18em; }
-  }
-
-  @media (max-width: 480px) {
-    .std__row { grid-template-columns: 38px 1fr; gap: 4px 12px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .flow[data-reveal] { transform: none; }
-  }
+  .std { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 3.5vw, 56px); align-items: center; }
+  .std .lede { margin-top: 18px; }
+  dl { margin-top: 34px; border-top: 1px solid rgba(9, 25, 48, 0.16); }
+  dl div { padding: 17px 0; border-bottom: 1px solid rgba(9, 25, 48, 0.16); }
+  dt { font-weight: 700; font-size: 17.5px; }
+  dd { margin: 3px 0 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
+  .lic { margin-top: 20px; font-size: 15px; font-weight: 600; }
+  @media (min-width: 1001px) { .std img { width: calc(100% + clamp(0px, (100vw - 1240px) / 2, 90px)); max-width: none; } }
+  @media (max-width: 1000px) { .std { grid-template-columns: 1fr; } .std img { order: -1; } }
 </style>

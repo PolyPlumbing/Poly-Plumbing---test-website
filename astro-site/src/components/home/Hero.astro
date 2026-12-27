@@ -1,274 +1,70 @@
 ---
-// HERO
-// Composition is built for the FINAL photoshoot: copy on the left,
-// van / home on the right. The media layer is right-anchored and feathered
-// into the navy, so swapping the photo needs no layout change.
-//
-// SWAP THE PHOTO: replace /images/hero-van.{webp,jpg} (desktop, ~3:2 landscape,
-// subject weighted to the right) and /images/hero-van-mobile.webp (tighter crop).
-import TrustBar from "@components/home/TrustBar.astro";
-// Single source of truth for the Google review total (see data/reviews.ts)
-import { googleRating } from "@data/reviews";
+// Shared page hero: copy on navy, one real photo running to the right edge.
+// The <h1> says what the page is about in plain search terms. On the homepage
+// it sits small above the slogan; on service pages it is the large line.
+import Rating from './Rating.astro';
+import { site } from '@data/site';
+interface Props {
+  h1: string;
+  slogan?: string;
+  sub: string;
+  image: { desktop: string; mobile: string; alt: string; width: number; height: number; position?: string };
+}
+const { h1, slogan, sub, image } = Astro.props;
 ---
-
-<section class="hero on-navy" aria-labelledby="hero-h">
-  <!-- Photography layer -->
-  <div class="hero__media" aria-hidden="true">
-    <picture>
-      <source media="(max-width: 900px)" srcset="/images/hero-van-mobile.webp" />
-      <source srcset="/images/hero-van.webp" type="image/webp" />
-      <img
-        src="/images/hero-van.jpg"
-        alt=""
-        width="1049"
-        height="690"
-        fetchpriority="high"
-        decoding="async"
-      />
-    </picture>
-  </div>
-  <div class="hero__scrim" aria-hidden="true"></div>
-
+<section class="hero on-navy">
   <div class="hero__inner wrap">
     <div class="hero__copy">
-      <!-- Each term keeps its trailing separator inside one nowrap unit, so a
-           narrow screen breaks after a bullet — never inside "New
-           Construction", and never leaving a bullet leading a line. -->
-      <p class="hero__eyebrow" data-reveal>
-        <span class="term">Residential <span class="dot-sep" aria-hidden="true">•</span></span>
-        <span class="term">Commercial <span class="dot-sep" aria-hidden="true">•</span></span>
-        <span class="term">New Construction</span>
-      </p>
-
-      <h1 class="hero__h" id="hero-h" data-reveal data-reveal-delay="1">
-        Every Home.<br />One Standard<span class="dot">.</span>
-      </h1>
-
-      <p class="hero__sub" data-reveal data-reveal-delay="2">
-        Professional plumbing for service, remodels and new construction
-        throughout Greater Sacramento.
-      </p>
-
-      <div class="hero__actions" data-reveal data-reveal-delay="3">
-        <a class="btn btn--primary" href="/contact/">
-          Get a Free Estimate
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="hero__secondary" href="/projects/">
-          View Our Work
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+      {slogan ? (
+        <>
+          <h1 class="hero__kicker">{h1}</h1>
+          <p class="hero__big">{slogan.split('|').map((l) => <span>{l}</span>)}</p>
+        </>
+      ) : <h1 class="hero__big hero__big--page">{h1}</h1>}
+      <p class="hero__sub">{sub}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#estimate">Get a free estimate</a>
+        <a class="btn btn--ghost" href={site.phoneHref}>Call {site.phoneDisplay}</a>
       </div>
-
-      <p class="hero__rating" data-reveal data-reveal-delay="4">
-        <span class="stars" aria-hidden="true">
-          {Array.from({ length: 5 }).map(() => (
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L7 14.2l-5-4.9 6.9-1L12 2Z"/></svg>
-          ))}
-        </span>
-        <span><strong>5.0</strong> Google Rating</span>
-        <span class="sep" aria-hidden="true">·</span>
-        <span>{googleRating.count} Reviews</span>
-      </p>
+      <Rating />
     </div>
   </div>
-
-  <TrustBar />
+  <picture class="hero__media">
+    <source media="(max-width: 900px)" srcset={image.mobile} />
+    <img src={image.desktop} alt={image.alt} width={image.width} height={image.height} fetchpriority="high" style={`object-position:${image.position ?? '50% 50%'}`} />
+  </picture>
 </section>
 
 <style>
-  .hero {
-    position: relative;
-    isolation: isolate;
-    background: var(--navy);
-    min-height: clamp(640px, 92svh, 900px);
-    display: flex;
-    flex-direction: column;
-    padding-top: 84px;
-    overflow: hidden;
-  }
+  .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--navy); color: #fff; min-height: clamp(620px, 88svh, 840px); display: flex; }
+  .hero__inner { display: flex; align-items: center; padding-block: 124px 72px; }
+  .hero__copy { width: min(100%, 590px); }
+  .hero__kicker { font-family: var(--font-body); font-stretch: 100%; font-size: clamp(16px, 1.35vw, 19px); font-weight: 600; line-height: 1.4; letter-spacing: -0.005em; color: var(--accent); margin-bottom: 18px; }
+  .hero__big { font-family: var(--font-display); font-stretch: 112%; font-weight: 700; font-size: clamp(38px, 5.1vw, 72px); line-height: 1.03; letter-spacing: -0.038em; margin-bottom: 24px; }
+  .hero__big--page { font-size: clamp(34px, 4vw, 56px); line-height: 1.07; }
+  .hero__big span { display: block; }
+  .hero__sub { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: rgba(255, 255, 255, 0.82); max-width: 47ch; margin-bottom: 34px; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
 
-  /* --- Photography: right-anchored, feathered into the navy --- */
-  .hero__media {
-    position: absolute;
-    inset: 0 0 0 auto;
-    width: 62%;
-    z-index: -2;
-    /* Feather the left edge so copy always sits on clean navy */
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.2) 18%, rgba(0, 0, 0, 0.85) 44%, #000 64%);
-    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.2) 18%, rgba(0, 0, 0, 0.85) 44%, #000 64%);
-  }
-  /* Right-anchored: keeps the van's wrap lettering out of the headline zone
-     (it would otherwise repeat the tagline beside it) and lets the water
-     graphic carry the right side. Final photoshoot: weight subject right. */
-  .hero__media img,
-  .hero__media picture {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 100% 50%;
-    /* Lifts the van out of the shadow without washing the photo out */
-    filter: brightness(1.09) contrast(1.04) saturate(1.05);
-  }
-  .hero__media img { animation: heroSettle 900ms var(--ease) both; }
-  @keyframes heroSettle {
-    from { transform: scale(1.02); }
-    to { transform: scale(1); }
-  }
+  .hero__media { position: absolute; inset: 0 0 0 auto; width: 57%; z-index: -1; }
+  .hero__media img { width: 100%; height: 100%; object-fit: cover; }
+  /* Keeps the menu readable where it crosses a bright sky */
+  .hero::before { content: ''; position: absolute; inset: 0 0 auto; height: 150px; background: linear-gradient(to bottom, rgba(9, 25, 48, 0.88), rgba(9, 25, 48, 0)); pointer-events: none; }
+  .hero__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, var(--navy) 0%, rgba(9, 25, 48, 0.72) 16%, rgba(9, 25, 48, 0) 44%); }
 
-  /* Deepen contrast under the copy, then release quickly so the van reads.
-     Cinematic falloff: solid navy → fast fade → clean photo on the right. */
-  .hero__scrim {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-      linear-gradient(to right, var(--navy) 20%, rgba(0, 13, 24, 0.82) 36%, rgba(0, 13, 24, 0.18) 54%, transparent 68%),
-      linear-gradient(to top, rgba(0, 13, 24, 0.85) 0%, transparent 28%);
-  }
-
-  /* Copy fills the space above the trust bar and centres in it, so the bar
-     always sits flush to the bottom of the hero at every height. */
-  .hero__inner {
-    position: relative;
-    width: 100%;
-    flex: 1 1 auto;
-    display: flex;
-    align-items: center;
-    /* Asymmetric padding lifts the centred copy ~26px above true centre —
-       tightens the gap under the navbar without crowding it. */
-    padding-top: clamp(40px, 5.5vw, 72px);
-    padding-bottom: clamp(76px, 9vw, 124px);
-  }
-  .hero__copy { max-width: 600px; }
-
-  /* --- Eyebrow: plain tracked type, deliberately not a badge --- */
-  .hero__eyebrow {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.6);
-    margin-bottom: 24px;
-    text-wrap: balance;
-  }
-  .hero__eyebrow .term { white-space: nowrap; }
-  .hero__eyebrow .dot-sep { color: var(--accent); margin-left: 2px; }
-
-  .hero__h {
-    /* Capped so the cyan period always clears the van's wrap mark */
-    font-size: clamp(42px, 5.6vw, 74px);
-    font-weight: 700;
-    line-height: 1.02;
-    letter-spacing: -0.032em;
-    color: #fff;
-    margin-bottom: 22px;
-  }
-  .hero__h .dot { color: var(--accent); }
-
-  .hero__sub {
-    font-size: clamp(17px, 1.35vw, 19px);
-    line-height: 1.5;
-    color: rgba(255, 255, 255, 0.72);
-    max-width: 520px;
-    margin-bottom: clamp(30px, 3.2vw, 40px);
-  }
-
-  .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 26px;
-    margin-bottom: 26px;
-  }
-
-  /* Secondary is a text action, not a second button — the cyan CTA must
-     read as the single primary conversion path. */
-  .hero__secondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    /* Padding gives a comfortable tap target without drawing a box */
-    padding: 15px 4px;
-    font-size: 15.5px;
-    font-weight: 550;
-    letter-spacing: -0.01em;
-    color: rgba(255, 255, 255, 0.88);
-    transition: color 0.18s var(--ease);
-  }
-  .hero__secondary svg { transition: transform 0.18s var(--ease); }
-  .hero__secondary:hover { color: var(--accent); }
-  .hero__secondary:hover svg { transform: translateX(3px); }
-  .hero__secondary:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: var(--r-sm);
-  }
-
-  /* --- Rating: supports the CTA, never competes with it --- */
-  .hero__rating {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 11px;
-    font-size: 15px;
-    color: rgba(255, 255, 255, 0.8);
-  }
-  .hero__rating strong { color: #fff; font-weight: 700; margin-right: 1px; }
-  .hero__rating .stars { gap: 3px; }
-  .hero__rating .stars svg { width: 15.5px; height: 15.5px; }
-  .hero__rating .sep { color: rgba(255, 255, 255, 0.38); }
-
-  /* --- Responsive --- */
-  @media (max-width: 1100px) {
-    .hero__media { width: 72%; }
-    .hero__copy { max-width: 560px; }
-  }
-
-  /* Tablet + mobile: photo becomes a full-bleed backdrop, copy sits on it */
+  /* Phones: the photo gets its own space instead of hiding behind the words */
   @media (max-width: 900px) {
-    .hero { min-height: 0; padding-top: 72px; }
-    .hero__media {
-      inset: 0;
-      width: 100%;
-      -webkit-mask-image: none;
-      mask-image: none;
-      opacity: 0.36;
-    }
-    /* Keep the van's wrap lettering out of the copy zone on small screens */
-    .hero__media img { object-position: 78% 44%; }
-    /* Mid-stop kept high so the van's wrap lettering never sits behind the
-       body copy — the van still reads through at the edges. */
-    .hero__scrim {
-      background: linear-gradient(
-        to bottom,
-        rgba(0, 13, 24, 0.88) 0%,
-        rgba(0, 13, 24, 0.85) 45%,
-        rgba(0, 13, 24, 0.96) 100%
-      );
-    }
-    .hero__inner { padding-block: clamp(56px, 11vw, 84px); }
-    .hero__copy { max-width: 640px; }
+    .hero { flex-direction: column; min-height: 0; }
+    .hero__inner { padding-block: 104px 34px; }
+    .hero__copy { width: 100%; }
+    .hero__media { position: relative; inset: auto; width: 100%; aspect-ratio: 6 / 5; }
+    /* Keeps the menu readable where it crosses a bright sky */
+  .hero::before { content: ''; position: absolute; inset: 0 0 auto; height: 150px; background: linear-gradient(to bottom, rgba(9, 25, 48, 0.88), rgba(9, 25, 48, 0)); pointer-events: none; }
+  .hero__media::after { background: linear-gradient(to bottom, var(--navy) 0%, rgba(9, 25, 48, 0) 26%); }
   }
-
-  /* Tablet band: vw alone bottoms out here, so size it explicitly (54–64px) */
-  @media (min-width: 561px) and (max-width: 900px) {
-    .hero__h { font-size: clamp(48px, 7.1vw, 62px); }
-  }
-
   @media (max-width: 560px) {
-    .hero__h { font-size: clamp(40px, 11.5vw, 50px); }
-    .hero__eyebrow {
-      font-size: 10.5px;
-      letter-spacing: 0.15em;
-      margin-bottom: 20px;
-    }
-    .hero__sub { font-size: 16.5px; }
-    .hero__actions { gap: 10px; }
+    .hero__big { font-size: clamp(34px, 10.6vw, 48px); }
+    .hero__big--page { font-size: clamp(30px, 8.6vw, 38px); }
     .hero__actions .btn { width: 100%; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero__media img { animation: none; }
   }
 </style>

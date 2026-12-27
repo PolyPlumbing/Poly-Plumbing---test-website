@@ -20,15 +20,14 @@ export const site = {
     country: 'US',
   },
 
-  // Business location for LocalBusiness `geo`. ⚠️ APPROXIMATE for Roseville 95678 —
-  // VERIFY and replace with the EXACT pin from your Google Business Profile so the
-  // schema coordinates match GBP (right-click your pin in Google Maps → coordinates).
+  // Matches the pin on the Google Business Profile (checked 2026-12-26).
   geo: {
-    latitude: 38.7521,
-    longitude: -121.288,
+    latitude: 38.72529,
+    longitude: -121.29163,
   },
 
   hours: 'Mon–Sat 7am–7pm · Emergency service 24/7',
+  regularHours: 'Monday to Saturday, 7am to 7pm',
   openingHours: [
     { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '07:00', closes: '19:00' },
   ],

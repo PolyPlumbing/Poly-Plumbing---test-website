@@ -1,0 +1,18 @@
+---
+import { site } from '@data/site';
+---
+<div class="bar">
+  <a href={site.phoneHref}>Call now</a>
+  <a class="go" href="#estimate">Free estimate</a>
+</div>
+<style>
+  .bar { display: none; }
+  @media (max-width: 760px) {
+    .bar { position: fixed; inset: auto 0 0; z-index: 90; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--navy); border-top: 1px solid rgba(255, 255, 255, 0.16); }
+    a { display: grid; place-items: center; height: 48px; border-radius: var(--r); font-weight: 650; font-size: 16px; color: #fff; border: 1px solid rgba(255, 255, 255, 0.4); }
+    a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    a:active { transform: translateY(1px); }
+    .go { background: var(--accent); border-color: var(--accent); color: var(--navy); }
+    :global(.foot) { padding-bottom: calc(69px + env(safe-area-inset-bottom, 0px)); }
+  }
+</style>

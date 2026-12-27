@@ -1,42 +1,34 @@
 ---
-import BaseLayout from '@layouts/BaseLayout.astro';
-import Breadcrumbs from '@components/Breadcrumbs.astro';
-import CtaBand from '@components/CtaBand.astro';
-import Icon from '@components/Icon.astro';
-import { site } from '@data/site';
-import { publishedCities, cities } from '@data/cities';
+import PolyLayout from '@layouts/PolyLayout.astro';
+import PageHead from '@components/home/PageHead.astro';
+import LinkRows from '@components/home/LinkRows.astro';
+import CtaSection from '@components/home/CtaSection.astro';
+import { cities, otherAreas } from '@data/cities';
 import { graph, businessNode, breadcrumbNode } from '@lib/schema';
-
 const path = '/service-areas/';
-const crumbs = [{ name: 'Home', url: '/' }, { name: 'Service Areas', url: path }];
-const schema = graph([businessNode(), breadcrumbNode(crumbs)]);
-// Show published as links; list the full footprint as text for coverage signal.
-const upcoming = cities.filter((c) => !c.published).map((c) => c.name);
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Service areas', url: path }];
+const map = 'https://maps.google.com/maps?q=' + encodeURIComponent('Roseville, CA') + '&output=embed&z=10&hl=en';
 ---
-<BaseLayout
-  title="Plumbing Service Areas — Greater Sacramento, CA | Poly Plumbing Inc."
-  description="Poly Plumbing serves Roseville, Sacramento, Rocklin, Folsom and the wider Greater Sacramento area with licensed, 24/7 plumbing. Call (916) 849-9181."
-  path={path} schema={schema}>
-  <section class="page-hero"><div class="container">
-    <Breadcrumbs items={crumbs} />
-    <h1>Plumbing Service Areas Across the {site.metro}</h1>
-    <p class="page-hero__sub">Based in Roseville, serving homeowners throughout the Greater Sacramento region.</p>
-    <div class="page-hero__cta">
-      <a href={site.phoneHref} class="btn btn--primary"><Icon name="phone" size={16}/> Call {site.phoneDisplay}</a>
-      <a href="/contact/" class="btn btn--ghost">Get Free Estimate <Icon name="arrow" size={16}/></a>
+<PolyLayout title="Plumbing Service Areas Around Roseville, CA | Poly Plumbing" path={path}
+  description="Poly Plumbing is based in Roseville and works in Rocklin, Lincoln, Folsom, Antelope, Sacramento, Granite Bay, El Dorado Hills, Citrus Heights and Loomis."
+  schema={graph([businessNode(), breadcrumbNode(crumbs)])}>
+  <PageHead h1="Where we work" crumbs={crumbs} sub="Our office is in Roseville. We work across Placer and Sacramento counties and into El Dorado Hills." />
+  <section class="section"><div class="wrap two">
+    <div>
+      <h2 class="h2">Cities with local details</h2>
+      <p class="lede">Permits, sewer rules and typical problems change from one city to the next. Each page covers what applies there.</p>
+      <p class="also"><strong>We also serve</strong> {otherAreas.join(', ')} and nearby communities. Ask us if you’re not sure.</p>
     </div>
+    <LinkRows items={cities.map((c) => ({ name: c.name, text: c.heroSub, href: `/service-areas/${c.slug}/` }))} />
   </div></section>
-
-  <section class="section"><div class="container">
-    <p class="eyebrow">Cities we serve</p>
-    <h2 class="section-title">Find your city</h2>
-    <ul class="linklist" style="margin-top:20px">
-      {publishedCities.map((c) => <li><a href={`/service-areas/${c.slug}/`}>{c.name}, CA</a></li>)}
-    </ul>
-    {upcoming.length > 0 && (
-      <p class="lead" style="margin-top:26px">We also serve {upcoming.join(', ')} and the surrounding {site.metro}. <a href="/contact/" style="color:var(--teal);font-weight:700">Contact us</a> for service in your city.</p>
-    )}
-  </div></section>
-
-  <CtaBand />
-</BaseLayout>
+  <section class="map" aria-label="Map"><iframe src={map} title="Map of Roseville and Greater Sacramento" width="100%" height="420" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></section>
+  <CtaSection />
+</PolyLayout>
+<style>
+  .two { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .lede { margin-top: 18px; }
+  .also { margin-top: 24px; color: var(--muted); max-width: 48ch; }
+  .also strong { color: var(--ink); font-weight: 600; }
+  iframe { display: block; border: 0; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,12 +1,11 @@
 ---
-// The work Max wants most, first. New construction has no page yet, so it
-// points at /services/. Pictures are Max's choice: ask before changing them.
+// The work Max wants most, first. Pictures are Max's choice: ask before changing them.
 const tiles = [
   { name: 'Bathroom and kitchen remodels', text: 'Rough-in through finished fixtures, on your contractor’s schedule or yours.', href: '/services/remodel-plumbing/', img: '/images/work/bathroom-remodel-plumbing-sacramento.jpeg', alt: 'Finished bathroom remodel in Sacramento with a freestanding tub and tiled shower, plumbed by Poly Plumbing', pos: '50% 46%' },
   { name: 'Whole-home repiping', text: 'Old galvanized or leaking pipe replaced with new copper or PEX, permitted and inspected.', href: '/services/repiping/', img: '/images/poly-repipe-cutaway.webp', alt: 'Illustration of a finished home with copper supply lines and drains visible behind the wall and under the floor', pos: '60% 50%' },
   { name: 'Water heaters and tankless', text: 'New tanks, tankless units and conversions, including gas and venting.', href: '/services/water-heater-installation/', img: '/images/work/dual-tankless-copper-manifold.jpeg', alt: 'Two Navien tankless water heaters with copper piping installed by Poly Plumbing', pos: '50% 38%' },
-  { name: 'New construction and ADUs', text: 'Rough and finish plumbing for custom homes, additions and ADUs.', href: '/services/', img: '/images/poly-new-construction-framing.webp', alt: 'Illustration of a large custom home under construction at dusk, framing and sheathing complete', pos: '50% 50%' },
-  { name: 'Plumbing service and repairs', text: 'Leaks, valves, fixtures and everyday repairs.', href: '/services/', img: '/images/work/valve-repair-poly-tech.jpeg', alt: 'Poly Plumbing technician replacing valves in an opened wall inside a customer’s home', pos: '58% 72%' },
+  { name: 'New construction and ADUs', text: 'Rough and finish plumbing for custom homes, additions and ADUs.', href: '/services/new-construction-adu-plumbing/', img: '/images/poly-new-construction-framing.webp', alt: 'Illustration of a large custom home under construction at dusk, framing and sheathing complete', pos: '50% 50%' },
+  { name: 'Plumbing service and repairs', text: 'Leaks, valves, fixtures and everyday repairs.', href: '/services/#repairs', img: '/images/work/valve-repair-poly-tech.jpeg', alt: 'Poly Plumbing technician replacing valves in an opened wall inside a customer’s home', pos: '58% 72%' },
 ];
 ---
 <section class="section" id="services" aria-labelledby="svc-h">
@@ -28,7 +27,7 @@ const tiles = [
         </li>
       ))}
     </ul>
-    <p class="more">We also repair and replace water service lines and sewer lines. <a class="tlink" href="/services/">See all services</a></p>
+    <p class="more">We also repair and replace <a class="in" href="/services/water-line-replacement/">water service lines</a> and <a class="in" href="/services/sewer-line-repair/">sewer lines</a>. <a class="tlink" href="/services/">See all services</a></p>
   </div>
 </section>
 <style>
@@ -43,6 +42,9 @@ const tiles = [
   .tiles a:hover h3 { color: var(--accent-deep); }
   .tiles p { margin-top: 6px; color: var(--muted); font-size: 16px; line-height: 1.55; max-width: 44ch; }
   .more { margin-top: clamp(36px, 4vw, 54px); padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); }
+  .in { padding-block: 10px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .in:hover { color: var(--accent-deep); }
+  .in:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
   .more .tlink { margin-left: 8px; }
   @media (max-width: 760px) {
     .tiles li, .tiles li:nth-child(-n + 2) { grid-column: 1 / -1; }

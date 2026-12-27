@@ -1,87 +1,90 @@
 ---
-import BaseLayout from '@layouts/BaseLayout.astro';
-import Breadcrumbs from '@components/Breadcrumbs.astro';
-import CtaBand from '@components/CtaBand.astro';
+// Finished work. Captions say only what the photo or the customer confirms.
+import PolyLayout from '@layouts/PolyLayout.astro';
+import PageHead from '@components/home/PageHead.astro';
+import CtaSection from '@components/home/CtaSection.astro';
+import { customerQuotes as q } from '@data/customerQuotes';
 import { graph, businessNode, breadcrumbNode } from '@lib/schema';
-
 const path = '/projects/';
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Projects', url: path }];
-const schema = graph([businessNode(), breadcrumbNode(crumbs)]);
-
-const projects = [
-  { src: '/images/work/dual-tankless-install-folsom.jpeg', service: 'Water Heater Installation', title: 'Dual Tankless Install', loc: 'Folsom, CA' },
-  { src: '/images/work/bathroom-remodel-plumbing-sacramento.jpeg', service: 'Fixture Installation',      title: 'Bathroom Remodel',     loc: 'Sacramento, CA' },
-  { src: '/images/work/whole-home-pex-repipe-elk-grove.jpeg', service: 'PEX Repiping',              title: 'Whole Home Repipe',    loc: 'Elk Grove, CA' },
-  { src: '/images/work/new-construction-rough-in-rocklin.jpeg', service: 'Rough-In Plumbing',         title: 'New Construction',     loc: 'Rocklin, CA' },
-  { src: '/images/work/shower-valve-install-elk-grove.jpeg', service: 'Valve Installation',        title: 'Shower Valve Install', loc: 'Elk Grove, CA' },
-  { src: '/images/work/sewer-line-replacement-sacramento.jpeg', service: 'Underground Plumbing',      title: 'Sewer Line Replacement', loc: 'Sacramento, CA' },
-  { src: '/images/work/water-service-line-rancho-cordova.jpeg', service: 'Water Service',             title: 'Water Service Install', loc: 'Rancho Cordova, CA' },
+const w = '/images/work/';
+const photos = [
+  { id: 'bathroom', src: w + 'bathroom-remodel-plumbing-sacramento.jpeg', size: [750, 1000], title: 'Bathroom remodel', city: 'Sacramento', text: 'Plumbed from rough-in to finished fixtures.', alt: 'Finished bathroom with a freestanding tub, wall-mounted filler and tiled shower', href: '/services/remodel-plumbing/' },
+  { id: 'rocklin-rough-in', src: w + 'new-construction-rough-in-rocklin.jpeg', size: [750, 1000], title: 'New home rough-in', city: 'Rocklin', text: 'A complete residential rough-in through open framing.', alt: 'Drain, vent and water lines in the open framing of a new home', href: '/services/new-construction-adu-plumbing/' },
+  { id: 'folsom-tankless', src: w + 'dual-tankless-install-folsom.jpeg', size: [750, 1000], title: 'Two tankless water heaters', city: 'Folsom', text: 'Two units side by side, sharing gas and water lines.', alt: 'Two wall-mounted tankless water heaters with black iron gas piping', href: '/services/tankless-water-heaters/' },
+  { id: 'elk-grove-repipe', src: w + 'whole-home-pex-repipe-elk-grove.jpeg', size: [1000, 750], title: 'Whole-home repipe', city: 'Elk Grove', text: 'New PEX water lines run through an opened wall.', alt: 'Blue PEX water lines and drain piping in an opened wall', href: '/services/repiping/' },
+  { id: 'sacramento-underground', src: w + 'sewer-line-replacement-sacramento.jpeg', size: [750, 1000], title: 'Underground sewer and drain lines', city: 'Sacramento', text: 'New pipe laid and sloped before the trenches are filled.', alt: 'New drain and sewer piping laid in open trenches', href: '/services/sewer-line-repair/' },
+  { id: 'rancho-cordova-water', src: w + 'water-service-line-rancho-cordova.jpeg', size: [750, 1000], title: 'Water service installation', city: 'Rancho Cordova', text: 'New service piping with shutoff valves.', alt: 'Copper water service piping and valves against an exterior wall', href: '/services/water-line-replacement/' },
+  { id: 'elk-grove-shower', src: w + 'shower-valve-install-elk-grove.jpeg', size: [750, 1000], title: 'Shower valve installation', city: 'Elk Grove', text: 'Valve and riser set in the framing, ready for tile.', alt: 'Shower valve and copper riser mounted in wall framing', href: '/services/remodel-plumbing/' },
+  { id: 'shower-rough-in', src: w + 'shower-pan-rough-in-bathroom-remodel.jpeg', size: [750, 1000], title: 'Shower rough-in', city: '', text: 'New drain, supply lines and valve during a bathroom remodel.', alt: 'Shower rough-in with supply lines, mixing valve and drain in an open wall', href: '/services/remodel-plumbing/' },
 ];
 ---
-<BaseLayout
-  title="Recent Plumbing Projects | Poly Plumbing — Sacramento & Roseville"
-  description="Browse recent plumbing projects across the Greater Sacramento area — water heater installations, repiping, sewer repairs, remodels, and new construction by Poly Plumbing."
-  path={path} schema={schema}>
+<PolyLayout title="Plumbing Projects in Roseville & Sacramento | Poly Plumbing" path={path} shareImage={photos[0].src}
+  description="Real Poly Plumbing jobs: a tankless relocation in Lincoln, a galvanized-to-PEX repipe in Antelope, a Rocklin new-home rough-in, remodels and underground lines."
+  schema={graph([businessNode(), breadcrumbNode(crumbs)])}>
+  <PageHead h1="Recent projects" crumbs={crumbs} sub="Jobs we have done around Greater Sacramento, from the pipe nobody sees to the finished room." />
 
-  <section class="page-hero"><div class="container">
-    <Breadcrumbs items={crumbs} />
-    <h1>Recent Plumbing Projects</h1>
-    <p class="page-hero__sub">A look at water heater installations, repiping, sewer repairs, and new construction completed across the Greater Sacramento area.</p>
-  </div></section>
-
-  <section class="section"><div class="container">
-    <div class="proj-grid">
-      {projects.map((p) => (
-        <article class="proj-card">
-          <img src={p.src} alt={`${p.title} — ${p.service}, ${p.loc}`} loading="lazy" />
-          <div class="proj-info">
-            <p class="proj-svc">{p.service}</p>
-            <h2 class="proj-title">{p.title}</h2>
-            <p class="proj-loc">{p.loc}</p>
-          </div>
-        </article>
-      ))}
+  <section class="section" aria-labelledby="lincoln-h" id="lincoln-tankless"><div class="wrap case">
+    <div class="media"><img src={w + 'lincoln-tankless-installed.jpeg'} alt="Navien tankless water heater installed in a Lincoln home with copper water lines and a yellow gas line" width="1125" height="1500" decoding="async" /></div>
+    <div>
+      <h2 class="h2" id="lincoln-h">Tankless water heater, replaced and moved</h2>
+      <p class="where">Lincoln</p>
+      <dl>
+        <div><dt>The problem</dt><dd>David’s old tankless unit had failed, and it needed to move to a better spot.</dd></div>
+        <div><dt>What we did</dt><dd>Installed a new Navien tankless water heater and rerouted the water and gas lines to reach it.</dd></div>
+      </dl>
+      <blockquote>“They installed a new Navien tankless water heater, rerouted the water and gas lines, and left everything looking clean and professional.”</blockquote>
+      <a class="tlink" href="/services/tankless-water-heater-installation-lincoln/">See the full job</a>
     </div>
   </div></section>
 
-  <CtaBand />
-</BaseLayout>
+  <section class="section section--paper2" aria-labelledby="ant-h" id="antelope-repipe"><div class="wrap pair">
+    <div>
+      <h2 class="h2" id="ant-h">Galvanized to PEX, with two tankless units</h2>
+      <p class="where">Antelope</p>
+      <p class="t">We repiped Vadim’s home from galvanized pipe to new PEX and installed two tankless water heaters with a recirculation system.</p>
+      <a class="tlink" href="/services/repiping/">About repiping</a>
+    </div>
+    <blockquote class="big">{q.vadim.text}<footer>{q.vadim.author}</footer></blockquote>
+  </div></section>
 
+  <section class="section" aria-labelledby="more-h"><div class="wrap">
+    <h2 class="h2" id="more-h">More of our work</h2>
+    <ul class="grid" role="list">
+      {photos.map((p) => (
+        <li id={p.id}><a href={p.href}>
+          <span class="media"><img src={p.src} alt={p.alt} width={p.size[0]} height={p.size[1]} loading="lazy" decoding="async" /></span>
+          <h3 class="h3">{p.title}</h3>{p.city && <span class="city">{p.city}</span>}<span class="t">{p.text}</span>
+        </a></li>
+      ))}
+    </ul>
+  </div></section>
+  <CtaSection heading="Planning a job like these?" />
+</PolyLayout>
 <style>
-  /* Staggered masonry — varied aspect ratios create portfolio rhythm */
-  .proj-grid { columns: 3; column-gap: 20px; }
-  .proj-card {
-    display: block;
-    width: 100%;
-    margin: 0 0 20px;
-    break-inside: avoid;
-    position: relative;
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    box-shadow: 0 2px 8px rgba(0,28,71,.06), 0 16px 34px -18px rgba(0,28,71,.18);
-    transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s ease;
-  }
-  .proj-card:nth-child(3n+1) { aspect-ratio: 4 / 3; }
-  .proj-card:nth-child(3n+2) { aspect-ratio: 3 / 4; }
-  .proj-card:nth-child(3n)   { aspect-ratio: 1 / 1; }
-  .proj-card:hover { transform: translateY(-5px); box-shadow: 0 28px 56px -20px rgba(0,28,71,.28); }
-  .proj-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .55s cubic-bezier(.22,1,.36,1); }
-  .proj-card:hover img { transform: scale(1.05); }
-  .proj-card::after {
-    content: '';
-    position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(0,28,71,.72) 0%, rgba(0,28,71,.06) 56%, transparent 76%);
-    pointer-events: none;
-  }
-  .proj-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 20px 20px; z-index: 1; }
-  .proj-svc { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); margin: 0 0 4px; }
-  .proj-title { font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 800; color: #fff; letter-spacing: -.01em; line-height: 1.2; margin: 0; }
-  .proj-loc { font-family: 'Inter', sans-serif; font-size: 12.5px; color: rgba(255,255,255,.72); margin: 3px 0 0; }
-  @media (max-width: 900px) { .proj-grid { columns: 2; } }
-  @media (max-width: 560px) {
-    .proj-grid { columns: 1; column-gap: 0; }
-    .proj-card { margin-bottom: 16px; }
-    .proj-card:nth-child(n) { aspect-ratio: 4 / 3; }
-  }
+  [id] { scroll-margin-top: 80px; }
+  .case { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .case .media { aspect-ratio: 4 / 4.8; }
+  .where { margin-top: 12px; font-weight: 600; color: var(--accent-deep); }
+  dl { margin-top: 28px; border-top: 2px solid var(--ink); }
+  dl div { padding: 16px 0; border-bottom: 1px solid var(--line-strong); }
+  dt { font-weight: 700; }
+  dd { margin: 4px 0 0; color: var(--muted); }
+  blockquote { margin: 26px 0 22px; font-size: 18px; line-height: 1.6; }
+  .pair { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .t { display: block; margin-top: 6px; color: var(--muted); font-size: 16.5px; }
+  .pair .t { margin: 18px 0 22px; }
+  .big { margin: 0; font-size: clamp(19px, 1.7vw, 23px); }
+  footer { margin-top: 16px; font-size: 16px; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(32px, 3.6vw, 52px) clamp(14px, 1.8vw, 26px); margin-top: clamp(32px, 4vw, 54px); }
+  .grid a { display: block; border-radius: var(--r-lg); }
+  .grid a:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 5px; }
+  .grid a:active { transform: translateY(1px); }
+  .grid .media { display: block; aspect-ratio: 3 / 4; margin-bottom: 14px; }
+  .grid h3 { transition: color 0.2s var(--ease); }
+  .grid a:hover h3 { color: var(--accent-deep); }
+  .city { display: block; margin-top: 2px; font-weight: 600; font-size: 16px; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 800px) { .case, .pair { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 460px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 </style>

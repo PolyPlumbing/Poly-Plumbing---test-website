@@ -1,102 +1,85 @@
 ---
-import BaseLayout from '@layouts/BaseLayout.astro';
-import Breadcrumbs from '@components/Breadcrumbs.astro';
-import TrustStrip from '@components/TrustStrip.astro';
-import CtaBand from '@components/CtaBand.astro';
-import Faq from '@components/Faq.astro';
-import FastFacts from '@components/FastFacts.astro';
-import Icon from '@components/Icon.astro';
-import GoogleRating from '@components/GoogleRating.astro';
+// City page. All words come from data/cities.ts.
+import PolyLayout from '@layouts/PolyLayout.astro';
+import Hero from '@components/home/Hero.astro';
+import PageHead from '@components/home/PageHead.astro';
+import Crumbs from '@components/home/Crumbs.astro';
+import LinkRows from '@components/home/LinkRows.astro';
+import QuoteList from '@components/home/QuoteList.astro';
+import FaqSection from '@components/home/FaqSection.astro';
+import CtaSection from '@components/home/CtaSection.astro';
+import { cities, getCity } from '@data/cities';
+import { getService } from '@data/services';
+import { quote } from '@data/customerQuotes';
 import { site } from '@data/site';
-import { publishedServices } from '@data/services';
-import { publishedCities, getCity } from '@data/cities';
-import { graph, businessNode, breadcrumbNode, faqNode } from '@lib/schema';
+import { graph, businessNode, cityServiceNode, breadcrumbNode, faqNode } from '@lib/schema';
 
 export function getStaticPaths() {
-  return publishedCities.map((c) => ({ params: { city: c.slug }, props: { city: c } }));
+  return cities.map((c) => ({ params: { city: c.slug }, props: { c } }));
 }
-
-const { city } = Astro.props;
-const path = `/service-areas/${city.slug}/`;
-const crumbs = [
-  { name: 'Home', url: '/' },
-  { name: 'Service Areas', url: '/service-areas/' },
-  { name: `${city.name}, CA`, url: path },
-];
-const nearby = city.nearby
-  .map((slug) => getCity(slug))
-  .filter((c): c is NonNullable<typeof c> => Boolean(c) && c!.published);
-
-const mapQuery = city.isHQ
-  ? '1100 Melody Lane Suite 1030 Roseville CA 95678'
-  : `${city.name}, CA`;
-const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed&z=12&hl=en`;
-
-const schema = graph([
-  businessNode(),
-  breadcrumbNode(crumbs),
-  faqNode(city.faqs),
-]);
+const { c } = Astro.props;
+const path = `/service-areas/${c.slug}/`;
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Service areas', url: '/service-areas/' }, { name: c.name, url: path }];
+const jobs = c.jobs.map((j) => ({ name: getService(j.slug).name, text: j.text, href: `/services/${j.slug}/` }));
+const h = c.hero;
 ---
-<BaseLayout title={city.metaTitle} description={city.metaDescription} path={path} schema={schema}>
-  <section class="page-hero">
-    <div class="container">
-      <Breadcrumbs items={crumbs} />
-      <h1>Plumber in {city.name}, CA</h1>
-      <p class="page-hero__sub">Licensed, insured plumbing in {city.name} — same-day appointments and 24/7 emergency service across the {site.metro}.</p>
-      <div class="page-hero__cta">
-        <a href={site.phoneHref} class="btn btn--primary"><Icon name="phone" size={16} /> Call {site.phoneDisplay}</a>
-        <a href="/contact/" class="btn btn--ghost">Get Free Estimate <Icon name="arrow" size={16} /></a>
+<PolyLayout title={c.metaTitle} description={c.metaDescription} path={path} heroImage={h && { desktop: h.src, mobile: h.src }} shareImage={h?.src}
+  schema={graph([businessNode(), cityServiceNode(c), breadcrumbNode(crumbs), faqNode(c.faqs)])}>
+  {h ? <Hero h1={c.h1} sub={c.heroSub} image={{ desktop: h.src, mobile: h.src, ...h }} />
+     : <PageHead h1={c.h1} sub={c.heroSub} crumbs={crumbs}><div class="acts"><a class="btn btn--primary" href="#estimate">Get a free estimate</a><a class="btn btn--ghost" href={site.phoneHref}>Call {site.phoneDisplay}</a></div></PageHead>}
+
+  <section class="section" aria-labelledby="work-h"><div class="wrap">
+    {h && <Crumbs items={crumbs} />}
+    <div class="two">
+      <div class="intro">
+        <h2 class="h2" id="work-h">What we do in {c.name}</h2>
+        {c.intro.map((p) => <p>{p}</p>)}
+        {c.neighborhoods.length > 0 && <p class="hoods"><strong>Neighborhoods include</strong> {c.neighborhoods.join(', ')}.</p>}
       </div>
-      <GoogleRating />
-    </div>
-  </section>
-
-  <section class="section"><div class="container"><p class="lead" style="max-width:780px">{city.intro}</p></div></section>
-
-  <section class="section section--alt"><div class="container">
-    <p class="eyebrow">What we do in {city.name}</p>
-    <h2 class="section-title">Plumbing services in {city.name}</h2>
-    <ul class="linklist" style="margin-top:20px">
-      {publishedServices.map((s) => <li><a href={`/services/${s.slug}/`}>{s.navLabel}</a></li>)}
-    </ul>
-  </div></section>
-
-  {city.neighborhoods.length > 0 && (
-    <section class="section"><div class="container">
-      <p class="eyebrow">Local coverage</p>
-      <h2 class="section-title">Neighborhoods we serve in {city.name}</h2>
-      <div class="chips" style="margin-top:20px">{city.neighborhoods.map((n) => <span class="chip">{n}</span>)}</div>
-      {city.zips.length > 0 && <p class="lead" style="margin-top:18px">ZIP codes served: {city.zips.join(' · ')}</p>}
-    </div></section>
-  )}
-
-  <section class="section section--alt"><div class="container" style="text-align:center">
-    <p class="eyebrow">Why {city.name} chooses Poly</p>
-    <h2 class="section-title">Licensed, insured &amp; nearby</h2>
-    <p class="lead" style="margin:0 auto 28px">CSLB Lic. #{site.cslb} · upfront pricing · satisfaction guaranteed.</p>
-    <TrustStrip />
-  </div></section>
-
-  <section class="section"><div class="container">
-    <p class="eyebrow">Find us</p>
-    <h2 class="section-title">Serving {city.name}{city.isHQ ? ' from our local office' : ' from nearby Roseville'}</h2>
-    <div style="margin-top:20px;border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 8px 40px rgba(0,28,71,.12)">
-      <iframe src={mapSrc} title={`Map — plumber serving ${city.name}, CA`} width="100%" height="360" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <LinkRows items={jobs} />
     </div>
   </div></section>
 
-  {nearby.length > 0 && (
-    <section class="section section--alt"><div class="container">
-      <p class="eyebrow">Nearby areas</p>
-      <h2 class="section-title">We also serve</h2>
-      <ul class="linklist" style="margin-top:20px">
-        {nearby.map((n) => <li><a href={`/service-areas/${n.slug}/`}>{n.name}, CA</a></li>)}
-      </ul>
+  {c.project && (
+    <section class="section section--paper2" aria-labelledby="proj-h"><div class:list={['wrap', { two: !!c.project.photo }, 'proj']}>
+      <div>
+        <h2 class="h2" id="proj-h">{c.project.heading}</h2>
+        <p class="lede">{c.project.text}</p>
+        {c.project.link && <a class="tlink" href={c.project.link.href}>{c.project.link.label}</a>}
+      </div>
+      {c.project.photo && <div class="media"><img src={c.project.photo.src} alt={c.project.photo.alt} width={c.project.photo.width} height={c.project.photo.height} loading="lazy" decoding="async" /></div>}
     </div></section>
   )}
 
-  <Faq faqs={city.faqs} heading={`Plumbing in ${city.name} — FAQ`} />
-  <FastFacts />
-  <CtaBand heading={`Need a plumber in ${city.name}?`} />
-</BaseLayout>
+  <section class:list={['section', { 'section--paper2': !c.project }]} aria-labelledby="local-h"><div class="wrap">
+    <h2 class="h2" id="local-h">Worth knowing in {c.name}</h2>
+    <div class:list={['local', { pair: c.local.length === 2 }]}>
+      {c.local.map((l) => <div><h3 class="h3">{l.t}</h3><p>{l.d}</p>{l.link && <a class="tlink" href={l.link.href}>{l.link.label}</a>}</div>)}
+    </div>
+  </div></section>
+
+  <QuoteList heading={c.quotes.some((k) => quote(k).city === c.name) ? `From a customer in ${c.name}` : 'What customers say'} quotes={c.quotes.map(quote)} />
+  <FaqSection heading={`Plumbing questions in ${c.name}`} faqs={c.faqs} />
+  <section class="near"><div class="wrap"><p>We also work nearby in {c.nearby.map((n, i) => <>{i > 0 && (i === c.nearby.length - 1 ? ' and ' : ', ')}<a href={`/service-areas/${n}/`}>{getCity(n).name}</a></>)}. <a href="/service-areas/">All service areas</a></p></div></section>
+  <CtaSection heading={`Need a plumber in ${c.name}?`} />
+</PolyLayout>
+<style>
+  .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .two { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .intro p { margin-top: 20px; color: var(--muted); max-width: 58ch; }
+  .hoods strong { color: var(--ink); font-weight: 600; }
+  .proj { align-items: center; }
+  .proj .h2 { max-width: 18ch; }
+  .proj .lede { margin: 20px 0 24px; max-width: 60ch; }
+  .proj .media { aspect-ratio: 4 / 3; }
+  .local { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); margin-top: clamp(32px, 4vw, 52px); }
+  .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .local div { padding-top: 18px; border-top: 2px solid var(--ink); }
+  .local p { margin: 8px 0 14px; color: var(--muted); }
+  .near { padding-bottom: clamp(48px, 6vw, 80px); color: var(--muted); }
+  .near a { padding-block: 10px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .near a:hover { color: var(--accent-deep); }
+  .near a:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+  @media (max-width: 900px) { .two, .local { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) { .acts .btn { width: 100%; } }
+</style>

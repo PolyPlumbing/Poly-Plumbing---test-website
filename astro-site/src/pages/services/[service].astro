@@ -1,122 +1,125 @@
 ---
-import BaseLayout from '@layouts/BaseLayout.astro';
-import Breadcrumbs from '@components/Breadcrumbs.astro';
-import TrustStrip from '@components/TrustStrip.astro';
-import CtaBand from '@components/CtaBand.astro';
-import Faq from '@components/Faq.astro';
-import FastFacts from '@components/FastFacts.astro';
-import Icon from '@components/Icon.astro';
-import GoogleRating from '@components/GoogleRating.astro';
-import { site } from '@data/site';
-import { publishedServices, getService } from '@data/services';
-import { publishedCities } from '@data/cities';
-import { serviceComboPages } from '@data/localLinks';
-import { graph, serviceNode, businessNode, breadcrumbNode, faqNode } from '@lib/schema';
+// Service page. All words and pictures come from data/services.ts.
+import PolyLayout from '@layouts/PolyLayout.astro';
+import Hero from '@components/home/Hero.astro';
+import Crumbs from '@components/home/Crumbs.astro';
+import DataTable from '@components/home/DataTable.astro';
+import LinkRows from '@components/home/LinkRows.astro';
+import QuoteList from '@components/home/QuoteList.astro';
+import FaqSection from '@components/home/FaqSection.astro';
+import CtaSection from '@components/home/CtaSection.astro';
+import { services, getService } from '@data/services';
+import { cities } from '@data/cities';
+import { getArticle } from '@data/blog';
+import { quote } from '@data/customerQuotes';
+import { graph, businessNode, serviceNode, breadcrumbNode, faqNode } from '@lib/schema';
 
 export function getStaticPaths() {
-  return publishedServices.filter((s) => !s.ownPage).map((s) => ({ params: { service: s.slug }, props: { service: s } }));
+  return services.map((s) => ({ params: { service: s.slug }, props: { s } }));
 }
-
-const { service } = Astro.props;
-const path = `/services/${service.slug}/`;
-const crumbs = [
-  { name: 'Home', url: '/' },
-  { name: 'Services', url: '/services/' },
-  { name: service.name, url: path },
+const { s } = Astro.props;
+const path = `/services/${s.slug}/`;
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Services', url: '/services/' }, { name: s.name, url: path }];
+const local = cities.filter((c) => c.jobs.some((j) => j.slug === s.slug));
+const more = [
+  ...(s.slug === 'tankless-water-heaters' ? [{ name: 'Tankless installation in Lincoln', text: 'A finished job, start to end.', href: '/services/tankless-water-heater-installation-lincoln/' }] : []),
+  ...s.guides.map((g) => getArticle(g)).map((a) => ({ name: a.title, text: a.excerpt, href: `/blog/${a.slug}/` })),
+  ...s.related.map((r) => getService(r)).map((r) => ({ name: r.name, text: r.short, href: `/services/${r.slug}/` })),
 ];
-const related = service.related
-  .map((slug) => getService(slug))
-  .filter((s): s is NonNullable<typeof s> => Boolean(s) && s!.published);
-
-// City-specific landing pages for this service (e.g. tankless → Lincoln)
-const localPages = serviceComboPages.filter((p) => p.serviceSlug === service.slug);
-
-const schema = graph([
-  businessNode(),
-  serviceNode(service),
-  breadcrumbNode(crumbs),
-  faqNode(service.faqs),
-]);
 ---
-<BaseLayout title={service.metaTitle} description={service.metaDescription} path={path} schema={schema}>
-  <section class="page-hero">
-    <div class="container">
-      <Breadcrumbs items={crumbs} />
-      <h1>{service.name} in the {site.metro}</h1>
-      <p class="page-hero__sub">{service.heroSub}</p>
-      <div class="page-hero__cta">
-        <a href={site.phoneHref} class="btn btn--primary"><Icon name="phone" size={16} /> Call {site.phoneDisplay}</a>
-        <a href="/contact/" class="btn btn--ghost">Get Free Estimate <Icon name="arrow" size={16} /></a>
-      </div>
-      <GoogleRating />
+<PolyLayout title={s.metaTitle} description={s.metaDescription} path={path} heroImage={{ desktop: s.hero.src, mobile: s.hero.src }} shareImage={s.hero.src}
+  schema={graph([businessNode(), serviceNode(s), breadcrumbNode(crumbs), faqNode(s.faqs)])}>
+  <Hero h1={s.h1} sub={s.heroSub} image={{ desktop: s.hero.src, mobile: s.hero.src, ...s.hero }} />
+
+  <section class="section" aria-labelledby="scope-h"><div class="wrap">
+    <Crumbs items={crumbs} />
+    <div class="sec-head sec-head--split">
+      <h2 class="h2" id="scope-h">{s.scopeHeading}</h2>
+      <p class="lede">{s.intro}</p>
     </div>
-  </section>
-
-  <section class="section"><div class="container"><p class="lead" style="max-width:760px">{service.intro}</p></div></section>
-
-  {service.included.length > 0 && (
-    <section class="section section--alt"><div class="container">
-      <p class="eyebrow">What's included</p>
-      <h2 class="section-title">Our {service.name.toLowerCase()} services</h2>
-      <div class="grid grid--2" style="margin-top:28px">
-        {service.included.map((f) => (
-          <div class="feature"><span class="feature__check">✓</span><div><h3>{f.title}</h3><p>{f.text}</p></div></div>
-        ))}
-      </div>
-    </div></section>
-  )}
-
-  {service.signs && service.signs.length > 0 && (
-    <section class="section"><div class="container">
-      <p class="eyebrow">When to call</p>
-      <h2 class="section-title">Signs you need {service.name.toLowerCase()}</h2>
-      <div class="chips" style="margin-top:22px">{service.signs.map((s) => <span class="chip">{s}</span>)}</div>
-    </div></section>
-  )}
-
-  <section class="section section--alt"><div class="container" style="text-align:center">
-    <p class="eyebrow">Why Poly Plumbing</p>
-    <h2 class="section-title">Licensed, insured &amp; local</h2>
-    <p class="lead" style="margin:0 auto 28px">CSLB Lic. #{site.cslb} · serving the {site.metro} with upfront pricing and a satisfaction guarantee.</p>
-    <TrustStrip />
+    <div class="scope">
+      {s.scope.map((g) => <div><h3 class="h3">{g.h}</h3><ul>{g.items.map((i) => <li>{i}</li>)}</ul></div>)}
+    </div>
   </div></section>
 
-  <section class="section"><div class="container">
-    <p class="eyebrow">Service area</p>
-    <h2 class="section-title">{service.name} across the Sacramento area</h2>
-    <ul class="linklist" style="margin-top:20px">
-      {publishedCities.map((c) => <li><a href={`/service-areas/${c.slug}/`}>{c.name}, CA</a></li>)}
-    </ul>
-  </div></section>
-
-  {localPages.length > 0 && (
-    <section class="section section--alt"><div class="container">
-      <p class="eyebrow">Areas we serve</p>
-      <h2 class="section-title">{service.navLabel} by city</h2>
-      <ul class="linklist" style="margin-top:20px">
-        {localPages.map((p) => <li><a href={p.href}>{p.title}</a></li>)}
-      </ul>
-    </div></section>
-  )}
-
-  {related.length > 0 && (
-    <section class="section section--alt"><div class="container">
-      <p class="eyebrow">Related services</p>
-      <h2 class="section-title">You may also need</h2>
-      <div class="grid grid--3" style="margin-top:24px">
-        {related.map((r) => (
-          <a class="card" href={`/services/${r.slug}/`}>
-            <span class="card__icon"><Icon name={r.icon} /></span>
-            <h3>{r.navLabel}</h3>
-            <p>{r.heroSub || r.metaDescription}</p>
-            <span class="card__link">Learn more <Icon name="arrow" size={14} /></span>
-          </a>
+  <section class="section section--paper2" aria-labelledby="steps-h"><div class:list={['wrap', 'how', { solo: !s.photos.length }]}>
+    <div>
+      <h2 class="h2" id="steps-h">{s.stepsHeading}</h2>
+      <ol>{s.steps.map((x) => <li><h3>{x.t}</h3><p>{x.d}</p></li>)}</ol>
+    </div>
+    {s.photos.length > 0 && (
+      <div class:list={['pics', { one: s.photos.length === 1 || s.photos.some((p) => p.width > p.height) }]}>
+        {s.photos.map((p) => (
+          <figure>
+            <div class="media" style={p.width > p.height ? 'aspect-ratio:3/2' : undefined}><img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" style={p.position && `object-position:${p.position}`} /></div>
+            <figcaption>{p.caption}</figcaption>
+          </figure>
         ))}
       </div>
+    )}
+  </div></section>
+
+  {s.table && (
+    <section class="section" aria-labelledby="table-h"><div class="wrap">
+      <div class="sec-head sec-head--split"><h2 class="h2" id="table-h">{s.table.heading}</h2><p class="lede">{s.table.lede}</p></div>
+      <DataTable columns={s.table.columns} rows={s.table.rows} label={s.table.heading} />
     </div></section>
   )}
 
-  <Faq faqs={service.faqs} heading={`${service.name} — FAQ`} />
-  <FastFacts />
-  <CtaBand />
-</BaseLayout>
+  <section class:list={['section', { after: !!s.table }]} aria-labelledby="cost-h"><div class="wrap">
+    <div class="sec-head sec-head--split"><h2 class="h2" id="cost-h">{s.factorsHeading}</h2><p class="lede">{s.factorsLede}</p></div>
+    <dl class="cost">{s.factors.map((f) => <div><dt>{f.t}</dt><dd>{f.d}</dd></div>)}</dl>
+  </div></section>
+
+  <QuoteList heading={s.quotesHeading} quotes={s.quotes.map(quote)} />
+  <FaqSection heading={`${s.faqs.length > 4 ? 'Common questions' : 'Questions'}`} faqs={s.faqs} />
+
+  <section class="section section--paper2" aria-labelledby="more-h"><div class="wrap more">
+    <div>
+      <h2 class="h2" id="more-h">Good to know next</h2>
+      {local.length > 0 && <p class="lede">See how this work looks in {local.map((c, i) => <>{i > 0 && (i === local.length - 1 ? ' and ' : ', ')}<a href={`/service-areas/${c.slug}/`}>{c.name}</a></>)}.</p>}
+    </div>
+    <LinkRows items={more} />
+  </div></section>
+
+  <CtaSection heading={s.ctaHeading} service={s.formService} />
+</PolyLayout>
+
+<style>
+  .scope { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 60px); }
+  .scope ul { margin-top: 14px; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+  .scope li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 16.5px; line-height: 1.45; }
+  .how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 90px); }
+  .solo { grid-template-columns: 1fr; }
+  ol { margin-top: 36px; padding: 0; list-style: none; counter-reset: s; }
+  ol li { position: relative; padding: 0 0 28px 54px; counter-increment: s; }
+  /* The steps are joined like fittings on one run of pipe */
+  ol li::before { content: counter(s); position: absolute; left: 0; top: -2px; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; font-size: 15px; }
+  ol li:not(:last-child)::after { content: ''; position: absolute; left: 13px; top: 0; bottom: 0; width: 6px; background: var(--accent); }
+  ol h3 { font-family: var(--font-body); font-stretch: 100%; font-size: 18px; letter-spacing: -0.01em; line-height: 1.5; }
+  ol p { color: var(--muted); font-size: 16.5px; max-width: 50ch; }
+  /* No photos: the same run of pipe, laid sideways */
+  @media (min-width: 1001px) {
+    .solo ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 48px; }
+    .solo ol li { padding: 54px 26px 0 0; }
+    .solo ol li:not(:last-child)::after { left: 0; right: 0; top: 11px; bottom: auto; width: auto; height: 6px; }
+  }
+  .pics { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: start; }
+  .pics figure:last-child { margin-top: clamp(40px, 9vw, 130px); }
+  .pics .media { aspect-ratio: 3 / 4.6; }
+  .pics.one { grid-template-columns: 1fr; gap: 28px; align-content: start; }
+  .pics.one figure:last-child { margin-top: 0; }
+  .pics.one .media { aspect-ratio: 4 / 3.4; }
+  figcaption { margin-top: 10px; font-size: 15px; line-height: 1.45; color: var(--muted); }
+  .after { padding-top: 0; }
+  .cost { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px clamp(20px, 2.6vw, 40px); }
+  .cost dt { font-weight: 700; font-size: 18px; padding-top: 16px; border-top: 2px solid var(--ink); }
+  .cost dd { margin: 6px 0 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
+  .more { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 100px); align-items: start; }
+  .more .lede { margin-top: 18px; }
+  .more .lede a { padding-block: 10px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .more .lede a:hover { color: var(--accent-deep); }
+  .more .lede a:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+  @media (max-width: 900px) { .scope, .how, .more { grid-template-columns: minmax(0, 1fr); } .cost { grid-template-columns: 1fr 1fr; } .pics figure:last-child { margin-top: 0; } .pics .media { aspect-ratio: 3 / 4; } }
+  @media (max-width: 520px) { .cost { grid-template-columns: 1fr; } }
+</style>

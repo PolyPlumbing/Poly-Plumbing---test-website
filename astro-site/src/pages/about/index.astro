@@ -1,24 +1,70 @@
 ---
-import BaseLayout from '@layouts/BaseLayout.astro';
-import Breadcrumbs from '@components/Breadcrumbs.astro';
-import CtaBand from '@components/CtaBand.astro';
+// About. Facts only. TODO for Max: your own story, how long you have been in the trade, who is on the team.
+import PolyLayout from '@layouts/PolyLayout.astro';
+import Hero from '@components/home/Hero.astro';
+import Crumbs from '@components/home/Crumbs.astro';
+import QuoteList from '@components/home/QuoteList.astro';
+import CtaSection from '@components/home/CtaSection.astro';
+import { customerQuotes as q } from '@data/customerQuotes';
 import { site } from '@data/site';
 import { graph, businessNode, breadcrumbNode } from '@lib/schema';
 const path = '/about/';
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'About', url: path }];
-const schema = graph([businessNode(), breadcrumbNode(crumbs)]);
+const img = '/images/owner-truck.jpeg';
+const how = [
+  { t: 'You know the price first', d: 'Estimates are free and in writing. We start after you approve the price.' },
+  { t: 'We tell you when a repair is enough', d: 'A new system isn’t always the answer. If a smaller fix makes sense, we say so.' },
+  { t: 'Permits and inspections are part of the job', d: 'Where the work needs a permit, we arrange it and have the work ready for the inspector.' },
+  { t: 'We stand behind it for a year', d: 'If something we installed or repaired fails within a year because of our work, we come back and make it right at no cost to you.' },
+];
+const facts = [
+  ['Company', site.name],
+  ['License', `California C-36 plumbing contractor, CSLB #${site.cslb}`],
+  ['Insurance', 'Insured for residential and commercial work'],
+  ['Office', `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`],
+  ['Hours', site.regularHours],
+  ['Payment', 'Cards, checks, cash and Zelle. Financing is available on larger projects.'],
+];
 ---
-<BaseLayout
-  title="About Poly Plumbing Inc. | Licensed Sacramento Plumber"
-  description="Poly Plumbing is a licensed, insured plumbing company based in Roseville, serving the Greater Sacramento area. CSLB Lic. #1145700."
-  path={path} schema={schema}>
-  <section class="page-hero"><div class="container">
-    <Breadcrumbs items={crumbs} />
-    <h1>About Poly Plumbing</h1>
-    <p class="page-hero__sub">Licensed, insured, and local to the {site.metro}.</p>
+<PolyLayout title="About Poly Plumbing | Licensed Roseville Plumber" path={path} heroImage={{ desktop: img, mobile: img }} shareImage={img}
+  description="Poly Plumbing Inc. is a licensed C-36 plumbing contractor in Roseville, CA, CSLB #1145700. How we price, permit and stand behind our work."
+  schema={graph([businessNode(), breadcrumbNode(crumbs)])}>
+  <Hero h1="A Roseville plumbing company with one standard" sub="The pipe behind the wall should be as neat as the faucet in front of it. That is how we work on every home."
+    image={{ desktop: img, mobile: img, width: 1100, height: 1091, position: '70% 50%', alt: 'The owner of Poly Plumbing standing beside the company truck' }} />
+  <section class="section"><div class="wrap">
+    <Crumbs items={crumbs} />
+    <div class="two">
+      <div>
+        <h2 class="h2">What we do, and what we don’t</h2>
+        <p class="lede">Poly Plumbing is owned by Max and based in Roseville. We focus on jobs that need planning: bathroom and kitchen remodels, whole-home repipes, water heaters, sewer and water lines, and new homes.</p>
+        <p class="lede">We don’t clear or snake drains. We would rather send you to someone set up for that than do it halfway.</p>
+        <a class="tlink" href="/services/">See our services</a>
+      </div>
+      <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </div>
+    <p class="check">You can check any California contractor’s license on the <a href="https://www.cslb.ca.gov/" rel="noopener">Contractors State License Board website</a>. Search for number {site.cslb}.</p>
   </div></section>
-  <section class="section"><div class="container">
-    <p class="lead">Poly Plumbing Inc. is a licensed California plumbing contractor (CSLB Lic. #{site.cslb}) based in Roseville, serving homeowners across the {site.metro} with honest, upfront pricing and clean workmanship.</p>
+  <section class="section section--paper2" aria-labelledby="how-h"><div class="wrap">
+    <h2 class="h2" id="how-h">How we work</h2>
+    <dl class="how">{how.map((h) => <div><dt>{h.t}</dt><dd>{h.d}</dd></div>)}</dl>
   </div></section>
-  <CtaBand />
-</BaseLayout>
+  <QuoteList heading="What it’s like to work with us" quotes={[q.john, q.andrey]} />
+  <CtaSection />
+</PolyLayout>
+<style>
+  .two { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .two .lede { margin-top: 20px; }
+  .two .tlink { margin-top: 26px; }
+  .facts { border-top: 2px solid var(--ink); }
+  .facts div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line-strong); }
+  dt { font-weight: 700; }
+  dd { margin: 0; color: var(--muted); }
+  .check { margin-top: 44px; color: var(--muted); }
+  .check a { padding-block: 10px; color: var(--accent-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .check a:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+  .how { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 52px) clamp(28px, 6vw, 96px); margin-top: clamp(32px, 4vw, 52px); }
+  .how div { padding-top: 18px; border-top: 2px solid var(--ink); }
+  .how dt { font-size: 19px; }
+  .how dd { margin-top: 6px; max-width: 52ch; }
+  @media (max-width: 860px) { .two, .how { grid-template-columns: minmax(0, 1fr); } }
+</style>

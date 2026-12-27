@@ -1,0 +1,12 @@
+---
+import PolyLayout from '@layouts/PolyLayout.astro';
+import PageHead from '@components/home/PageHead.astro';
+import LinkRows from '@components/home/LinkRows.astro';
+---
+<PolyLayout title="Page not found | Poly Plumbing" path="/404/" noindex hasForm={false} description="This page doesn’t exist. Find our services, projects and contact details here.">
+  <PageHead h1="We can’t find that page" sub="It may have moved. One of these should get you where you were going." />
+  <section class="section"><div class="wrap"><LinkRows columns={2} items={[
+    { name: 'Services', href: '/services/' }, { name: 'Recent projects', href: '/projects/' },
+    { name: 'Service areas', href: '/service-areas/' }, { name: 'Contact us', href: '/contact/' },
+  ]} /></div></section>
+</PolyLayout>

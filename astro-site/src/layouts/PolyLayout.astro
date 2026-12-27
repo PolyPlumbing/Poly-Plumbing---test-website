@@ -1,5 +1,5 @@
 ---
-// Page shell for the redesign: poly.css, new nav and footer, phone call bar.
+// Page shell: styles, navigation, footer and the phone call bar.
 // BaseHead brings the canonical URL, social tags and Google Analytics.
 import '../styles/poly.css';
 import BaseHead from '@components/BaseHead.astro';
@@ -14,25 +14,36 @@ interface Props {
   path: string;
   schema?: unknown;
   noindex?: boolean;
-  heroImage: { desktop: string; mobile: string };
+  /** Preloaded, because it is the largest thing on the first screen */
+  heroImage?: { desktop: string; mobile: string };
+  /** Picture shown when the page is shared. JPG or PNG. */
+  shareImage?: string;
+  article?: boolean;
+  /** Pages without the estimate form send their buttons to /contact/ */
+  hasForm?: boolean;
 }
-const { title, description, path, schema, noindex, heroImage } = Astro.props;
+const { title, description, path, schema, noindex, heroImage, shareImage, article, hasForm = true } = Astro.props;
+const estimate = hasForm ? '#estimate' : '/contact/';
 ---
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead title={title} description={description} path={path} noindex={noindex} design="poly" />
-    <link rel="preload" as="image" href={heroImage.desktop} media="(min-width: 901px)" fetchpriority="high" />
-    <link rel="preload" as="image" href={heroImage.mobile} media="(max-width: 900px)" fetchpriority="high" />
+    <BaseHead title={title} description={description} path={path} noindex={noindex} image={shareImage} article={article} />
+    {heroImage && (heroImage.desktop === heroImage.mobile
+      ? <link rel="preload" as="image" href={heroImage.desktop} fetchpriority="high" />
+      : <>
+          <link rel="preload" as="image" href={heroImage.desktop} media="(min-width: 901px)" fetchpriority="high" />
+          <link rel="preload" as="image" href={heroImage.mobile} media="(max-width: 900px)" fetchpriority="high" />
+        </>)}
     {schema && <JsonLd data={schema} />}
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <SiteNav />
+    <SiteNav estimate={estimate} />
     <main id="main"><slot /></main>
-    <SiteFooter />
-    <CallBar />
+    <SiteFooter estimate={estimate} />
+    <CallBar estimate={estimate} />
 
     <script is:inline>
       // Entrance motion: reveal once, then stop observing.

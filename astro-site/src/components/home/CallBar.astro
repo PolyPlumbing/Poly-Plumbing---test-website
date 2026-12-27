@@ -1,9 +1,11 @@
 ---
 import { site } from '@data/site';
+interface Props { estimate?: string; }
+const { estimate = '#estimate' } = Astro.props;
 ---
 <div class="bar">
   <a href={site.phoneHref}>Call now</a>
-  <a class="go" href="#estimate">Free estimate</a>
+  <a class="go" href={estimate}>Free estimate</a>
 </div>
 <style>
   .bar { display: none; }

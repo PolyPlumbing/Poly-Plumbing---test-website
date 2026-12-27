@@ -26,7 +26,6 @@ export const site = {
     longitude: -121.29163,
   },
 
-  hours: 'Mon–Sat 7am–7pm · Emergency service 24/7',
   regularHours: 'Monday to Saturday, 7am to 7pm',
   openingHours: [
     { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '07:00', closes: '19:00' },
@@ -54,7 +53,9 @@ export const site = {
   //   TODO: CSLB license-lookup URL (https://www.cslb.ca.gov/ ... license #1145700)
   sameAs: ['https://www.google.com/maps?cid=8478472646546790731'] as string[],
 
-  ogImage: '/images/og-default.jpg', // TODO: add a 1200x630 OG image to public/images/
+  // Shown when a page without its own photo is shared. (og-default.jpg is not used:
+  // its lettering still offers drain cleaning and 24/7 service.)
+  shareImage: '/images/hero-van.jpg',
 } as const;
 
 export type Site = typeof site;

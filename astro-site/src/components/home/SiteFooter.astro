@@ -1,25 +1,28 @@
 ---
 import { site } from "@data/site";
 
-const services = [
-  { label: "Emergency Plumbing", href: "/services/emergency-plumbing/" },
-  { label: "Water Heaters", href: "/services/water-heater-installation/" },
-  { label: "Tankless Water Heaters", href: "/services/tankless-water-heaters/" },
-  { label: "Remodel Plumbing", href: "/services/remodel-plumbing/" },
-  { label: "Whole-Home Repiping", href: "/services/repiping/" },
-];
-const areas = [
-  { label: "Roseville", href: "/service-areas/roseville/" },
-  { label: "Sacramento", href: "/service-areas/sacramento/" },
-  { label: "Rocklin", href: "/service-areas/rocklin/" },
-  { label: "Folsom", href: "/service-areas/folsom/" },
-  { label: "Lincoln", href: "/service-areas/lincoln/" },
-];
+import { services as allServices } from "@data/services";
+import { cities } from "@data/cities";
+
+interface Props { estimate?: string; }
+const { estimate = "#estimate" } = Astro.props;
+const short: Record<string, string> = {
+  "remodel-plumbing": "Remodel plumbing",
+  "repiping": "Whole-home repiping",
+  "water-heater-installation": "Water heaters",
+  "tankless-water-heaters": "Tankless water heaters",
+  "sewer-line-repair": "Sewer lines",
+  "water-line-replacement": "Water lines",
+  "new-construction-adu-plumbing": "New construction and ADUs",
+  "emergency-plumbing": "Emergency plumbing",
+};
+const services = allServices.map((s) => ({ label: short[s.slug] ?? s.name, href: `/services/${s.slug}/` }));
+const areas = cities.map((c) => ({ label: c.name, href: `/service-areas/${c.slug}/` }));
 const company = [
   { label: "About", href: "/about/" },
   { label: "Projects", href: "/projects/" },
   { label: "Reviews", href: "/reviews/" },
-  { label: "Blog", href: "/blog/" },
+  { label: "Guides", href: "/blog/" },
   { label: "Contact", href: "/contact/" },
 ];
 const year = new Date().getFullYear();
@@ -44,7 +47,7 @@ const year = new Date().getFullYear();
           <ul role="list">{services.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
         </div>
         <div class="foot__col">
-          <h2 class="foot__h">Service Areas</h2>
+          <h2 class="foot__h">Service areas</h2>
           <ul role="list">{areas.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
         </div>
         <div class="foot__col">
@@ -57,7 +60,7 @@ const year = new Date().getFullYear();
             <li><a href={site.phoneHref}>{site.phoneDisplay}</a></li>
             <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
           </ul>
-          <a class="btn btn--primary foot__cta" href="#estimate">Free estimate</a>
+          <a class="btn btn--primary foot__cta" href={estimate}>Free estimate</a>
         </div>
       </nav>
     </div>

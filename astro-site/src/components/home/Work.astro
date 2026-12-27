@@ -35,7 +35,7 @@ const projects: Project[] = [
     alt: "Completed bathroom remodel in Sacramento with freestanding tub and tiled shower plumbed by Poly Plumbing",
     pos: "50% 48%",
     stage: 3,
-    href: "/projects/",
+    href: "/projects/#bathroom",
   },
   {
     n: "02",
@@ -48,7 +48,7 @@ const projects: Project[] = [
     alt: "Navien tankless water heater installed in Lincoln with rerouted water and gas lines",
     pos: "50% 42%",
     stage: 2,
-    href: "/projects/",
+    href: "/projects/#lincoln-tankless",
   },
   {
     n: "03",
@@ -61,7 +61,7 @@ const projects: Project[] = [
     alt: "Residential new-construction plumbing rough-in through open framing in Rocklin",
     pos: "50% 45%",
     stage: 1,
-    href: "/projects/",
+    href: "/projects/#rocklin-rough-in",
   },
 ];
 
@@ -95,6 +95,8 @@ const total = String(projects.length).padStart(2, "0");
           <figure class={`shot${i === 0 ? " is-active" : ""}`} data-shot={String(i)} aria-hidden={i === 0 ? "false" : "true"}>
             <img
               src={p.img}
+              width="750"
+              height="1000"
               alt={p.alt}
               style={`object-position:${p.pos}`}
               loading={i === 0 ? "lazy" : "lazy"}

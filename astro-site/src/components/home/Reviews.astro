@@ -8,6 +8,7 @@
 // category. Captions are omitted deliberately — the card's own project line
 // carries the context, and no image is presented as the reviewer's own job.
 import { googleRating } from "@data/reviews";
+import { customerQuotes as q } from "@data/customerQuotes";
 
 interface Card {
   n: string;
@@ -24,8 +25,7 @@ const cards: Card[] = [
   {
     n: "01",
     heading: "Thorough from the first estimate",
-    quote:
-      "We had several plumbers in the greater Lincoln area come out for estimates, but Max was the only one who actually took the time to inspect the meter box, explain what he found, and give us an accurate quote. He wasn’t the cheapest estimate, but he was the most thorough and honest, which made the decision easy. Communication was great, the work was completed professionally, and everything was left clean when the job was finished.",
+    quote: q.john.text,
     author: "John Costello",
     meta: "Main Water Service Replacement · Lincoln",
     img: "/images/work/water-service-line-rancho-cordova.jpeg",
@@ -35,8 +35,7 @@ const cards: Card[] = [
   {
     n: "02",
     heading: "Clean, organized remodel plumbing",
-    quote:
-      "Max at Poly Plumbing did a great job on our bathroom remodel. He was professional, easy to work with, and his work was clean and well organized. The plumbing rough-in was done correctly, everything was placed exactly where it needed to be, and he kept the project moving on schedule. Communication was great throughout the process, and you can tell he takes pride in his work.",
+    quote: q.yev.text,
     author: "Yev Shestopal",
     meta: "Bathroom Remodel",
     img: "/images/work/shower-pan-rough-in-bathroom-remodel.jpeg",
@@ -49,8 +48,7 @@ const cards: Card[] = [
   {
     n: "03",
     heading: "Whole-home repipe done right",
-    quote:
-      "Poly Plumbing did a fantastic job repiping our Antelope home from galvanized piping to new PEX and installing two tankless water heaters with a recirculation system. Great communication, quality workmanship, and everything was completed professionally. Our water pressure is much better and we have endless hot water.",
+    quote: q.vadim.text,
     author: "Vadim Alexandrov",
     meta: "Whole-Home Repipe + Tankless · Antelope",
     img: "/images/work/whole-home-pex-repipe-elk-grove.jpeg",
@@ -60,8 +58,7 @@ const cards: Card[] = [
   {
     n: "04",
     heading: "Finish plumbing with attention to detail",
-    quote:
-      "Poly Plumbing did an excellent job replacing our shower valve and completing the finish plumbing for our bathroom remodel in Folsom. The new rain shower head, handheld shower, and trim were installed perfectly. Professional, punctual, and great attention to detail. The finished shower looks amazing and works flawlessly.",
+    quote: q.ralphy.text,
     author: "Ralphy Shes",
     meta: "Bathroom Remodel · Folsom",
     img: "/images/work/bathroom-remodel-plumbing-sacramento.jpeg",
@@ -71,8 +68,7 @@ const cards: Card[] = [
   {
     n: "05",
     heading: "Professional work in an older home",
-    quote:
-      "All of the plumbing work was done neatly and accurately, clearly at the hands of a professional. As I had an older home certain adjustments needed to be made along the way, but Max had no trouble getting the job done as well as communicating with me what he was doing. Overall I was impressed with Max and very satisfied with my overall experience.",
+    quote: q.andrey.text,
     author: "Andrey Brutsky Stempkovsky",
     meta: "Residential Plumbing",
     img: "/images/work/valve-repair-poly-tech.jpeg",
@@ -82,8 +78,7 @@ const cards: Card[] = [
   {
     n: "06",
     heading: "Smooth bathroom remodel",
-    quote:
-      "Poly Plumbing did an excellent job during my bathroom remodel! He took care of the toilet and shower installation and was quick, efficient, and professional throughout the process. I’m very pleased with the quality of his work and how smoothly everything was completed.",
+    quote: q.rajina.text,
     author: "Rajina Sandhu",
     meta: "Bathroom Remodel",
     // NOTE: only one finished-bathroom photo exists today, so this repeats
@@ -129,7 +124,7 @@ const stars = Array.from({ length: 5 });
           <li class="rcard" data-card>
             <article class="rcard__inner">
               <div class="rcard__media">
-                <img src={c.img} alt={c.alt} style={`object-position:${c.pos ?? "50% 50%"}`} loading="lazy" decoding="async" />
+                <img src={c.img} width="750" height="1000" alt={c.alt} style={`object-position:${c.pos ?? "50% 50%"}`} loading="lazy" decoding="async" />
               </div>
               <div class="rcard__body">
                 <h3 class="rcard__h">{c.heading}</h3>

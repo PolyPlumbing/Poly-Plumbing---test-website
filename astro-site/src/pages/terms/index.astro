@@ -1,6 +1,6 @@
 ---
-import BaseLayout from '@layouts/BaseLayout.astro';
-import Breadcrumbs from '@components/Breadcrumbs.astro';
+import PolyLayout from '@layouts/PolyLayout.astro';
+import PageHead from '@components/home/PageHead.astro';
 import { site } from '@data/site';
 import { graph, businessNode, breadcrumbNode } from '@lib/schema';
 const path = '/terms/';
@@ -8,17 +8,14 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Terms of Service', url: pat
 const schema = graph([businessNode(), breadcrumbNode(crumbs)]);
 const updated = 'June 6, 2026';
 ---
-<BaseLayout
+<PolyLayout
   title="Terms of Service | Poly Plumbing Inc."
   description="The terms for using the Poly Plumbing Inc. website and requesting plumbing services in the Greater Sacramento area."
-  path={path} schema={schema}>
-  <section class="page-hero"><div class="container">
-    <Breadcrumbs items={crumbs} />
-    <h1>Terms of Service</h1>
-  </div></section>
+  path={path} schema={schema} hasForm={false}>
+  <PageHead h1="Terms of Service" crumbs={crumbs} />
 
-  <section class="section"><div class="container legal">
-    <p class="updated">Last updated: {updated}</p>
+  <section class="section"><div class="wrap"><div class="prose prose--legal">
+    <p>Last updated: {updated}</p>
     <p>These Terms govern your use of the {site.name} website. By using this site you agree to these Terms. This page is provided for general information and is not legal advice.</p>
 
     <h2>Use of this website</h2>
@@ -46,5 +43,5 @@ const updated = 'June 6, 2026';
     <p>{site.name}<br>{site.address.street}, {site.address.city}, {site.address.region} {site.address.postalCode}<br>
       Phone: <a href={site.phoneHref}>{site.phoneDisplay}</a><br>
       Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
-  </div></section>
-</BaseLayout>
+  </div></div></section>
+</PolyLayout>

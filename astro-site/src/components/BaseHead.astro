@@ -1,10 +1,10 @@
 ---
 import { site } from '@data/site';
 import Tracking from './Tracking.astro';
-interface Props { title: string; description: string; path: string; noindex?: boolean; design?: 'classic' | 'poly'; }
-const { title, description, path, noindex = false, design = 'classic' } = Astro.props;
+interface Props { title: string; description: string; path: string; noindex?: boolean; image?: string; article?: boolean; }
+const { title, description, path, noindex = false, image = site.shareImage, article = false } = Astro.props;
 const canonical = new URL(path, site.domain).href;
-const ogImage = new URL(site.ogImage, site.domain).href;
+const ogImage = new URL(image, site.domain).href;
 ---
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,12 +12,12 @@ const ogImage = new URL(site.ogImage, site.domain).href;
 <meta name="description" content={description} />
 <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
 <link rel="canonical" href={canonical} />
-<meta name="theme-color" content={design === 'poly' ? '#091930' : '#001C47'} />
+<meta name="theme-color" content="#091930" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/favicon.svg" />
 
 <!-- Open Graph / Twitter -->
-<meta property="og:type" content="website" />
+<meta property="og:type" content={article ? 'article' : 'website'} />
 <meta property="og:site_name" content={site.name} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
@@ -31,8 +31,6 @@ const ogImage = new URL(site.ogImage, site.domain).href;
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-{design === 'poly'
-  ? <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  : <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />}
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
 <Tracking />

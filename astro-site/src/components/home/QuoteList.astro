@@ -15,7 +15,7 @@ const { heading, quotes } = Astro.props;
       {quotes.map((q) => (
         <figure data-reveal>
           <blockquote>{q.text}</blockquote>
-          <figcaption><strong>{q.author}</strong><span>{q.job}</span></figcaption>
+          <figcaption><strong>{q.author}</strong><span>{[q.job, q.city].filter(Boolean).join(", ")}</span></figcaption>
         </figure>
       ))}
     </div>

@@ -1,44 +1,452 @@
 ---
-// Real jobs, real photos. Only list work Poly Plumbing did, with its real city.
-const jobs = [
-  { t: 'Valve replacement', c: 'In a customer’s home', img: 'poly-plumbing-valve-replacement', alt: 'Poly Plumbing plumber in a branded shirt replacing valves inside an opened wall', pos: '50% 74%' },
-  { t: 'Dual tankless water heaters', c: 'Folsom', img: 'dual-tankless-water-heaters-folsom', alt: 'Two wall-mounted tankless water heaters with gas and water piping in Folsom', pos: '50% 40%' },
-  { t: 'Whole-home PEX repipe', c: 'Elk Grove', img: 'whole-home-pex-repipe-elk-grove', alt: 'New PEX supply lines and drain piping in an open wall during an Elk Grove repipe', pos: '40% 50%' },
-  { t: 'Tankless relocation', c: 'Lincoln', img: 'tankless-water-heater-lincoln', alt: 'Navien tankless water heater installed in Lincoln after relocation', pos: '50% 34%' },
-  { t: 'Water service line', c: 'Rancho Cordova', img: 'water-service-line-rancho-cordova', alt: 'New copper water service line and shutoff assembly in Rancho Cordova', pos: '50% 58%' },
+// SELECTED WORK — editorial project showcase.
+// Deliberately NOT another tile grid: one large photograph carries the section,
+// with a narrow information rail beside it. Three real projects rotate through
+// the same frame, so the composition reads as a curated portfolio rather than
+// a gallery. All photography here is real Poly project work.
+//
+// The "Flow" idea appears as a project-stage rule (Plan → Rough → Install →
+// Finish) rather than any literal water graphic.
+const STAGES = ["Plan", "Rough", "Install", "Finish"];
+
+interface Project {
+  n: string;
+  city: string;
+  kicker: string;
+  title: string;
+  phase: string;
+  desc: string;
+  img: string;
+  alt: string;
+  pos: string;
+  stage: number; // index into STAGES
+  href: string;
+}
+
+const projects: Project[] = [
+  {
+    n: "01",
+    city: "Sacramento, CA",
+    kicker: "Bathroom Remodel",
+    title: "Bathroom Remodel",
+    phase: "Rough-in → Finish",
+    desc: "Complete plumbing carried from rough-in through final fixture installation.",
+    img: "/images/work/bathroom-remodel-plumbing-sacramento.jpeg",
+    alt: "Completed bathroom remodel in Sacramento with freestanding tub and tiled shower plumbed by Poly Plumbing",
+    pos: "50% 48%",
+    stage: 3,
+    href: "/projects/",
+  },
+  {
+    n: "02",
+    city: "Lincoln, CA",
+    kicker: "Tankless Water Heater",
+    title: "Tankless Water Heater",
+    phase: "Water + gas reroute",
+    desc: "Existing unit relocated, with water and gas lines re-run and finished clean.",
+    img: "/images/work/lincoln-tankless-installed.jpeg",
+    alt: "Navien tankless water heater installed in Lincoln with rerouted water and gas lines",
+    pos: "50% 42%",
+    stage: 2,
+    href: "/projects/",
+  },
+  {
+    n: "03",
+    city: "Rocklin, CA",
+    kicker: "New Construction",
+    title: "New Construction",
+    phase: "Complete residential rough-in",
+    desc: "Full residential rough-in run through open framing, set for inspection.",
+    img: "/images/work/new-construction-rough-in-rocklin.jpeg",
+    alt: "Residential new-construction plumbing rough-in through open framing in Rocklin",
+    pos: "50% 45%",
+    stage: 1,
+    href: "/projects/",
+  },
 ];
+
+const total = String(projects.length).padStart(2, "0");
 ---
-<section class="section" id="work" aria-labelledby="work-h">
+
+<section class="work" id="work" aria-labelledby="work-h">
   <div class="wrap">
-    <div class="sec-head sec-head--split">
-      <h2 class="h2" id="work-h">Look at the pipework</h2>
-      <p class="lede">These are our own jobs. Straight runs and tidy joints are easy to skip when nobody will see them behind the wall. <a class="tlink" href="/projects/">See more projects</a></p>
+    <!-- Header -->
+    <div class="work__head">
+      <div data-reveal>
+        <h2 class="work__h" id="work-h">From rough-in<br />to finished.</h2>
+      </div>
+      <div class="work__intro" data-reveal data-reveal-delay="1">
+        <p class="work__lede">
+          Real homes. Real installations. Plumbing carried through with the same
+          attention to detail from the first rough-in to the final fixture.
+        </p>
+        <a class="work__link" href="/projects/">
+          View all projects
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
     </div>
-    <ul class="jobs" role="list">
-      {jobs.map((j) => (
-        <li data-reveal>
-          <div class="media"><img src={`/images/jobs/${j.img}.webp`} alt={j.alt} width="900" height="1200" loading="lazy" decoding="async" style={`object-position:${j.pos}`} /></div>
-          <h3>{j.t}</h3>
-          <p>{j.c}</p>
-        </li>
-      ))}
-    </ul>
+
+    <!-- Showcase -->
+    <div class="show" data-show data-reveal>
+      <!-- Stage: one frame, three photographs -->
+      <div class="stage">
+        {projects.map((p, i) => (
+          <figure class={`shot${i === 0 ? " is-active" : ""}`} data-shot={String(i)} aria-hidden={i === 0 ? "false" : "true"}>
+            <img
+              src={p.img}
+              alt={p.alt}
+              style={`object-position:${p.pos}`}
+              loading={i === 0 ? "lazy" : "lazy"}
+              decoding="async"
+            />
+          </figure>
+        ))}
+      </div>
+
+      <!-- Information rail -->
+      <div class="rail">
+        <div class="rail__panels">
+          {projects.map((p, i) => (
+            <div class={`panel${i === 0 ? " is-active" : ""}`} data-panel={String(i)} aria-hidden={i === 0 ? "false" : "true"}>
+              <p class="panel__meta">
+                <span class="panel__city">{p.city}</span>
+                <span class="panel__num">{p.n} <i>/</i> {p.kicker}</span>
+              </p>
+
+              <h3 class="panel__title">{p.title}</h3>
+              <p class="panel__phase">{p.phase}</p>
+              <p class="panel__desc">{p.desc}</p>
+
+              <a class="panel__link" href={p.href}>
+                View Project
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+
+              <!-- Flow: where this project sits in the run of work -->
+              <div class="flow" role="img" aria-label={`Project stage: ${STAGES[p.stage]}`}>
+                <div class="flow__track">
+                  <span class="flow__fill" style={`width:${(p.stage / (STAGES.length - 1)) * 100}%`}></span>
+                  <span class="flow__dot" style={`left:${(p.stage / (STAGES.length - 1)) * 100}%`}></span>
+                </div>
+                <div class="flow__labels" aria-hidden="true">
+                  {STAGES.map((s, si) => (
+                    <span class={si === p.stage ? "is-on" : ""}>{s}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Controls -->
+        <div class="ctrl">
+          <p class="ctrl__count" aria-live="polite">
+            <span data-count>01</span><i>/</i>{total}
+          </p>
+          <div class="ctrl__btns">
+            <button class="ctrl__btn" type="button" aria-label="Previous project" data-prev>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+            </button>
+            <button class="ctrl__btn" type="button" aria-label="Next project" data-next>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
+
 <style>
-  .lede .tlink { font-size: 16px; }
-  .jobs { display: grid; grid-template-columns: 1.25fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 26px clamp(14px, 1.7vw, 24px); }
-  .jobs li { display: flex; flex-direction: column; }
-  .jobs li:first-child { grid-row: 1 / 3; }
-  .media { height: clamp(220px, 23vw, 300px); }
-  .jobs li:first-child .media { flex: 1; height: auto; min-height: 0; }
-  .jobs li:first-child .media img { position: absolute; inset: 0; }
-  h3 { margin-top: 12px; font-family: var(--font-body); font-stretch: 100%; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.35; }
-  .jobs p { color: var(--muted); font-size: 15.5px; }
-  @media (max-width: 860px) {
-    .jobs { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
-    .jobs li:first-child { grid-area: auto / 1 / auto / -1; }
-    .jobs li:first-child .media { flex: none; height: auto; aspect-ratio: 5 / 4; }
-    .media { height: auto; aspect-ratio: 1; }
+  .work {
+    /* Same white ground as Services — the chapter break is made by the change
+       of composition and this larger lead-in, not by a background swap. */
+    background: #fff;
+    padding-block: clamp(96px, 11vw, 156px) clamp(88px, 9.5vw, 132px);
+  }
+
+  /* --- Header (shared section-header system) --- */
+  .work__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    gap: clamp(26px, 4vw, 72px);
+    align-items: end;
+    margin-bottom: clamp(44px, 5.4vw, 76px);
+  }
+  .work__h {
+    margin-top: 20px;
+    font-size: clamp(38px, 3.85vw, 60px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .work__intro { display: grid; justify-items: start; gap: 22px; }
+  .work__lede {
+    font-size: clamp(16.5px, 1.25vw, 18px);
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 48ch;
+  }
+  .work__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--ink);
+    transition: color 0.2s var(--ease);
+  }
+  .work__link svg { transition: transform 0.22s var(--ease); }
+  .work__link:hover { color: var(--accent-deep); }
+  .work__link:hover svg { transform: translateX(3px); }
+  .work__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+
+  /* --- Showcase: one image + one rail --- */
+  .show {
+    display: grid;
+    grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr);
+    gap: clamp(28px, 3.6vw, 60px);
+    align-items: stretch;
+  }
+
+  .stage {
+    position: relative;
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--paper-2);
+  }
+  .shot {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    transition: opacity 0.45s var(--ease);
+    pointer-events: none;
+  }
+  .shot.is-active { opacity: 1; pointer-events: auto; }
+  .shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease);
+  }
+  .stage:hover .shot.is-active img { transform: scale(1.015); }
+
+  /* --- Rail ---
+     Controls stay pinned to the image's base line; the copy centres in the
+     space above so the leftover height reads as balanced margin rather than
+     a gap under the text. */
+  .rail { display: flex; flex-direction: column; padding-top: 4px; }
+  .rail__panels { flex: 1 1 auto; display: grid; align-content: center; }
+  .ctrl { flex: 0 0 auto; }
+  .panel {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+    pointer-events: none;
+  }
+  .panel.is-active { opacity: 1; transform: none; pointer-events: auto; }
+
+  .panel__meta { display: grid; gap: 7px; margin-bottom: 18px; }
+  .panel__city {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .panel__num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+  }
+  .panel__num i { font-style: normal; opacity: 0.45; margin-inline: 3px; }
+
+  .panel__title {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 2.1vw, 31px);
+    font-weight: 700;
+    letter-spacing: -0.028em;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .panel__phase {
+    margin-top: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent-deep);
+  }
+  .panel__desc {
+    margin-top: 16px;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 34ch;
+  }
+
+  .panel__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    padding-bottom: 4px;
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--ink);
+    border-bottom: 1.5px solid var(--line-strong);
+    transition: color 0.22s var(--ease), border-color 0.22s var(--ease);
+  }
+  .panel__link svg { transition: transform 0.28s var(--ease); }
+  .panel__link:hover { color: var(--accent-deep); border-color: var(--accent); }
+  .panel__link:hover svg { transform: translate(3px, -3px); }
+  .panel__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+
+  /* --- Flow rule: an architectural detail, not an infographic --- */
+  .flow { margin-top: clamp(28px, 3vw, 40px); }
+  .flow__track {
+    position: relative;
+    height: 1px;
+    background: var(--line-strong);
+  }
+  .flow__fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: var(--accent);
+    transition: width 0.45s var(--ease);
+  }
+  .flow__dot {
+    position: absolute;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    margin-left: -3.5px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translateY(-50%);
+    transition: left 0.45s var(--ease);
+  }
+  .flow__labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .flow__labels .is-on { color: var(--accent-deep); }
+
+  /* --- Controls --- */
+  .ctrl {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: clamp(28px, 3vw, 40px);
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .ctrl__count {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .ctrl__count i { font-style: normal; color: var(--muted); margin-inline: 5px; }
+  .ctrl__btns { display: flex; gap: 8px; }
+  .ctrl__btn {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.25s var(--ease), color 0.25s var(--ease), background-color 0.25s var(--ease);
+  }
+  .ctrl__btn:hover { border-color: var(--accent); color: var(--accent-deep); background: var(--accent-tint); }
+  .ctrl__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .ctrl__btn:active { transform: translateY(1px); }
+
+  /* --- Responsive --- */
+  @media (max-width: 1000px) {
+    .work__head { grid-template-columns: 1fr; align-items: start; }
+    .show { grid-template-columns: 1fr; gap: 26px; }
+    .stage { aspect-ratio: 4 / 3; }
+    .rail__panels { min-height: 0; }
+    .panel__desc { max-width: 56ch; }
+    .ctrl { margin-top: 26px; }
+  }
+
+  @media (max-width: 560px) {
+    .stage { aspect-ratio: 5 / 4; }
+    .panel__title { font-size: 25px; }
+    .flow__labels { font-size: 9.5px; letter-spacing: 0.1em; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shot,
+    .panel,
+    .flow__fill,
+    .flow__dot,
+    .shot img { transition: none; }
   }
 </style>
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector("[data-show]");
+    if (!root) return;
+    var shots = root.querySelectorAll("[data-shot]");
+    var panels = root.querySelectorAll("[data-panel]");
+    var count = root.querySelector("[data-count]");
+    var prev = root.querySelector("[data-prev]");
+    var next = root.querySelector("[data-next]");
+    var n = shots.length;
+    var i = 0;
+
+    function go(k) {
+      i = (k + n) % n;
+      for (var a = 0; a < n; a++) {
+        var on = a === i;
+        shots[a].classList.toggle("is-active", on);
+        shots[a].setAttribute("aria-hidden", String(!on));
+        panels[a].classList.toggle("is-active", on);
+        panels[a].setAttribute("aria-hidden", String(!on));
+      }
+      if (count) count.textContent = String(i + 1).padStart(2, "0");
+    }
+
+    if (prev) prev.addEventListener("click", function () { go(i - 1); });
+    if (next) next.addEventListener("click", function () { go(i + 1); });
+
+    // Arrow-key support when the showcase has focus within
+    root.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { go(i - 1); }
+      else if (e.key === "ArrowRight") { go(i + 1); }
+    });
+
+    // Swipe on touch devices
+    var x0 = null;
+    var stage = root.querySelector(".stage");
+    if (stage) {
+      stage.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      stage.addEventListener("touchend", function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 45) go(dx < 0 ? i + 1 : i - 1);
+        x0 = null;
+      }, { passive: true });
+    }
+  })();
+</script>

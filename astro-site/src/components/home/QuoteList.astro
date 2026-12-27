@@ -1,0 +1,36 @@
+---
+import Rating from './Rating.astro';
+import type { CustomerQuote } from '@data/customerQuotes';
+interface Props { heading: string; quotes: CustomerQuote[]; }
+const { heading, quotes } = Astro.props;
+---
+<section class="section on-navy rev" id="reviews" aria-labelledby="rev-h">
+  <div class="wrap grid">
+    <div class="head">
+      <h2 class="h2" id="rev-h">{heading}</h2>
+      <Rating />
+      <a class="tlink" href="/reviews/">Read more reviews</a>
+    </div>
+    <div>
+      {quotes.map((q) => (
+        <figure data-reveal>
+          <blockquote>{q.text}</blockquote>
+          <figcaption><strong>{q.author}</strong><span>{q.job}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .rev { background: var(--navy); color: #fff; }
+  .grid { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 100px); align-items: start; }
+  .head { display: grid; justify-items: start; gap: 18px; position: sticky; top: 110px; }
+  figure { padding-block: 32px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+  figure:first-child { padding-top: 0; border-top: 0; }
+  figure:last-child { padding-bottom: 0; }
+  blockquote { font-size: 17.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.9); max-width: 64ch; }
+  figure:first-child blockquote { font-size: clamp(20px, 1.85vw, 25px); line-height: 1.45; letter-spacing: -0.012em; color: #fff; }
+  figcaption { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 18px; font-size: 15.5px; }
+  figcaption span { color: var(--accent); }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .head { position: static; } }
+</style>

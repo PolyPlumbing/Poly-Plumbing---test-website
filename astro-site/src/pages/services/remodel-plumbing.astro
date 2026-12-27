@@ -2,7 +2,7 @@
 // First service page in the new design, and the model for the others.
 import PolyLayout from '@layouts/PolyLayout.astro';
 import Hero from '@components/home/Hero.astro';
-import Reviews from '@components/home/Reviews.astro';
+import QuoteList from '@components/home/QuoteList.astro';
 import FaqSection from '@components/home/FaqSection.astro';
 import CtaSection from '@components/home/CtaSection.astro';
 import { customerQuotes as q } from '@data/customerQuotes';
@@ -12,8 +12,8 @@ import { graph, businessNode, serviceNode, breadcrumbNode, faqNode } from '@lib/
 const service = getService('remodel-plumbing')!;
 const path = `/services/${service.slug}/`;
 const hero = {
-  desktop: '/images/jobs/bathroom-remodel-plumbing-sacramento.webp', mobile: '/images/jobs/bathroom-remodel-plumbing-sacramento.webp',
-  width: 1000, height: 1473, position: '50% 70%',
+  desktop: '/images/work/bathroom-remodel-plumbing-sacramento.jpeg', mobile: '/images/work/bathroom-remodel-plumbing-sacramento.jpeg',
+  width: 750, height: 1000, position: '50% 70%',
   alt: 'Finished bathroom remodel in Sacramento with a freestanding tub, wall-mounted filler and tiled shower, plumbed by Poly Plumbing',
 };
 const scope = [
@@ -50,8 +50,8 @@ const steps = [
       <ol>{steps.map((s) => <li><h3>{s.t}</h3><p>{s.d}</p></li>)}</ol>
     </div>
     <div class="pics">
-      <figure><div class="media"><img src="/images/jobs/shower-rough-in-bathroom-remodel.webp" alt="Shower rough-in with new supply lines, mixing valve and drain in an open wall" width="750" height="1000" loading="lazy" decoding="async" /></div><figcaption>Rough-in: new drain, supply lines and valve before the walls close</figcaption></figure>
-      <figure><div class="media"><img src="/images/jobs/shower-valve-rough-in-elk-grove.webp" alt="Copper shower valve set in framing in Elk Grove" width="900" height="1200" loading="lazy" decoding="async" /></div><figcaption>Shower valve set in the framing, Elk Grove</figcaption></figure>
+      <figure><div class="media"><img src="/images/work/shower-pan-rough-in-bathroom-remodel.jpeg" alt="Shower rough-in with new supply lines, mixing valve and drain in an open wall" width="750" height="1000" loading="lazy" decoding="async" /></div><figcaption>Rough-in: new drain, supply lines and valve before the walls close</figcaption></figure>
+      <figure><div class="media"><img src="/images/work/shower-valve-install-elk-grove.jpeg" alt="Copper shower valve set in framing in Elk Grove" width="750" height="1000" loading="lazy" decoding="async" /></div><figcaption>Shower valve set in the framing, Elk Grove</figcaption></figure>
     </div>
   </div></section>
 
@@ -69,7 +69,7 @@ const steps = [
     <p class="rel">Replacing old pipe at the same time? See <a class="tlink" href="/services/repiping/">whole-home repiping</a> or <a class="tlink" href="/services/tankless-water-heaters/">tankless water heaters</a></p>
   </div></section>
 
-  <Reviews heading="What remodel customers say" quotes={[q.yev, q.ralphy, q.timothy]} />
+  <QuoteList heading="What remodel customers say" quotes={[q.yev, q.ralphy, q.timothy]} />
   <FaqSection heading="Remodel plumbing questions" faqs={service.faqs} />
   <CtaSection heading="Planning a remodel?" service="Bathroom or kitchen remodel" />
 </PolyLayout>

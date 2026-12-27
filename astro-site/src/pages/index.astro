@@ -8,12 +8,11 @@ import Reviews from '@components/home/Reviews.astro';
 import ServiceArea from '@components/home/ServiceArea.astro';
 import FaqSection from '@components/home/FaqSection.astro';
 import CtaSection from '@components/home/CtaSection.astro';
-import { customerQuotes as q } from '@data/customerQuotes';
 import { graph, businessNode, websiteNode, faqNode } from '@lib/schema';
 
 const hero = {
-  desktop: '/images/hero-truck.webp', mobile: '/images/hero-truck-mobile.webp', width: 1500, height: 1488, position: '62% 60%',
-  alt: 'The owner of Poly Plumbing standing beside the company truck',
+  desktop: '/images/hero-van.webp', mobile: '/images/hero-van-mobile.webp', width: 1049, height: 690, position: '100% 50%',
+  alt: 'Poly Plumbing van parked outside a home',
 };
 const faqs = [
   { q: 'Do you give free estimates?', a: 'Yes. Estimates are free, in writing, and come with no obligation. You see the price and approve it before we start.' },
@@ -35,7 +34,7 @@ const faqs = [
   <Services />
   <Standard />
   <Work />
-  <Reviews heading="What homeowners say after the big jobs" quotes={[q.vadim, q.john, q.yev]} />
+  <Reviews />
   <ServiceArea />
   <FaqSection heading="Questions homeowners ask us" faqs={faqs} />
   <CtaSection />

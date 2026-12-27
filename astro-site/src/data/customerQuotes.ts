@@ -1,18 +1,7 @@
-// Customer reviews quoted on the redesigned pages, word for word.
-// No job photos sit beside them, because none are from these customers' homes.
+// Customer reviews quoted on service pages, word for word.
 export interface CustomerQuote { author: string; job: string; text: string; }
 
 export const customerQuotes = {
-  vadim: {
-    author: 'Vadim Alexandrov',
-    job: 'Whole-home repipe and tankless water heaters, Antelope',
-    text: 'Poly Plumbing did a fantastic job repiping our Antelope home from galvanized piping to new PEX and installing two tankless water heaters with a recirculation system. Great communication, quality workmanship, and everything was completed professionally. Our water pressure is much better and we have endless hot water.',
-  },
-  john: {
-    author: 'John Costello',
-    job: 'Main water service replacement, Lincoln',
-    text: 'We had several plumbers in the greater Lincoln area come out for estimates, but Max was the only one who actually took the time to inspect the meter box, explain what he found, and give us an accurate quote. He wasn’t the cheapest estimate, but he was the most thorough and honest, which made the decision easy. Communication was great, the work was completed professionally, and everything was left clean when the job was finished.',
-  },
   yev: {
     author: 'Yev Shestopal',
     job: 'Bathroom remodel',

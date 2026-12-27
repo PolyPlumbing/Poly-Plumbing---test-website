@@ -12,7 +12,7 @@ interface Props {
 }
 const { h1, slogan, sub, image } = Astro.props;
 ---
-<section class="hero on-navy">
+<section class:list={['hero on-navy', { 'hero--home': !!slogan }]}>
   <div class="hero__inner wrap">
     <div class="hero__copy">
       {slogan ? (
@@ -51,6 +51,16 @@ const { h1, slogan, sub, image } = Astro.props;
   /* Keeps the menu readable where it crosses a bright sky */
   .hero::before { content: ''; position: absolute; inset: 0 0 auto; height: 150px; background: linear-gradient(to bottom, rgba(9, 25, 48, 0.88), rgba(9, 25, 48, 0)); pointer-events: none; }
   .hero__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, var(--navy) 0%, rgba(9, 25, 48, 0.72) 16%, rgba(9, 25, 48, 0) 44%); }
+
+  /* Homepage: the van sits wide and fades out before it reaches the headline */
+  @media (min-width: 901px) {
+    .hero--home .hero__media { width: 62%; }
+    /* Sized to stay clear of the lettering on the van */
+    .hero--home .hero__big { font-size: clamp(38px, 4.25vw, 62px); }
+    .hero--home .hero__sub { max-width: 36ch; }
+    .hero--home .hero__media::after { background: linear-gradient(to right, var(--navy) 0%, rgba(9, 25, 48, 0.86) 20%, rgba(9, 25, 48, 0.2) 50%, rgba(9, 25, 48, 0) 66%); }
+  }
+  .hero--home .hero__media img { filter: brightness(1.09) contrast(1.04) saturate(1.05); }
 
   /* Phones: the photo gets its own space instead of hiding behind the words */
   @media (max-width: 900px) {

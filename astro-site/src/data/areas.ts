@@ -1,8 +1,8 @@
 // ─────────────────────────────────────────────────────────────
 // EVERY AREA WE SERVE, by county. Adding a name here lists it on the homepage,
 // on /service-areas/, in the business schema and in llms.txt.
-// Matches the service areas on the Google Business Profile (2026-12-27), plus
-// Loomis and El Dorado Hills, which the site already named.
+// Matches the service areas on the Google Business Profile (2026-12-27) without
+// Woodland (Max dropped it), plus Loomis and El Dorado Hills.
 // It becomes a link by itself once the city has an entry in cities.ts.
 // ─────────────────────────────────────────────────────────────
 import { cities } from './cities';
@@ -10,7 +10,7 @@ import { cities } from './cities';
 const byCounty: Record<string, string[]> = {
   'Placer County': ['Roseville', 'Rocklin', 'Lincoln', 'Granite Bay', 'Loomis'],
   'Sacramento County': ['Sacramento', 'Antelope', 'Citrus Heights', 'Orangevale', 'Fair Oaks', 'Carmichael', 'Folsom', 'Rancho Cordova', 'Elk Grove'],
-  'Yolo County': ['West Sacramento', 'Davis', 'Woodland'],
+  'Yolo County': ['West Sacramento', 'Davis'],
   'El Dorado County': ['El Dorado Hills'],
 };
 

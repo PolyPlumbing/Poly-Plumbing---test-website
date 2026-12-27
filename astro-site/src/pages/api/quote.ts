@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { Resend } from 'resend';
+import { checkSpam } from '@lib/spam';
 
 // Runs as a Vercel serverless function (not prerendered).
 export const prerender = false;
@@ -22,7 +23,7 @@ function json(status: number, body: unknown) {
 
 // Best-effort, per-warm-instance rate limit. Serverless instances are ephemeral,
 // so this only slows a single hot instance — for hard limits use Vercel's
-// firewall or an Upstash/Redis store. Honeypot + validation are the main guards.
+// firewall or an Upstash/Redis store. The honeypot and src/lib/spam.ts are the main guards.
 const HITS = new Map<string, number[]>();
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_HITS = 6;
@@ -37,7 +38,8 @@ function rateLimited(ip: string): boolean {
 export const POST: APIRoute = async ({ request, redirect, clientAddress }) => {
   const ct = request.headers.get('content-type') || '';
   const wantsJson = ct.includes('application/json');
-  const ok = () => (wantsJson ? json(200, { ok: true }) : redirect('/thank-you/', 303));
+  // `lead: false` tells the form not to count a dropped request as a conversion.
+  const ok = (lead = true) => (wantsJson ? json(200, { ok: true, lead }) : redirect('/thank-you/', 303));
 
   // ── parse body: JSON (fetch) or form-encoded (no-JS fallback) ──
   let body: Record<string, unknown> = {};
@@ -60,7 +62,7 @@ export const POST: APIRoute = async ({ request, redirect, clientAddress }) => {
   const honeypot = str(body['bot-field']);
 
   // ── honeypot: silently accept & drop bots ──
-  if (honeypot) return ok();
+  if (honeypot) return ok(false);
 
   // ── rate limit ──
   const ip = (request.headers.get('x-forwarded-for') || clientAddress || '').split(',')[0].trim();
@@ -74,11 +76,20 @@ export const POST: APIRoute = async ({ request, redirect, clientAddress }) => {
   const errors: string[] = [];
   if (!first) errors.push('First name is required.');
   if (!phone) errors.push('Phone number is required.');
+  else if (phone.replace(/\D/g, '').length < 10) errors.push('Please enter your full phone number, including area code.');
   if (!message) errors.push('Please describe the issue.');
   if (email && !isEmail(email)) errors.push('Please enter a valid email, or leave it blank.');
   if (errors.length) {
     return wantsJson ? json(422, { ok: false, error: errors.join(' ') }) : redirect('/contact/?error=1', 303);
   }
+
+  // ── spam check: drop only the obvious, label the doubtful ──
+  const spam = checkSpam({ first, last, message, elapsed: str(body.elapsed) });
+  if (spam.verdict === 'block') {
+    console.warn('[quote] blocked as spam:', spam.reasons.join('; '));
+    return ok(false);
+  }
+  const labeled = spam.verdict === 'label';
 
   // ── send notification email via Resend ──
   const apiKey = import.meta.env.RESEND_API_KEY;
@@ -94,6 +105,7 @@ export const POST: APIRoute = async ({ request, redirect, clientAddress }) => {
     ['Email', email],
     ['Message', message],
   ];
+  if (labeled) rows.push(['Possible spam', `${spam.reasons.join('; ')}. Please check before deleting.`]);
   const html =
     `<h2 style="font-family:sans-serif">New website quote request</h2>` +
     `<table cellpadding="8" style="border-collapse:collapse;font-family:sans-serif;font-size:14px">` +
@@ -113,7 +125,7 @@ export const POST: APIRoute = async ({ request, redirect, clientAddress }) => {
       from: `Poly Plumbing Website <${FROM}>`,
       to: [NOTIFY_TO],
       replyTo: email || undefined, // reply straight to the homeowner when they gave an email
-      subject: `New quote request — ${name}`,
+      subject: `${labeled ? '[Possible spam] ' : ''}New quote request — ${name}`,
       html,
       text,
     });

@@ -29,7 +29,7 @@ export const cities: City[] = [
     isHQ: true,
     metaTitle: 'Plumber in Roseville, CA | Poly Plumbing Inc.',
     metaDescription:
-      'Local, licensed plumber based in Roseville, CA. Water heaters, repiping, drain cleaning & 24/7 emergency plumbing. Call (916) 849-9181 for fast service.',
+      'Local, licensed plumber based in Roseville, CA. Water heaters, repiping, remodels & 24/7 emergency plumbing. Call (916) 849-9181 for fast service.',
     intro:
       'Poly Plumbing is based right here in Roseville, CA — our office is at 1100 Melody Lane, Suite 1030. As your local, licensed plumbing company, we offer fast same-day and 24/7 emergency service to homeowners across Roseville, from Downtown and Diamond Oaks to West Roseville and Sun City.',
     neighborhoods: ['Downtown Roseville', 'West Roseville', 'Diamond Oaks', 'Sun City Roseville', 'Highland Reserve'],
@@ -50,9 +50,9 @@ export const cities: City[] = [
     published: true,
     metaTitle: 'Plumber in Sacramento, CA | Poly Plumbing Inc.',
     metaDescription:
-      'Trusted, licensed Sacramento plumber. Water heaters, tankless, repiping, drain cleaning & 24/7 emergency repairs. Call (916) 849-9181 for same-day service.',
+      'Trusted, licensed Sacramento plumber. Water heaters, tankless, repiping, remodels & 24/7 emergency repairs. Call (916) 849-9181 for same-day service.',
     intro:
-      'From Midtown and East Sacramento to Land Park, Natomas, and the Pocket, Poly Plumbing delivers licensed, insured plumbing throughout the city of Sacramento. We handle everything from drain cleaning and water heaters to whole-home repipes — with upfront pricing and 24/7 emergency response.',
+      'From Midtown and East Sacramento to Land Park, Natomas, and the Pocket, Poly Plumbing delivers licensed, insured plumbing throughout the city of Sacramento. We handle everything from water heaters and remodel plumbing to whole-home repipes — with upfront pricing and 24/7 emergency response.',
     neighborhoods: ['Midtown', 'East Sacramento', 'Land Park', 'Natomas', 'Pocket-Greenhaven'],
     zips: ['95814', '95816', '95818', '95820', '95825'],
     nearby: ['west-sacramento', 'rancho-cordova', 'elk-grove'],
@@ -71,7 +71,7 @@ export const cities: City[] = [
     published: true,
     metaTitle: 'Plumber in Rocklin, CA | Poly Plumbing Inc.',
     metaDescription:
-      'Licensed Rocklin plumber for water heaters, repiping, drain cleaning & 24/7 emergencies. Fast local service from nearby Roseville. Call (916) 849-9181.',
+      'Licensed Rocklin plumber for water heaters, repiping, remodels & 24/7 emergencies. Fast local service from nearby Roseville. Call (916) 849-9181.',
     intro:
       'Just minutes from our Roseville office, Poly Plumbing provides fast, licensed plumbing throughout Rocklin, CA — including Whitney Ranch, Stanford Ranch, and Sunset Whitney. From water heaters to repipes and emergency repairs, we keep Rocklin homes running.',
     neighborhoods: ['Whitney Ranch', 'Stanford Ranch', 'Sunset Whitney', 'Springfield'],
@@ -92,7 +92,7 @@ export const cities: City[] = [
     published: true,
     metaTitle: 'Plumber in Folsom, CA | Poly Plumbing Inc.',
     metaDescription:
-      'Licensed Folsom plumber for water heaters, tankless, repiping, drains & 24/7 emergency plumbing across the Greater Sacramento area. Call (916) 849-9181.',
+      'Licensed Folsom plumber for water heaters, tankless, repiping, remodels & 24/7 emergency plumbing across the Greater Sacramento area. Call (916) 849-9181.',
     intro:
       'Poly Plumbing serves Folsom, CA homeowners with licensed, insured plumbing — from Historic Folsom and Empire Ranch to Briggs Ranch. Whether it’s a tankless upgrade, a repipe, or a 24/7 emergency, we deliver clean workmanship and upfront pricing.',
     neighborhoods: ['Historic Folsom', 'Empire Ranch', 'Briggs Ranch', 'American River Canyon'],
@@ -101,7 +101,7 @@ export const cities: City[] = [
     faqs: [
       { q: 'Do you serve all of Folsom?', a: 'Yes — we cover Folsom and the surrounding Greater Sacramento area with same-day and emergency service.' },
       { q: 'Can you install a tankless water heater in Folsom?', a: 'Absolutely — tankless installs and tank-to-tankless conversions are one of our specialties.' },
-      { q: 'Do you offer emergency plumbing in Folsom?', a: 'Yes — our emergency line is staffed 24/7, and we provide fast response for burst pipes, no hot water, and backups across Folsom.' },
+      { q: 'Do you offer emergency plumbing in Folsom?', a: 'Yes — our emergency line is staffed 24/7, and we provide fast response for burst pipes, no hot water, and leaks across Folsom.' },
       { q: 'Can you help with whole-house repiping in Folsom?', a: 'Yes. We repipe Folsom homes in copper or PEX, replacing aging or failing pipes with minimal disruption — common in Historic Folsom and Briggs Ranch homes.' },
       { q: 'Do you work on remodel and new construction plumbing in Folsom?', a: 'Yes. We provide rough-in and finish plumbing for kitchen and bathroom remodels, additions, ADUs, and new construction throughout Folsom, all to California code.' },
       { q: 'What areas near Folsom do you serve?', a: 'Beyond Folsom, we serve Rancho Cordova, Roseville, Granite Bay, El Dorado Hills, and the surrounding Greater Sacramento area.' },

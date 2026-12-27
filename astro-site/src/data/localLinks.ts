@@ -55,7 +55,6 @@ export const popularServiceLinks: PopularLink[] = [
   { label: 'Whole-Home Repipe in Roseville', href: '/services/repiping/', futureHref: '/services/whole-home-repipe-roseville/' },
   { label: 'Emergency Plumber in Sacramento', href: '/services/emergency-plumbing/', futureHref: '/services/emergency-plumber-sacramento/' },
   { label: 'Bathroom Remodel Plumbing in Rocklin', href: '/service-areas/rocklin/', futureHref: '/services/bathroom-remodel-plumbing-rocklin/' },
-  { label: 'Drain Cleaning in Elk Grove', href: '/services/drain-cleaning/', futureHref: '/services/drain-cleaning-elk-grove/' },
   { label: 'Water Line Repair in Folsom', href: '/service-areas/folsom/', futureHref: '/services/water-line-repair-folsom/' },
   { label: 'Commercial Plumbing in Sacramento', href: '/service-areas/sacramento/', futureHref: '/services/commercial-plumbing-sacramento/' },
 ];

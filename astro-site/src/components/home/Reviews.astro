@@ -7,7 +7,7 @@
 // Photography is REAL Poly project work only, matched to the review's service
 // category. Captions are omitted deliberately — the card's own project line
 // carries the context, and no image is presented as the reviewer's own job.
-import { googleReviewCount, googleRating } from "@data/reviews";
+import { googleRating } from "@data/reviews";
 
 interface Card {
   n: string;
@@ -94,7 +94,7 @@ const cards: Card[] = [
   },
 ];
 
-const rating = googleRating.toFixed(1);
+const rating = googleRating.rating.toFixed(1);
 const stars = Array.from({ length: 5 });
 ---
 
@@ -117,7 +117,7 @@ const stars = Array.from({ length: 5 });
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L7 14.2l-5-4.9 6.9-1L12 2Z"/></svg>
           ))}
         </span>
-        <span class="score__meta">{googleReviewCount} Google Reviews</span>
+        <span class="score__meta">{googleRating.count} Google Reviews</span>
       </p>
     </header>
   </div>

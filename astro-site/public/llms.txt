@@ -1,6 +1,6 @@
 # Poly Plumbing Inc.
 
-> Poly Plumbing Inc. is a licensed California C-36 plumbing contractor (CSLB #1145700) serving residential and commercial customers across the Greater Sacramento area. Local, licensed, and insured, offering water heaters, tankless installs, repiping, drain and sewer work, leak repair, remodel and new-construction plumbing, and 24/7 emergency service.
+> Poly Plumbing Inc. is a licensed California C-36 plumbing contractor (CSLB #1145700) serving residential and commercial customers across the Greater Sacramento area. Local, licensed, and insured, offering water heaters, tankless installs, repiping, sewer line repair and replacement, leak repair, remodel and new-construction plumbing, and 24/7 emergency service.
 
 ## Business facts
 - Name: Poly Plumbing Inc.
@@ -15,7 +15,6 @@
 - Water heater installation & repair
 - Tankless water heater installation (incl. Navien)
 - Whole-house repiping (copper & PEX)
-- Drain cleaning
 - Sewer line repair & replacement
 - Water line replacement
 - Leak detection & repair

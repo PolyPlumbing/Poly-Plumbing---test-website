@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import { site } from '@data/site';
+import { trackingOn } from '@data/tracking';
 import { graph, businessNode, breadcrumbNode } from '@lib/schema';
 const path = '/privacy/';
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Privacy Policy', url: path }];
@@ -41,7 +42,11 @@ const updated = 'June 6, 2026';
     <p>We do not sell or rent your information. We may share it only with service providers that help us operate the business (for example, our website host or scheduling tools) or when required by law.</p>
 
     <h2>Cookies &amp; analytics</h2>
-    <p>This site may use basic cookies or analytics to understand site usage. You can control cookies through your browser settings.</p>
+    {trackingOn ? (
+      <p>This site uses Google Analytics and other Google tags, which set cookies and collect information such as the pages you visit, your device type and approximate location, and whether you tapped our phone number or sent a form. We use this to measure how visitors find and use the site. <a href="https://policies.google.com/technologies/partner-sites">How Google uses this information</a>. You can control cookies through your browser settings.</p>
+    ) : (
+      <p>This site may use basic cookies or analytics to understand site usage. You can control cookies through your browser settings.</p>
+    )}
 
     <h2>Your choices</h2>
     <p>You may request that we update or delete the information you submitted by contacting us at the details below.</p>

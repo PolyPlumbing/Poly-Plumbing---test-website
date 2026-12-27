@@ -8,7 +8,7 @@
 // subject weighted to the right) and /images/hero-van-mobile.webp (tighter crop).
 import TrustBar from "@components/home/TrustBar.astro";
 // Single source of truth for the Google review total (see data/reviews.ts)
-import { googleReviewCount } from "@data/reviews";
+import { googleRating } from "@data/reviews";
 ---
 
 <section class="hero on-navy" aria-labelledby="hero-h">
@@ -68,7 +68,7 @@ import { googleReviewCount } from "@data/reviews";
         </span>
         <span><strong>5.0</strong> Google Rating</span>
         <span class="sep" aria-hidden="true">·</span>
-        <span>{googleReviewCount} Reviews</span>
+        <span>{googleRating.count} Reviews</span>
       </p>
     </div>
   </div>

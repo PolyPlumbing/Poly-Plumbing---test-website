@@ -2,6 +2,7 @@
 import { site } from '@data/site';
 import { publishedServices } from '@data/services';
 import { publishedCities } from '@data/cities';
+import { googleRatingText } from '@data/reviews';
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
@@ -9,9 +10,9 @@ const year = new Date().getFullYear();
   <div class="footer-inner">
 
     <div class="footer-trust">
-      <a class="ft-item ft-item-link" href={site.googleReviewUrl} target="_blank" rel="noopener" aria-label="Read our 5-star reviews on Google">
+      <a class="ft-item ft-item-link" href={site.googleReviewUrl} target="_blank" rel="noopener" aria-label={`${googleRatingText} — read them on Google`}>
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        5-Star Rated on Google
+        {googleRatingText}
       </a>
       <span class="ft-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>

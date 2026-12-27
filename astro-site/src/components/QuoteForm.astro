@@ -2,22 +2,13 @@
 // Reusable quote form — submits to the /api/quote serverless route (Vercel)
 // via fetch, with a no-JS fallback POST to the same endpoint. See DEPLOYMENT.md.
 // Locally the POST will not be captured (documented in README/launch notes).
-// `reassure` and `inlineSuccess` are OPT-IN. Their defaults reproduce the
-// existing behaviour exactly, so /contact/ and the current homepage are
-// unaffected: without `inlineSuccess` the form still redirects to /thank-you/.
-interface Props {
-  heading?: string;
-  sub?: string;
-  urgentCall?: boolean;
-  reassure?: string;
-  inlineSuccess?: boolean;
-}
+import { googleRatingText } from '@data/reviews';
+interface Props { heading?: string; sub?: string; urgentCall?: boolean; reassure?: string; }
 const {
   heading = 'Get a Free Estimate in Under 60 Seconds',
   sub = "Tell us what you need and we'll get back to you as soon as possible.",
   urgentCall = false,
   reassure = 'Most requests get a call or text back quickly. No spam — just help with your plumbing issue.',
-  inlineSuccess = false,
 } = Astro.props;
 ---
 <div class="qf-col">
@@ -75,7 +66,7 @@ const {
           <span class="qf-assure-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Fast Response</span>
         </div>
         <div class="qf-cred">
-          <span class="qf-cred-item"><span class="qf-cred-stars" aria-hidden="true">★★★★★</span>Google Rated</span>
+          <span class="qf-cred-item"><span class="qf-cred-stars" aria-hidden="true">★★★★★</span>{googleRatingText}</span>
           <span class="qf-cred-item">Licensed California C-36</span>
           <span class="qf-cred-item">Serving Greater Sacramento</span>
         </div>
@@ -84,18 +75,6 @@ const {
         )}
       </form>
 
-      {inlineSuccess && (
-        <div class="qf-done" hidden tabindex="-1" role="status" aria-live="polite">
-          <span class="qf-done-mark" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-          </span>
-          <h4 class="qf-done-h">Request received.</h4>
-          <p class="qf-done-p">
-            Thanks for reaching out. We’ll review the details and get back to
-            you shortly.
-          </p>
-        </div>
-      )}
     </div>
   </div>
 </div>
@@ -145,14 +124,6 @@ const {
   .qf-call { text-align: center; margin: 13px 0 0; font-size: 13px; color: rgba(255,255,255,.55); }
   .qf-call a { color: var(--teal); font-weight: 700; text-decoration: none; white-space: nowrap; transition: color .2s; }
   .qf-call a:hover { color: var(--teal-hover); }
-  /* Inline confirmation (only rendered when `inlineSuccess` is set) */
-  .qf-done { display: grid; justify-items: start; gap: 10px; padding: 14px 0 6px; }
-  /* An author `display` wins over the UA sheet's [hidden] rule, so restate it */
-  .qf-done[hidden] { display: none; }
-  .qf-done:focus { outline: none; }
-  .qf-done-mark { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--teal); border: 1.5px solid var(--teal); margin-bottom: 6px; }
-  .qf-done-h { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -.02em; color: #fff; }
-  .qf-done-p { font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.68); max-width: 38ch; }
 
   @media (max-width: 520px) { .qf-row { grid-template-columns: 1fr; gap: 0; } .qf-card { padding: 28px 22px 26px; } }
 </style>
@@ -179,7 +150,10 @@ const {
       if (status) { status.hidden = true; status.textContent = ''; }
 
       try {
-        const payload = Object.fromEntries(new FormData(form).entries());
+        const payload = {
+          ...Object.fromEntries(new FormData(form).entries()),
+          elapsed: Math.round(performance.now()), // used by the spam check in src/lib/spam.ts
+        };
         const res = await fetch(form.action, {
           method: 'POST',
           headers: { 'content-type': 'application/json', accept: 'application/json' },
@@ -187,15 +161,8 @@ const {
         });
         const out = await res.json().catch(() => ({}));
         if (res.ok && out.ok) {
-          // Opt-in inline confirmation (see the `inlineSuccess` prop). When the
-          // panel isn't rendered we keep the original /thank-you/ redirect.
-          const done = form.closest('.qf-card')?.querySelector<HTMLElement>('.qf-done');
-          if (done) {
-            form.hidden = true;
-            done.hidden = false;
-            done.focus();
-            return;
-          }
+          // Tells /thank-you/ to count this lead once (a page refresh won't recount it).
+          if (out.lead !== false) try { sessionStorage.setItem('pp_lead', '1'); } catch { /* storage blocked */ }
           window.location.assign('/thank-you/');
           return; // keep loading state through navigation
         }

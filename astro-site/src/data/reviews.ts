@@ -51,17 +51,8 @@ export const reviews: Review[] = [
   },
 ];
 
-// Total public reviews on the Google Business Profile (see site.googleReviewUrl).
-// Deliberately SEPARATE from `reviews.length`, which is only how many are
-// published on this site. Single source of truth for every "N Google reviews"
-// string in the UI — update this when the Google total changes.
-export const googleReviewCount = 44;
-export const googleRating = 5.0;
-
-// Aggregate from the reviews shown above. Update if more are added.
-export const reviewStats = {
-  rating: reviews.length
-    ? Math.round((reviews.reduce((s, r) => s + r.rating, 0) / reviews.length) * 10) / 10
-    : 0,
-  count: reviews.length,
-};
+// Rating and review count as shown on the Google Business Profile.
+// This is the profile total, not the number of reviews quoted above.
+// Update `count` and `asOf` together whenever you check the profile.
+export const googleRating = { rating: 5.0, count: 53, asOf: '2026-12-26' };
+export const googleRatingText = `${googleRating.rating.toFixed(1)} from ${googleRating.count} Google reviews`;

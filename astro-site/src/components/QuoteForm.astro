@@ -147,7 +147,10 @@ const {
       if (status) { status.hidden = true; status.textContent = ''; }
 
       try {
-        const payload = Object.fromEntries(new FormData(form).entries());
+        const payload = {
+          ...Object.fromEntries(new FormData(form).entries()),
+          elapsed: Math.round(performance.now()), // used by the spam check in src/lib/spam.ts
+        };
         const res = await fetch(form.action, {
           method: 'POST',
           headers: { 'content-type': 'application/json', accept: 'application/json' },
@@ -156,7 +159,7 @@ const {
         const out = await res.json().catch(() => ({}));
         if (res.ok && out.ok) {
           // Tells /thank-you/ to count this lead once (a page refresh won't recount it).
-          try { sessionStorage.setItem('pp_lead', '1'); } catch { /* storage blocked */ }
+          if (out.lead !== false) try { sessionStorage.setItem('pp_lead', '1'); } catch { /* storage blocked */ }
           window.location.assign('/thank-you/');
           return; // keep loading state through navigation
         }

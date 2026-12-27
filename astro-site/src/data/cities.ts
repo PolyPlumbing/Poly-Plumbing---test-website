@@ -19,7 +19,7 @@ export interface City {
   intro: string[];
   jobs: { slug: string; text: string }[]; // service slug + why it matters here
   local: { t: string; d: string; link?: { label: string; href: string } }[];
-  project?: { heading: string; text: string; photo?: Photo; link?: { label: string; href: string } };
+  projects?: { heading: string; text: string; photo?: Photo; link?: { label: string; href: string } }[];
   neighborhoods: string[];
   quotes: QuoteKey[];
   faqs: Faq[];
@@ -101,7 +101,7 @@ export const cities: City[] = [
     metaTitle: 'Plumber in Lincoln, CA | Poly Plumbing Inc.',
     metaDescription: 'Licensed plumber in Lincoln, CA for tankless water heaters, main water lines, repipes and remodels. See a real Lincoln job and reviews. Free written estimates.',
     h1: 'Plumber in Lincoln, CA',
-    heroSub: 'Tankless water heaters, water service lines and remodel plumbing, with real Lincoln jobs to show for it.',
+    heroSub: 'Water service lines, tankless water heaters and remodel plumbing, with real Lincoln jobs to show for it.',
     hero: { src: work + 'lincoln-tankless-installed.jpeg', width: 1125, height: 1500, position: '50% 42%', alt: 'Completed Navien tankless water heater installed by Poly Plumbing in a Lincoln home, with copper water lines and a yellow gas line' },
     intro: [
       'Two of our Google reviews come from Lincoln homeowners: one for a tankless water heater we replaced and relocated, the other for a new main water service.',
@@ -118,12 +118,17 @@ export const cities: City[] = [
       { t: 'Check for Kitec', d: 'Kitec pipe was sold from the mid 1990s to 2007, while much of Lincoln was being built. Orange and blue lines near the water heater are the sign.', link: { label: 'How to identify your pipe', href: '/services/repiping/' } },
       { t: 'Slow leaks show up on the bill', d: 'If your water bill jumps for no reason, test the line between the meter and the house. It takes five minutes.', link: { label: 'How to test for a leak', href: '/services/water-line-replacement/' } },
     ],
-    project: {
+    projects: [{
+      heading: 'A burst water line, replaced from the meter to the house',
+      text: 'John’s main water service line had split underground. In two days we ran about 30 feet of new line, rebuilt the riser at the house, and patched the walkway we had to cut.',
+      photo: { src: work + 'lincoln-water-line-trench.jpeg', width: 1300, height: 1248, alt: 'New water line bedded in sand in an open trench running from the City of Lincoln meter box to the house' },
+      link: { label: 'See the full job', href: '/projects/lincoln-water-line-replacement/' },
+    }, {
       heading: 'A tankless water heater moved to a better spot',
       text: 'A Lincoln homeowner’s tankless water heater had failed, and it had been badly placed to begin with. We installed a new Navien unit, moved it, and rerouted the water and gas lines to suit.',
       photo: { src: work + 'lincoln-tankless-reroute.jpeg', width: 1500, height: 1125, alt: 'Rerouted copper water and gas lines in an open wall during the Lincoln tankless job' },
       link: { label: 'See the full job', href: '/services/tankless-water-heater-installation-lincoln/' },
-    },
+    }],
     neighborhoods: ['Twelve Bridges', 'Lincoln Crossing', 'Sun City Lincoln Hills', 'Downtown Lincoln', 'Verdera', 'Foskett Ranch', 'Lakeside'],
     quotes: ['john', 'david'],
     faqs: [
@@ -221,11 +226,11 @@ export const cities: City[] = [
       { t: 'Permits come from the county', d: 'Sacramento County issues permits for Antelope. Its list of permit work includes water heaters, water service, gas lines and sewer lines.', link: { label: 'Sacramento County permit questions', href: 'https://development.saccounty.gov/us/en/building-permits-inspection/frequently-asked-questions.html' } },
       { t: 'Sewer lines are split in two', d: 'Where SacSewer runs the public sewer, the owner looks after the upper lateral from the house and SacSewer looks after the lower lateral near the street.', link: { label: 'Who pays for what', href: '/blog/who-is-responsible-for-the-sewer-line/' } },
     ],
-    project: {
+    projects: [{
       heading: 'Galvanized to PEX, with two tankless water heaters',
       text: 'Vadim’s Antelope home had galvanized water pipe. We repiped it in PEX and installed two tankless water heaters with a recirculation system. Vadim reports much better water pressure and hot water that doesn’t run out.',
       link: { label: 'More about repiping', href: '/services/repiping/' },
-    },
+    }],
     neighborhoods: [],
     quotes: ['vadim'],
     faqs: [

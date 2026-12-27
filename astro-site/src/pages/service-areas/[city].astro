@@ -40,18 +40,18 @@ const h = c.hero;
     </div>
   </div></section>
 
-  {c.project && (
-    <section class="section section--paper2" aria-labelledby="proj-h"><div class:list={['wrap', { two: !!c.project.photo }, 'proj']}>
+  {c.projects?.map((p, i) => (
+    <section class:list={['section section--paper2', { follow: i > 0 }]} aria-labelledby={`proj-${i}`}><div class:list={['wrap', { two: !!p.photo }, 'proj']}>
       <div>
-        <h2 class="h2" id="proj-h">{c.project.heading}</h2>
-        <p class="lede">{c.project.text}</p>
-        {c.project.link && <a class="tlink" href={c.project.link.href}>{c.project.link.label}</a>}
+        <h2 class="h2" id={`proj-${i}`}>{p.heading}</h2>
+        <p class="lede">{p.text}</p>
+        {p.link && <a class="tlink" href={p.link.href}>{p.link.label}</a>}
       </div>
-      {c.project.photo && <div class="media"><img src={c.project.photo.src} alt={c.project.photo.alt} width={c.project.photo.width} height={c.project.photo.height} loading="lazy" decoding="async" /></div>}
+      {p.photo && <div class="media"><img src={p.photo.src} alt={p.photo.alt} width={p.photo.width} height={p.photo.height} loading="lazy" decoding="async" /></div>}
     </div></section>
-  )}
+  ))}
 
-  <section class:list={['section', { 'section--paper2': !c.project }]} aria-labelledby="local-h"><div class="wrap">
+  <section class:list={['section', { 'section--paper2': !c.projects }]} aria-labelledby="local-h"><div class="wrap">
     <h2 class="h2" id="local-h">Worth knowing in {c.name}</h2>
     <div class:list={['local', { pair: c.local.length === 2 }]}>
       {c.local.map((l) => <div><h3 class="h3">{l.t}</h3><p>{l.d}</p>{l.link && <a class="tlink" href={l.link.href}>{l.link.label}</a>}</div>)}
@@ -68,6 +68,7 @@ const h = c.hero;
   .two { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
   .intro p { margin-top: 20px; color: var(--muted); max-width: 58ch; }
   .hoods strong { color: var(--ink); font-weight: 600; }
+  .follow { padding-top: 0; }
   .proj { align-items: center; }
   .proj .h2 { max-width: 18ch; }
   .proj .lede { margin: 20px 0 24px; max-width: 60ch; }

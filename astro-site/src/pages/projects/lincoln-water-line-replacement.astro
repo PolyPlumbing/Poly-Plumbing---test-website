@@ -1,0 +1,58 @@
+---
+// One finished job. Facts come from the photos and the customer's review.
+// Length and duration are from Max (2026-12-27). Pipe size and price are not stated.
+import PolyLayout from '@layouts/PolyLayout.astro';
+import PageHead from '@components/home/PageHead.astro';
+import LinkRows from '@components/home/LinkRows.astro';
+import QuoteList from '@components/home/QuoteList.astro';
+import CtaSection from '@components/home/CtaSection.astro';
+import { customerQuotes as q } from '@data/customerQuotes';
+import { graph, businessNode, breadcrumbNode } from '@lib/schema';
+const path = '/projects/lincoln-water-line-replacement/';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Projects', url: '/projects/' }, { name: 'Water line in Lincoln', url: path }];
+const f = '/images/work/lincoln-water-line-';
+const stages = [
+  { t: 'The old line had split', d: 'John called after the main water service line failed. Once it was uncovered, the cause was plain: the buried pipe had split open along its side, and the trench was full of water.', img: 'split-pipe', w: 1100, h: 1357, alt: 'Split blue water service pipe lying in a flooded trench' },
+  { t: 'A new line from the meter to the house', d: 'We opened a trench across the front yard, with the buried utilities flagged, and laid about 30 feet of new line on a bed of sand so no rocks press against the pipe.', img: 'trench', w: 1300, h: 1248, alt: 'New water line bedded in sand in an open trench running from the City of Lincoln meter box toward the house' },
+  { t: 'A new riser at the wall', d: 'Where the line comes up, we built a copper riser with a pressure regulator, a main shutoff, a second shutoff for the branch line, and a hose bib. Every valve is easy to reach.', img: 'new-riser', w: 1100, h: 1467, alt: 'New copper riser with regulator, two shutoff valves and hose bib, connected to white PVC pipe in the open trench' },
+  { t: 'Backfilled at the house', d: 'With the new line connected, we filled the trench back in around the riser.', img: 'finished', w: 1100, h: 1255, alt: 'The same riser with the soil filled back in around it' },
+  { t: 'The walkway patched', d: 'The trench had to cross the front walkway. We poured new concrete in the section we cut. In the photo it is still fresh, which is why it looks darker.', img: 'walkway', w: 1300, h: 721, alt: 'Freshly poured concrete strip in a front walkway where the trench crossed' },
+];
+---
+<PolyLayout title="Water Line Replacement in Lincoln, CA | Poly Plumbing" path={path} shareImage={f + 'new-riser.jpeg'}
+  description="A burst main water line in Lincoln, CA, replaced from meter to house: about 30 feet in two days. See photos of the split pipe and new line, and the customer’s review."
+  schema={graph([businessNode(), breadcrumbNode(crumbs)])}>
+  <PageHead h1="A burst water line in Lincoln, replaced" crumbs={crumbs} sub="The main water service to John’s home failed underground. We replaced about 30 feet of line in two days." />
+
+  <section class="section" aria-label="The job in photos"><div class="wrap stages">
+    {stages.map((s, i) => (
+      <article>
+        <div class="media"><img src={`${f}${s.img}.jpeg`} alt={s.alt} width={s.w} height={s.h} loading={i ? 'lazy' : 'eager'} decoding="async" /></div>
+        <div><h2 class="h2">{s.t}</h2><p class="lede">{s.d}</p></div>
+      </article>
+    ))}
+  </div></section>
+
+  <QuoteList heading="John’s review" quotes={[q.john]} />
+  <section class="section section--paper2" aria-labelledby="next-h"><div class="wrap">
+    <h2 class="h2" id="next-h">If your water bill has jumped</h2>
+    <p class="lede next">A buried leak often shows up on the bill first. You can check for one in five minutes.</p>
+    <LinkRows columns={2} items={[
+      { name: 'How to check for a leak', text: 'And how we repair or replace a water line.', href: '/services/water-line-replacement/' },
+      { name: 'Plumber in Lincoln', text: 'Permits, common problems and other jobs here.', href: '/service-areas/lincoln/' },
+    ]} />
+  </div></section>
+  <CtaSection heading="Water line leaking?" service="Water or sewer line" />
+</PolyLayout>
+<style>
+  .stages { display: grid; gap: clamp(48px, 6.5vw, 96px); }
+  article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 6vw, 96px); align-items: center; }
+  article:nth-child(even) .media { order: 2; }
+  .media { aspect-ratio: 5 / 4.6; }
+  article:last-child .media { aspect-ratio: 1300 / 721; }
+  .media img { object-position: 45% 45%; }
+  .stages .h2 { font-size: clamp(26px, 2.7vw, 38px); }
+  .lede { margin-top: 16px; }
+  .next { margin-bottom: 32px; }
+  @media (max-width: 800px) { article { grid-template-columns: minmax(0, 1fr); } article:nth-child(even) .media { order: 0; } }
+</style>

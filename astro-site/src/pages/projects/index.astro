@@ -20,11 +20,25 @@ const photos = [
 ];
 ---
 <PolyLayout title="Plumbing Projects in Roseville & Sacramento | Poly Plumbing" path={path} shareImage={photos[0].src}
-  description="Real Poly Plumbing jobs: a tankless relocation in Lincoln, a galvanized-to-PEX repipe in Antelope, a Rocklin new-home rough-in, remodels and underground lines."
+  description="Real Poly Plumbing jobs with photos: a burst water line and a tankless water heater in Lincoln, an Antelope repipe, a Rocklin new-home rough-in and remodels."
   schema={graph([businessNode(), breadcrumbNode(crumbs)])}>
   <PageHead h1="Recent projects" crumbs={crumbs} sub="Jobs we have done around Greater Sacramento, from the pipe nobody sees to the finished room." />
 
-  <section class="section" aria-labelledby="lincoln-h" id="lincoln-tankless"><div class="wrap case">
+  <section class="section" aria-labelledby="water-h" id="lincoln-water-line"><div class="wrap case flip">
+    <div>
+      <h2 class="h2" id="water-h">Burst water line, replaced from meter to house</h2>
+      <p class="where">Lincoln</p>
+      <dl>
+        <div><dt>The problem</dt><dd>John’s main water service line had split underground.</dd></div>
+        <div><dt>What we did</dt><dd>Ran about 30 feet of new line, rebuilt the riser with a pressure regulator and shutoffs, and patched the walkway. It took two days.</dd></div>
+      </dl>
+      <blockquote>“He wasn’t the cheapest estimate, but he was the most thorough and honest, which made the decision easy.”</blockquote>
+      <a class="tlink" href="/projects/lincoln-water-line-replacement/">See the full job</a>
+    </div>
+    <div class="media"><img src={w + 'lincoln-water-line-trench.jpeg'} alt="New water line bedded in sand in an open trench running from the City of Lincoln meter box to the house" width="1300" height="1248" decoding="async" /></div>
+  </div></section>
+
+  <section class="section section--paper2" aria-labelledby="lincoln-h" id="lincoln-tankless"><div class="wrap case">
     <div class="media"><img src={w + 'lincoln-tankless-installed.jpeg'} alt="Navien tankless water heater installed in a Lincoln home with copper water lines and a yellow gas line" width="1125" height="1500" decoding="async" /></div>
     <div>
       <h2 class="h2" id="lincoln-h">Tankless water heater, replaced and moved</h2>
@@ -38,7 +52,7 @@ const photos = [
     </div>
   </div></section>
 
-  <section class="section section--paper2" aria-labelledby="ant-h" id="antelope-repipe"><div class="wrap pair">
+  <section class="section" aria-labelledby="ant-h" id="antelope-repipe"><div class="wrap pair">
     <div>
       <h2 class="h2" id="ant-h">Galvanized to PEX, with two tankless units</h2>
       <p class="where">Antelope</p>
@@ -48,7 +62,7 @@ const photos = [
     <blockquote class="big">{q.vadim.text}<footer>{q.vadim.author}</footer></blockquote>
   </div></section>
 
-  <section class="section" aria-labelledby="more-h"><div class="wrap">
+  <section class="section section--paper2" aria-labelledby="more-h"><div class="wrap">
     <h2 class="h2" id="more-h">More of our work</h2>
     <ul class="grid" role="list">
       {photos.map((p) => (
@@ -65,6 +79,7 @@ const photos = [
   [id] { scroll-margin-top: 80px; }
   .case { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
   .case .media { aspect-ratio: 4 / 4.8; }
+  .flip { grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); }
   .where { margin-top: 12px; font-weight: 600; color: var(--accent-deep); }
   dl { margin-top: 28px; border-top: 2px solid var(--ink); }
   dl div { padding: 16px 0; border-bottom: 1px solid var(--line-strong); }
@@ -85,6 +100,6 @@ const photos = [
   .grid a:hover h3 { color: var(--accent-deep); }
   .city { display: block; margin-top: 2px; font-weight: 600; font-size: 16px; }
   @media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 800px) { .case, .pair { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 800px) { .case, .pair { grid-template-columns: minmax(0, 1fr); } .flip .media { order: -1; } }
   @media (max-width: 460px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 </style>

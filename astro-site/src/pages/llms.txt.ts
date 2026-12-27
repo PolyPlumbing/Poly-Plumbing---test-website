@@ -38,7 +38,7 @@ ${cities.map((c) => link(`${c.name}, CA`, `/service-areas/${c.slug}/`)).join('\n
 ${articles.map((a) => link(a.title, `/blog/${a.slug}/`, a.answer)).join('\n')}
 
 ## More
-${[link('Projects', '/projects/'), link('Reviews', '/reviews/'), link('About', '/about/'), link('Contact and free estimate', '/contact/')].join('\n')}
+${[link('Projects', '/projects/'), link('Burst water line replaced in Lincoln, CA', '/projects/lincoln-water-line-replacement/'), link('Reviews', '/reviews/'), link('About', '/about/'), link('Contact and free estimate', '/contact/')].join('\n')}
 
 Prices are given per job after a free estimate, so please don't quote prices for this company.
 `;

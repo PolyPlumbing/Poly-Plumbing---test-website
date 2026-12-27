@@ -1,13 +1,20 @@
 // Customer reviews, word for word. The carousel, service pages, city pages and
 // /reviews/ all quote from here. Only add real reviews from the Google profile.
-export interface CustomerQuote { author: string; job: string; city?: string; text: string; }
+export interface CustomerQuote {
+  author: string;
+  job: string;
+  city?: string;
+  text: string; // the whole review
+  short?: string; // cut for tight spots; every cut is marked with …
+}
 
 export const customerQuotes = {
   john: {
     author: 'John Costello',
     job: 'Main water service replacement',
     city: 'Lincoln',
-    text: 'We had several plumbers in the greater Lincoln area come out for estimates, but Max was the only one who actually took the time to inspect the meter box, explain what he found, and give us an accurate quote. He wasn’t the cheapest estimate, but he was the most thorough and honest, which made the decision easy. Communication was great, the work was completed professionally, and everything was left clean when the job was finished.',
+    text: 'Poly Plumbing did an excellent job replacing our main water service line that blew. We had several plumbers in the greater Lincoln area come out for estimates, but Max was the only one who actually took the time to inspect the meter box, explain what he found, and give us an accurate quote. He wasn’t the cheapest estimate, but he was the most thorough and honest, which made the decision easy. Once we approved the work, he started the next day and kept us updated throughout the entire process. Communication was great, the work was completed professionally, and everything was left clean when the job was finished. It is hard to find contractors who are reliable, straightforward, and take pride in their work. I would absolutely recommend Max and Poly Plumbing to anyone needing plumbing repairs or a water service replacement.',
+    short: 'We had several plumbers in the greater Lincoln area come out for estimates, but Max was the only one who actually took the time to inspect the meter box, explain what he found, and give us an accurate quote. He wasn’t the cheapest estimate, but he was the most thorough and honest, which made the decision easy. … Communication was great, the work was completed professionally, and everything was left clean when the job was finished.',
   },
   vadim: {
     author: 'Vadim Alexandrov',

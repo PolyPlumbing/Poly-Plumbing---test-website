@@ -37,6 +37,7 @@ export interface Service {
   formService: string; // preselected "Type of work" in the form
   related: string[];
   guides: string[]; // blog slugs
+  projects?: { name: string; text: string; href: string }[]; // finished jobs with their own page
 }
 
 const work = '/images/work/';
@@ -278,6 +279,7 @@ export const services: Service[] = [
     formService: 'Water heater or tankless',
     related: ['water-heater-installation', 'repiping', 'remodel-plumbing'],
     guides: ['tank-vs-tankless-water-heaters', 'water-heater-permit-roseville'],
+    projects: [{ name: 'Tankless installation in Lincoln', text: 'A finished job, start to end.', href: '/services/tankless-water-heater-installation-lincoln/' }],
   },
   {
     slug: 'sewer-line-repair',
@@ -360,7 +362,10 @@ export const services: Service[] = [
       { t: 'New line', d: 'We lay the new pipe, connect it at the meter and the house, and fit a working shutoff.' },
       { t: 'Test, inspect, backfill', d: 'The line is tested and inspected before the trench is filled. Your water is off only for the changeover where the layout allows it.' },
     ],
-    photos: [],
+    photos: [
+      { src: work + 'lincoln-water-line-split-pipe.jpeg', width: 1100, height: 1357, alt: 'Split blue water service pipe lying in a flooded trench in Lincoln', position: '45% 60%', caption: 'Before: the old service line had split underground, Lincoln' },
+      { src: work + 'lincoln-water-line-finished.jpeg', width: 1100, height: 1255, alt: 'New copper riser with pressure regulator, shutoff valves and hose bib beside a stone wall', position: '40% 40%', caption: 'After: new riser, regulator and shutoffs, same job' },
+    ],
     table: {
       heading: 'Check for a leak in five minutes',
       lede: 'You can do this before you call anyone.',
@@ -385,6 +390,7 @@ export const services: Service[] = [
       { q: 'Who owns the water line from the meter to the house?', a: 'Usually the homeowner. The water provider normally looks after the main in the street and the meter. Your provider can confirm where its part ends at your address.' },
       { q: 'What are the signs of a leaking water line?', a: 'A water bill that jumps for no reason, a wet or unusually green patch between the meter and the house, low pressure at every tap, or the sound of running water when everything is off.' },
       { q: 'Should I repair one leak or replace the whole line?', a: 'If the pipe is sound and the leak has a clear cause, a repair is fine. If the line is old galvanized or has leaked before, a new line is usually the better value.' },
+      { q: 'How long does it take to replace a main water line?', a: 'It depends on the length, the depth and what is on top. A recent Lincoln job, about 30 feet including a cut through the walkway, took us two days.' },
       { q: 'Does replacing a water line need a permit?', a: 'Plan on one. Sacramento County lists water service as permit work, and cities have their own rules. We arrange it.' },
       { q: 'Can low pressure be something else?', a: 'Yes. A failing pressure regulator or old galvanized pipe inside the house can cause it too. We check those before recommending a new line.' },
     ],
@@ -392,6 +398,7 @@ export const services: Service[] = [
     formService: 'Water or sewer line',
     related: ['repiping', 'sewer-line-repair', 'emergency-plumbing'],
     guides: ['what-to-do-when-a-pipe-bursts'],
+    projects: [{ name: 'A burst water line in Lincoln, replaced', text: 'About 30 feet in two days, shown in photos from the split pipe to the patched walkway.', href: '/projects/lincoln-water-line-replacement/' }],
   },
   {
     slug: 'new-construction-adu-plumbing',

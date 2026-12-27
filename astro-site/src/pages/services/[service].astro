@@ -22,7 +22,7 @@ const path = `/services/${s.slug}/`;
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Services', url: '/services/' }, { name: s.name, url: path }];
 const local = cities.filter((c) => c.jobs.some((j) => j.slug === s.slug));
 const more = [
-  ...(s.slug === 'tankless-water-heaters' ? [{ name: 'Tankless installation in Lincoln', text: 'A finished job, start to end.', href: '/services/tankless-water-heater-installation-lincoln/' }] : []),
+  ...(s.projects ?? []),
   ...s.guides.map((g) => getArticle(g)).map((a) => ({ name: a.title, text: a.excerpt, href: `/blog/${a.slug}/` })),
   ...s.related.map((r) => getService(r)).map((r) => ({ name: r.name, text: r.short, href: `/services/${r.slug}/` })),
 ];
